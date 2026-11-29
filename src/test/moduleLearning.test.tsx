@@ -143,5 +143,44 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.getByText(/Modul Tidak Ditemukan/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Kembali ke Peta Belajar/i })).toBeInTheDocument();
   });
+
+  it('renders electrolysis simulation laboratory in Module 3 (3-elektrolisis)', () => {
+    renderModule('3-elektrolisis');
+
+    // Header & TP Modul 3
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Sel Elektrolisis dan Aturan Reaksi Elektrode/i })
+    ).toBeInTheDocument();
+
+    // Lab Virtual Simulasi Sel Elektrolisis
+    expect(screen.getByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeInTheDocument();
+    expect(screen.getByText(/Pilih Sistem Elektrolit & Jenis Elektrode:/i)).toBeInTheDocument();
+
+    // Pilihan Sistem Elektrolit
+    expect(screen.getByRole('button', { name: /CuSO₄ \(larutan\).*karbon/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /CuSO₄ \(larutan\).*tembaga/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /NaCl \(larutan\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /NaCl \(leburan\)/i })).toBeInTheDocument();
+
+    // Kontrol Daya & Slider Tegangan
+    const togglePowerBtn = screen.getByRole('button', { name: /Nyalakan Arus/i });
+    expect(togglePowerBtn).toBeInTheDocument();
+    const voltageSlider = screen.getByLabelText(/Tegangan Baterai/i);
+    expect(voltageSlider).toBeInTheDocument();
+
+    // Reaksi di Katoda dan Anoda
+    expect(screen.getByText('KATODE (−)')).toBeInTheDocument();
+    expect(screen.getByText('ANODE (+)')).toBeInTheDocument();
+    expect(screen.getByText(/Persamaan Reaksi Total Sel/i)).toBeInTheDocument();
+
+    // Toggle Nyalakan Arus
+    fireEvent.click(togglePowerBtn);
+    expect(screen.getByRole('button', { name: /Matikan Arus/i })).toBeInTheDocument();
+
+    // Tautan Buka Layar Penuh ke /simulasi/elektrolisis.html
+    const fullscreenLink = screen.getByRole('link', { name: /Buka Layar Penuh/i });
+    expect(fullscreenLink).toBeInTheDocument();
+    expect(fullscreenLink).toHaveAttribute('href', '/simulasi/elektrolisis.html');
+  });
 });
 

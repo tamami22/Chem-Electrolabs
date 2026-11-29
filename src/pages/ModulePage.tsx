@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
+import ElectrolysisSimulator from '../components/modules/ElectrolysisSimulator.tsx';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +14,7 @@ import {
   CheckCircle2,
   ChevronRight,
   BookOpen,
+  Zap,
 } from 'lucide-react';
 
 export default function ModulePage() {
@@ -206,6 +208,16 @@ export default function ModulePage() {
               </button>
             );
           })}
+
+          {currentModule.simulationType === 'electrolysis' && (
+            <a
+              href="#simulasi-elektrolisis"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-all min-h-[44px] shadow-2xs"
+            >
+              <Zap className="w-4 h-4 text-amber-600" />
+              <span>⚡ Praktikum Lab Virtual</span>
+            </a>
+          )}
         </div>
       </div>
 
@@ -279,6 +291,15 @@ export default function ModulePage() {
           )}
         </div>
       </section>
+
+      {/* =========================================================================
+          5. LABORATORIUM VIRTUAL SEL ELEKTROLISIS (BAB 3)
+         ========================================================================= */}
+      {currentModule.simulationType === 'electrolysis' && (
+        <section id="simulasi-elektrolisis" className="pt-2 animate-in fade-in duration-200">
+          <ElectrolysisSimulator />
+        </section>
+      )}
 
       {/* =========================================================================
           6. KARTU EVALUASI KUIS ASESMEN (Tetap Terpisah di Halaman Asesmen)
