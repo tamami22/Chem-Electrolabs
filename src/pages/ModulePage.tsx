@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
+import VoltaCellSimulator from '../components/simulations/VoltaCellSimulator.tsx';
 import {
   ArrowLeft,
   ArrowRight,
@@ -233,6 +234,9 @@ export default function ModulePage() {
           key={`${currentModule.id}-step-${currentStep.stepNumber}`}
           tripleRep={currentStep.tripleRep}
         />
+
+        {/* Simulasi Interaktif Sel Volta (Modul 2) */}
+        {currentModule.simulationType === 'volta' && <VoltaCellSimulator />}
 
         {/* Quick Check Formatif Per Langkah (Jika Ada) */}
         {currentStep.quickCheck && (
