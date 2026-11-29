@@ -101,7 +101,7 @@ function loadSavedState(): PersistedVoltaState {
     isRunning: false,
     showHalfReactions: true,
     showCellNotation: true,
-    quizMode: false,
+    quizMode: true,
   };
   if (typeof window === 'undefined' || !window.localStorage) return defaults;
   try {
@@ -114,7 +114,7 @@ function loadSavedState(): PersistedVoltaState {
       isRunning: Boolean(parsed.isRunning),
       showHalfReactions: parsed.showHalfReactions ?? true,
       showCellNotation: parsed.showCellNotation ?? true,
-      quizMode: Boolean(parsed.quizMode),
+      quizMode: true,
     };
   } catch {
     return defaults;
@@ -162,13 +162,20 @@ export default function VoltaCellSimulator() {
     setQuizFeedback(null);
   };
 
+  const handleElectrodeChange = (side: 'left' | 'right', id: string) => {
+    if (side === 'left') setLeftId(id);
+    else setRightId(id);
+    setQuizMode(true);
+    clearQuizInputs();
+  };
+
   const handleReset = () => {
     setLeftId('zn');
     setRightId('cu');
     setIsRunning(false);
     setShowHalfReactions(true);
     setShowCellNotation(true);
-    setQuizMode(false);
+    setQuizMode(true);
     clearQuizInputs();
   };
 
@@ -187,6 +194,7 @@ export default function VoltaCellSimulator() {
           message: 'Belum tepat. Untuk elektrode yang sama, E°sel = 0,00 V (non-spontan).',
         });
       }
+      setQuizMode(false);
       return;
     }
 
@@ -202,11 +210,12 @@ export default function VoltaCellSimulator() {
       });
     } else {
       const hints: string[] = [];
-      if (!anodeOk) hints.push('Anoda adalah logam dengan E° lebih negatif');
-      if (!cathodeOk) hints.push('Katoda adalah logam dengan E° lebih positif');
-      if (!voltOk) hints.push('Hitung E°sel = E°katoda − E°anoda');
-      setQuizFeedback({ ok: false, message: `Belum tepat. Petunjuk: ${hints.join('; ')}.` });
+      if (!anodeOk) hints.push(`Anoda seharusnya ${cell.anode.symbol} (E° lebih negatif)`);
+      if (!cathodeOk) hints.push(`Katoda seharusnya ${cell.cathode.symbol} (E° lebih positif)`);
+      if (!voltOk) hints.push(`E°sel = E°katoda − E°anoda = ${formatVolt(cell.eCell)}`);
+      setQuizFeedback({ ok: false, message: `Belum tepat. ${hints.join('; ')}.` });
     }
+    setQuizMode(false);
   };
 
   const lampOn = isRunning && cell.isSpontaneous;
@@ -283,10 +292,7 @@ export default function VoltaCellSimulator() {
               <select
                 id="volta-left-electrode"
                 value={leftId}
-                onChange={(e) => {
-                  setLeftId(e.target.value);
-                  setQuizFeedback(null);
-                }}
+                onChange={(e) => handleElectrodeChange('left', e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 text-slate-900 text-xs sm:text-sm font-semibold bg-white focus:border-sky-500 focus:outline-none min-h-[44px] cursor-pointer"
               >
                 {VOLTA_ELECTRODES.map((el) => (
@@ -304,10 +310,7 @@ export default function VoltaCellSimulator() {
               <select
                 id="volta-right-electrode"
                 value={rightId}
-                onChange={(e) => {
-                  setRightId(e.target.value);
-                  setQuizFeedback(null);
-                }}
+                onChange={(e) => handleElectrodeChange('right', e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 text-slate-900 text-xs sm:text-sm font-semibold bg-white focus:border-sky-500 focus:outline-none min-h-[44px] cursor-pointer"
               >
                 {VOLTA_ELECTRODES.map((el) => (
@@ -653,6 +656,16 @@ export default function VoltaCellSimulator() {
                   Tentukan anoda, katoda, dan nilai E°sel untuk pasangan{' '}
                   <strong>{cell.left.symbol}</strong> dan <strong>{cell.right.symbol}</strong>.
                 </p>
+                <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-bold text-slate-700" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  <span className="px-2 py-0.5 rounded-md bg-white border border-amber-200">
+                    E° {cell.left.symbol} = {formatVolt(cell.left.standardPotential)}
+                  </span>
+                  {cell.right.id !== cell.left.id && (
+                    <span className="px-2 py-0.5 rounded-md bg-white border border-amber-200">
+                      E° {cell.right.symbol} = {formatVolt(cell.right.standardPotential)}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-1">
@@ -744,6 +757,24 @@ export default function VoltaCellSimulator() {
             </form>
           ) : (
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              {quizFeedback && (
+                <div
+                  role="status"
+                  className={`p-3 rounded-xl text-xs font-semibold flex items-start gap-2 border ${
+                    quizFeedback.ok
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                      : 'bg-rose-50 border-rose-300 text-rose-900'
+                  }`}
+                >
+                  {quizFeedback.ok ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  )}
+                  <span>{quizFeedback.message}</span>
+                </div>
+              )}
+
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-extrabold text-slate-900">Data &amp; Reaksi Sel</h3>
                 <span

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { TripleRepContent, TripleRepLevel } from '../../content/types.ts';
 import MathFormula from '../ui/MathFormula.tsx';
+import VoltaStepVisuals from './VoltaStepVisuals.tsx';
 import {
   Eye,
   Atom,
@@ -176,6 +177,8 @@ export default function TripleRepTabs({
               {tripleRep.macroscopic.description}
             </p>
 
+            <VoltaStepVisuals type={tripleRep.macroscopic.visualType} />
+
             {/* Daftar Observasi Poin demi Poin */}
             {tripleRep.macroscopic.observations &&
               tripleRep.macroscopic.observations.length > 0 && (
@@ -243,6 +246,8 @@ export default function TripleRepTabs({
               {tripleRep.submicroscopic.description}
             </p>
 
+            <VoltaStepVisuals type={tripleRep.submicroscopic.visualType} />
+
             {/* Daftar Partikel Poin demi Poin */}
             {tripleRep.submicroscopic.particles &&
               tripleRep.submicroscopic.particles.length > 0 && (
@@ -304,6 +309,8 @@ export default function TripleRepTabs({
                 </h3>
               </div>
             </div>
+
+            <VoltaStepVisuals type={tripleRep.symbolic.visualType} />
 
             {/* Rumus Matematika / LaTeX Formula (dengan KaTeX) */}
             {tripleRep.symbolic.latexFormulas &&

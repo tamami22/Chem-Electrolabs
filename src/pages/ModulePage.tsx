@@ -235,8 +235,10 @@ export default function ModulePage() {
           tripleRep={currentStep.tripleRep}
         />
 
-        {/* Simulasi Interaktif Sel Volta (Modul 2) */}
-        {currentModule.simulationType === 'volta' && <VoltaCellSimulator />}
+        {/* Simulasi Interaktif Sel Volta (Langkah dengan showSimulation) */}
+        {currentModule.simulationType === 'volta' && currentStep.showSimulation && (
+          <VoltaCellSimulator />
+        )}
 
         {/* Quick Check Formatif Per Langkah (Jika Ada) */}
         {currentStep.quickCheck && (
@@ -245,6 +247,30 @@ export default function ModulePage() {
               key={`${currentModule.id}-qc-${currentStep.stepNumber}`}
               quickCheck={currentStep.quickCheck}
             />
+          </div>
+        )}
+
+        {/* Mini Quiz (Mis. 5 Soal Evaluasi Simulasi) */}
+        {currentStep.miniQuiz && currentStep.miniQuiz.length > 0 && (
+          <div className="pt-2 space-y-4">
+            <div className="space-y-1">
+              <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                Mini Kuis Pemahaman ({currentStep.miniQuiz.length} Soal)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600">
+                Jawab seluruh soal berikut berdasarkan hasil pengamatan Anda pada Simulasi Sel Volta.
+              </p>
+            </div>
+            <div className="space-y-4">
+              {currentStep.miniQuiz.map((qc, idx) => (
+                <div key={`${currentModule.id}-mq-${currentStep.stepNumber}-${idx}`} className="space-y-1.5">
+                  <span className="text-xs font-extrabold text-sky-700">
+                    Soal {idx + 1} dari {currentStep.miniQuiz!.length}
+                  </span>
+                  <QuickCheckCard quickCheck={qc} />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
