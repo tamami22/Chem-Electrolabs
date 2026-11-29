@@ -33,7 +33,7 @@ export default function MathFormula({
   if (displayMode) {
     return (
       <div
-        className={`overflow-x-auto max-w-full py-1.5 my-1 text-slate-800 scrollbar-thin ${className}`}
+        className={`overflow-x-auto max-w-full py-1.5 my-1 text-inherit scrollbar-thin ${className}`}
         aria-label={ariaLabel || formula}
         dangerouslySetInnerHTML={{ __html: html }}
       />
@@ -42,7 +42,7 @@ export default function MathFormula({
 
   return (
     <span
-      className={`inline-block overflow-x-auto max-w-full align-middle text-slate-800 scrollbar-thin ${className}`}
+      className={`inline-block overflow-x-auto max-w-full align-middle text-inherit scrollbar-thin ${className}`}
       aria-label={ariaLabel || formula}
       dangerouslySetInnerHTML={{ __html: html }}
     />

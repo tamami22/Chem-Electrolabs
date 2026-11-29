@@ -5,6 +5,9 @@ import {
   signOut,
   onAuthStateChanged,
   updateProfile,
+  sendPasswordResetEmail,
+  GoogleAuthProvider,
+  signInWithPopup,
 } from 'firebase/auth';
 import { auth } from '../lib/firebase.ts';
 import {
@@ -90,12 +93,14 @@ export interface StudentStoreState {
 
   // Firebase Auth & Firestore Sync Actions
   loginWithEmail: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  loginWithGoogle: () => Promise<{ success: boolean; error?: string; needsClass?: boolean }>;
   registerWithEmail: (
     email: string,
     password: string,
     profile: { studentName: string; className: string; attendanceNumber?: string }
   ) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<{ success: boolean; error?: string }>;
   syncWithFirestore: () => Promise<void>;
 }
 
@@ -262,6 +267,67 @@ export const useStudentStore = create<StudentStoreState>((set, get) => ({
     }
   },
 
+  loginWithGoogle: async () => {
+    if (!auth) {
+      const msg = 'Firebase Auth belum terkonfigurasi. Pastikan variabel lingkungan .env sudah diisi.';
+      set({ error: msg });
+      return { success: false, error: msg };
+    }
+    set({ isLoading: true, error: null });
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const cred = await signInWithPopup(auth, provider);
+      const user = cred.user;
+
+      const synced = await syncProgressWithFirestore(user.uid);
+      const studentName = synced.student.studentName || user.displayName || user.email?.split('@')[0] || 'Siswa';
+      const className = synced.student.className || '';
+      const attendanceNumber = synced.student.attendanceNumber || '';
+
+      if (studentName) {
+        saveStudentProfile(studentName, className, attendanceNumber, user.uid);
+      }
+
+      const hasClass = Boolean(className.trim());
+      writeSessionActive(hasClass);
+
+      set({
+        uid: user.uid,
+        email: user.email,
+        studentName,
+        className,
+        attendanceNumber,
+        attempts: synced.attempts,
+        isEntered: hasClass,
+        isLoading: false,
+        error: null,
+      });
+
+      return { success: true, needsClass: !hasClass };
+    } catch (err: unknown) {
+      let msg = 'Gagal masuk dengan akun Google.';
+      if (err && typeof err === 'object' && 'code' in err) {
+        const code = (err as { code: string }).code;
+        if (code === 'auth/popup-closed-by-user') {
+          msg = 'Jendela masuk Google ditutup sebelum proses selesai.';
+        } else if (code === 'auth/cancelled-popup-request') {
+          msg = 'Permintaan jendela masuk Google dibatalkan.';
+        } else if (code === 'auth/popup-blocked') {
+          msg = 'Jendela popup Google diblokir oleh browser. Harap izinkan popup di situs ini.';
+        } else if (code === 'auth/network-request-failed') {
+          msg = 'Koneksi jaringan terputus (offline). Silakan periksa jaringan internet Anda.';
+        } else if (code === 'auth/operation-not-allowed') {
+          msg = 'Login Google belum diaktifkan di Firebase Console.';
+        } else if (code === 'auth/account-exists-with-different-credential') {
+          msg = 'Email ini sudah terdaftar dengan metode masuk lain (Email & Kata Sandi).';
+        }
+      }
+      set({ isLoading: false, error: msg });
+      return { success: false, error: msg };
+    }
+  },
+
   registerWithEmail: async (
     email: string,
     password: string,
@@ -325,6 +391,8 @@ export const useStudentStore = create<StudentStoreState>((set, get) => ({
     }
   },
 
+/* duplicate loginWithGoogle removed */
+
   logout: async () => {
     if (auth) {
       try {
@@ -340,6 +408,57 @@ export const useStudentStore = create<StudentStoreState>((set, get) => ({
       isEntered: false,
     });
   },
+
+  sendPasswordReset: async (email: string) => {
+    if (!auth) {
+      const msg = 'Firebase Auth belum terkonfigurasi. Pastikan variabel lingkungan .env sudah diisi.';
+      set({ error: msg });
+      return { success: false, error: msg };
+    }
+    set({ isLoading: true, error: null });
+    try {
+      const actionCodeSettings = {
+        url: `${typeof window !== 'undefined' ? window.location.origin : ''}/reset-password`,
+        handleCodeInApp: true,
+      };
+      try {
+        await authWithTimeout(sendPasswordResetEmail(auth, email.trim(), actionCodeSettings));
+      } catch (err: unknown) {
+        if (
+          err &&
+          typeof err === 'object' &&
+          'code' in err &&
+          (err as { code: string }).code === 'auth/unauthorized-continue-uri'
+        ) {
+          await authWithTimeout(sendPasswordResetEmail(auth, email.trim()));
+        } else {
+          throw err;
+        }
+      }
+      set({ isLoading: false, error: null });
+      return { success: true };
+    } catch (err: unknown) {
+      let msg = 'Gagal mengirim email pemulihan kata sandi. Silakan coba kembali.';
+      if (err && typeof err === 'object' && 'code' in err) {
+        const code = (err as { code: string }).code;
+        if (code === 'auth/user-not-found') {
+          msg = 'Alamat email tidak terdaftar dalam sistem.';
+        } else if (code === 'auth/invalid-email') {
+          msg = 'Format alamat email tidak valid.';
+        } else if (code === 'auth/missing-email') {
+          msg = 'Silakan masukkan alamat email Anda terlebih dahulu.';
+        } else if (code === 'auth/network-request-failed') {
+          msg = 'Koneksi jaringan terputus (offline). Periksa koneksi internet Anda.';
+        } else if (code === 'auth/too-many-requests') {
+          msg = 'Terlalu banyak permintaan. Silakan tunggu sesaat sebelum mencoba lagi.';
+        }
+      }
+      set({ isLoading: false, error: msg });
+      return { success: false, error: msg };
+    }
+  },
+
+/* duplicate loginWithGoogle removed */
 
   syncWithFirestore: async () => {
     const { uid } = get();
@@ -365,22 +484,27 @@ if (typeof window !== 'undefined' && auth) {
   try {
     onAuthStateChanged(auth, async (user) => {
       if (user) {
+        const currentClass = useStudentStore.getState().className;
         useStudentStore.setState({
           uid: user.uid,
           email: user.email || null,
-          isEntered: true,
         });
-        writeSessionActive(true);
         try {
           const synced = await syncProgressWithFirestore(user.uid);
+          const resolvedClass = synced.student.className || currentClass || '';
+          const hasClass = Boolean(resolvedClass.trim());
+          writeSessionActive(hasClass);
           useStudentStore.setState({
             studentName: synced.student.studentName || user.displayName || '',
-            className: synced.student.className || '',
+            className: resolvedClass,
             attendanceNumber: synced.student.attendanceNumber || '',
             attempts: synced.attempts,
+            isEntered: hasClass,
           });
         } catch {
-          // offline fallback
+          const hasClass = Boolean(currentClass.trim());
+          writeSessionActive(hasClass);
+          useStudentStore.setState({ isEntered: hasClass });
         }
       } else {
         const state = useStudentStore.getState();

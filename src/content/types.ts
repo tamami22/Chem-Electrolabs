@@ -5,10 +5,13 @@
 
 export type TripleRepLevel = 'makroskopik' | 'submikroskopik' | 'simbolik';
 
+export type StepVisualType = 'volta-macro' | 'volta-submicro' | 'volta-series';
+
 export interface MacroscopicContent {
   title: string;
   description: string;
   visualAlt: string;
+  visualType?: StepVisualType;
   observations: string[];
 }
 
@@ -16,6 +19,7 @@ export interface SubmicroscopicContent {
   title: string;
   description: string;
   visualAlt: string;
+  visualType?: StepVisualType;
   particles: string[];
 }
 
@@ -23,6 +27,7 @@ export interface SymbolicContent {
   title: string;
   latexFormulas: string[];
   explanation: string;
+  visualType?: StepVisualType;
   reactions: string[];
 }
 
@@ -45,7 +50,9 @@ export interface ModuleStep {
   title: string;
   summary: string;
   tripleRep: TripleRepContent;
+  showSimulation?: boolean;
   quickCheck?: QuickCheck;
+  miniQuiz?: QuickCheck[];
 }
 
 export interface QuizQuestion {

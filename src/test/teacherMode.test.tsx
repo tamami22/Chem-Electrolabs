@@ -29,6 +29,12 @@ vi.mock('firebase/auth', async (importOriginal) => {
   };
 });
 
+vi.mock('../lib/firebase.ts', () => ({
+  auth: { currentUser: { uid: 'teacher-123' } },
+  db: {},
+  isFirebaseConfigured: true,
+}));
+
 describe('Teacher Mode Crypto & Rate Limiting Tests', () => {
   it('computes correct SHA-256 hash using Web Crypto API', async () => {
     // Hash SHA-256 dari 'KIMIA2026'
