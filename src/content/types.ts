@@ -5,7 +5,19 @@
 
 export type TripleRepLevel = 'makroskopik' | 'submikroskopik' | 'simbolik';
 
-export type StepVisualType = 'volta-macro' | 'volta-submicro' | 'volta-series';
+export type StepVisualType =
+  | 'volta-macro'
+  | 'volta-submicro'
+  | 'volta-series'
+  | 'redox-apple-nail-macro'
+  | 'redox-apple-nail-submicro'
+  | 'redox-electron-transfer';
+
+export interface ContentTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
 
 export interface MacroscopicContent {
   title: string;
@@ -28,6 +40,9 @@ export interface SymbolicContent {
   latexFormulas: string[];
   explanation: string;
   visualType?: StepVisualType;
+  rules?: string[];
+  stepsList?: string[];
+  table?: ContentTable;
   reactions: string[];
 }
 
@@ -49,10 +64,19 @@ export interface ModuleStep {
   stepNumber: number;
   title: string;
   summary: string;
+  starterQuestion?: string;
+  keyConcept?: string;
+  cautionNote?: string;
   tripleRep: TripleRepContent;
   showSimulation?: boolean;
   quickCheck?: QuickCheck;
   miniQuiz?: QuickCheck[];
+}
+
+export interface PracticeProblem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface QuizQuestion {
@@ -93,6 +117,8 @@ export interface ModuleContent {
   estimatedMinutes: number;
   simulationType?: 'volta' | 'electrolysis' | 'faraday';
   steps: ModuleStep[];
+  summaryPoints?: string[];
+  practiceProblems?: PracticeProblem[];
   exercises: InteractiveExercise[];
   quiz: QuizQuestion[];
 }

@@ -4,6 +4,8 @@ import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
 import VoltaCellSimulator from '../components/simulations/VoltaCellSimulator.tsx';
+import ModuleSummaryAndPractice from '../components/modules/ModuleSummaryAndPractice.tsx';
+import FormattedText from '../components/ui/FormattedText.tsx';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,6 +16,9 @@ import {
   CheckCircle2,
   ChevronRight,
   BookOpen,
+  Lightbulb,
+  AlertTriangle,
+  HelpCircle,
 } from 'lucide-react';
 
 export default function ModulePage() {
@@ -225,15 +230,48 @@ export default function ModulePage() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl pl-10">
-            {currentStep.summary}
+            <FormattedText text={currentStep.summary} />
           </p>
         </div>
+
+        {/* Pertanyaan Pemantik (Jika Ada) */}
+        {currentStep.starterQuestion && (
+          <div className="p-4 rounded-2xl bg-amber-50/80 border-l-4 border-amber-500 border-y border-r border-amber-200 flex items-start gap-3">
+            <HelpCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <span className="font-extrabold text-amber-900">Pertanyaan pemantik: </span>
+              <FormattedText text={currentStep.starterQuestion} />
+            </div>
+          </div>
+        )}
 
         {/* Tiga Tab Representasi Johnstone (Makroskopik, Submikroskopik, Simbolik) */}
         <TripleRepTabs
           key={`${currentModule.id}-step-${currentStep.stepNumber}`}
           tripleRep={currentStep.tripleRep}
         />
+
+        {/* Konsep Kunci (Jika Ada) */}
+        {currentStep.keyConcept && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-sky-50 border-l-4 border-sky-600 border-y border-r border-sky-200 flex items-start gap-3">
+            <Lightbulb className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
+            <div className="space-y-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <span className="font-extrabold text-sky-900 block">Konsep kunci</span>
+              <FormattedText text={currentStep.keyConcept} />
+            </div>
+          </div>
+        )}
+
+        {/* Catatan Hati-hati (Jika Ada) */}
+        {currentStep.cautionNote && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border-l-4 border-amber-600 border-y border-r border-amber-200 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <div className="space-y-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <span className="font-extrabold text-amber-900 block">Hati-hati</span>
+              <FormattedText text={currentStep.cautionNote} />
+            </div>
+          </div>
+        )}
 
         {/* Simulasi Interaktif Sel Volta (Langkah dengan showSimulation) */}
         {currentModule.simulationType === 'volta' && currentStep.showSimulation && (
@@ -272,6 +310,15 @@ export default function ModulePage() {
               ))}
             </div>
           </div>
+        )}
+
+        {/* Rangkuman & Latihan Mandiri (Ditampilkan pada Langkah Terakhir) */}
+        {currentStepIndex === totalSteps - 1 && (
+          <ModuleSummaryAndPractice
+            moduleNumber={currentModule.moduleNumber}
+            summaryPoints={currentModule.summaryPoints}
+            practiceProblems={currentModule.practiceProblems}
+          />
         )}
 
         {/* =========================================================================
