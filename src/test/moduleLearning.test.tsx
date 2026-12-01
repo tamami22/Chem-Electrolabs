@@ -97,8 +97,15 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     ).toBeInTheDocument();
   });
 
-  it('embeds the electrolysis simulator in Module 3', () => {
+  it('embeds the electrolysis simulator on Step 3 of Module 3 (not on material steps)', () => {
     renderModule('3-elektrolisis');
+
+    expect(screen.queryByTitle(/Simulasi elektrolisis interaktif/i)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
+    expect(screen.queryByTitle(/Simulasi elektrolisis interaktif/i)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 3/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Simulasi Praktikum Lengkap/i }));
 
     expect(
       screen.getByRole('heading', { name: /Simulasi Interaktif Elektrolisis/i })
@@ -157,9 +164,14 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.getByText(/Langkah Pembelajaran 4 dari 5:/i)).toBeInTheDocument();
   });
 
-  it('keeps full quiz separate and provides assessment link', () => {
+  it('keeps full quiz separate on final step only and provides assessment link', () => {
     renderModule('1-redoks');
 
+    // Asesmen tidak tampil di halaman materi awal (Langkah 1)
+    expect(screen.queryByText(/Uji Penguasaan Konsep Mandiri/i)).toBeNull();
+
+    // Tampil di langkah akhir (Langkah 5)
+    fireEvent.click(screen.getByRole('button', { name: /Langkah 5: 1\.5 Menyetarakan Persamaan Redoks/i }));
     expect(screen.getByText(/Uji Penguasaan Konsep Mandiri/i)).toBeInTheDocument();
     const assessLink = screen.getByRole('link', { name: /Buka Kuis Asesmen Modul 1/i });
     expect(assessLink).toBeInTheDocument();

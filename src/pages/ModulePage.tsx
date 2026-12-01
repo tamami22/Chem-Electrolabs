@@ -37,11 +37,13 @@ export default function ModulePage() {
 
   // State langkah aktif (step-by-step: 0 sampai steps.length - 1)
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [electrolysisView, setElectrolysisView] = useState<'interactive' | 'frame'>('interactive');
   const [prevSlug, setPrevSlug] = useState(slug);
 
   if (slug !== prevSlug) {
     setPrevSlug(slug);
     setCurrentStepIndex(0);
+    setElectrolysisView('interactive');
   }
 
   if (!currentModule) {
@@ -331,8 +333,52 @@ export default function ModulePage() {
         )}
 
         {currentModule.simulationType === 'electrolysis' && currentStep.showSimulation && (
-          <section id="simulasi-elektrolisis" className="pt-2 animate-in fade-in duration-200">
-            <ElectrolysisSimulator />
+          <section id="simulasi-elektrolisis" className="pt-2 space-y-4 animate-in fade-in duration-200">
+            <div className="bg-slate-100/90 border border-slate-200 p-1.5 rounded-2xl inline-flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setElectrolysisView('interactive')}
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all min-h-[40px] cursor-pointer ${
+                  electrolysisView === 'interactive'
+                    ? 'bg-sky-600 text-white shadow-xs'
+                    : 'text-slate-700 hover:bg-white'
+                }`}
+              >
+                Lab Virtual Interaktif
+              </button>
+              <button
+                type="button"
+                onClick={() => setElectrolysisView('frame')}
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all min-h-[40px] cursor-pointer ${
+                  electrolysisView === 'frame'
+                    ? 'bg-sky-600 text-white shadow-xs'
+                    : 'text-slate-700 hover:bg-white'
+                }`}
+              >
+                Simulasi Praktikum Lengkap
+              </button>
+            </div>
+
+            {electrolysisView === 'interactive' ? (
+              <ElectrolysisSimulator />
+            ) : (
+              <div aria-labelledby="electrolysis-simulation-title" className="space-y-4">
+                <div className="space-y-1">
+                  <h2
+                    id="electrolysis-simulation-title"
+                    className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+                  >
+                    Simulasi Interaktif Elektrolisis
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
+                  </p>
+                </div>
+                <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
+                  <ElectrolysisSimulatorFrame />
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -376,15 +422,6 @@ export default function ModulePage() {
           </div>
         )}
 
-        {/* Rangkuman & Latihan Mandiri (Ditampilkan pada Langkah Terakhir) */}
-        {currentStepIndex === totalSteps - 1 && (
-          <ModuleSummaryAndPractice
-            moduleNumber={currentModule.moduleNumber}
-            summaryPoints={currentModule.summaryPoints}
-            practiceProblems={currentModule.practiceProblems}
-          />
-        )}
-
         {/* =========================================================================
             5. TOMBOL NAVIGASI LANGKAH (Sebelumnya / Lanjut)
            ========================================================================= */}
@@ -421,70 +458,63 @@ export default function ModulePage() {
         </div>
       </section>
 
-      {currentModule.simulationType === 'electrolysis' && (
-        <section aria-labelledby="electrolysis-simulation-title" className="space-y-4">
-          <div className="space-y-1">
-            <h2
-              id="electrolysis-simulation-title"
-              className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
-            >
-              Simulasi Interaktif Elektrolisis
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
-            </p>
-          </div>
-          <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
-            <ElectrolysisSimulatorFrame />
-          </div>
-        </section>
-      )}
-
       {/* =========================================================================
-          5. LATIHAN INTERAKTIF MODUL (Tampil di Langkah Terakhir Setelah Materi & Simulasi)
+          6. BAGIAN AKHIR MODUL: RANGKUMAN, LATIHAN & ASESMEN
+          (Hanya tampil di langkah paling akhir setelah materi & simulasi selesai)
          ========================================================================= */}
-      {currentStepIndex === totalSteps - 1 && currentModule.exercises && currentModule.exercises.length > 0 && (
-        <section id="latihan-modul" className="pt-2 space-y-4 animate-in fade-in duration-200">
-          {currentModule.exercises.map((ex) => (
-            <InteractiveExerciseCard
-              key={ex.id}
-              moduleId={currentModule.id}
-              exercise={ex}
-            />
-          ))}
-        </section>
-      )}
+      {currentStepIndex === totalSteps - 1 && (
+        <div className="pt-4 space-y-6 border-t-2 border-slate-200 animate-in fade-in duration-200">
+          {/* Rangkuman & Latihan Mandiri (Jika Ada, mis. Modul 1) */}
+          <ModuleSummaryAndPractice
+            moduleNumber={currentModule.moduleNumber}
+            summaryPoints={currentModule.summaryPoints}
+            practiceProblems={currentModule.practiceProblems}
+          />
 
-      {/* =========================================================================
-          6. KARTU EVALUASI KUIS ASESMEN (Tetap Terpisah di Halaman Asesmen)
-         ========================================================================= */}
-      {currentModule.quiz && currentModule.quiz.length > 0 && (
-        <section className="pt-4">
-          <div className="bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
-            <div className="space-y-2 text-center sm:text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
-                <Award className="w-3.5 h-3.5" />
-                <span>Evaluasi Akhir Modul {currentModule.moduleNumber}</span>
+          {/* Latihan Interaktif Modul */}
+          {currentModule.exercises && currentModule.exercises.length > 0 && (
+            <section id="latihan-modul" className="space-y-4">
+              {currentModule.exercises.map((ex) => (
+                <InteractiveExerciseCard
+                  key={ex.id}
+                  moduleId={currentModule.id}
+                  exercise={ex}
+                />
+              ))}
+            </section>
+          )}
+
+          {/* Kartu Evaluasi Kuis Asesmen (Halaman Asesmen Terpisah) */}
+          {currentModule.quiz && currentModule.quiz.length > 0 && (
+            <section aria-labelledby="asesmen-modul-title">
+              <div className="bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+                <div className="space-y-2 text-center sm:text-left">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+                    <Award className="w-3.5 h-3.5" />
+                    <span>Evaluasi Akhir Modul {currentModule.moduleNumber}</span>
+                  </div>
+                  <h2 id="asesmen-modul-title" className="text-lg sm:text-xl font-extrabold text-slate-900">
+                    Uji Penguasaan Konsep Mandiri
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
+                    Setelah mempelajari materi dan simulasi, kerjakan{' '}
+                    {currentModule.quiz.filter((q) => q.type === 'multiple_choice').length} butir
+                    soal pilihan ganda di halaman <strong>Asesmen</strong> terpisah untuk mencatat
+                    rekam skor terbaik Anda.
+                  </p>
+                </div>
+
+                <Link
+                  to={`/asesmen?modul=${currentModule.id}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow-md shadow-sky-600/20 transition-all min-h-[44px] shrink-0"
+                >
+                  <span>Buka Kuis Asesmen Modul {currentModule.moduleNumber}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
               </div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                Uji Penguasaan Konsep Mandiri
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-                Kerjakan {currentModule.quiz.filter((q) => q.type === 'multiple_choice').length} butir
-                soal pilihan ganda di halaman <strong>Asesmen</strong> untuk menguji pemahaman konsep
-                tiga representasi kimia dan mencatat rekam skor terbaik Anda.
-              </p>
-            </div>
-
-            <Link
-              to={`/asesmen?modul=${currentModule.id}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow-md shadow-sky-600/20 transition-all min-h-[44px] shrink-0"
-            >
-              <span>Buka Kuis Asesmen Modul {currentModule.moduleNumber}</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
+            </section>
+          )}
+        </div>
       )}
     </div>
   );
