@@ -48,7 +48,6 @@ export default function ResetPasswordPage() {
   // Verifikasi oobCode saat pertama kali dimuat
   useEffect(() => {
     if (!oobCode) {
-      setStatus('request');
       return;
     }
 

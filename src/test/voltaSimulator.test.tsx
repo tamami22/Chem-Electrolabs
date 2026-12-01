@@ -38,17 +38,21 @@ describe('VoltaCellSimulator & Module 2 Integration Tests', () => {
     expect(same.electronDirection).toBe('none');
   });
 
-  it('shows materials only on Step 1 and renders VoltaCellSimulator + 5-question Mini Quiz on Step 2 of Modul 2', () => {
+  it('shows materials on Step 1 and Step 2, and renders VoltaCellSimulator + 5-question Mini Quiz on Step 3 of Modul 2', () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={['/modul/2-sel-volta']}>
         <AppRoutes />
       </MemoryRouter>
     );
-    // Langkah 1: materi lengkap tanpa simulasi
+    // Langkah 1: materi anatomi sel volta tanpa simulasi
     expect(screen.queryByRole('heading', { name: /Simulasi Sel Volta Interaktif/i })).not.toBeInTheDocument();
 
-    // Pindah ke Langkah 2: Simulasi Sel Volta + Mini Kuis 5 Soal
+    // Pindah ke Langkah 2: materi perhitungan E°sel tanpa simulasi
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
+    expect(screen.queryByRole('heading', { name: /Simulasi Sel Volta Interaktif/i })).not.toBeInTheDocument();
+
+    // Pindah ke Langkah 3: Simulasi Sel Volta + Mini Kuis 5 Soal
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 3/i }));
     expect(screen.getByRole('heading', { name: /Simulasi Sel Volta Interaktif/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Mini Kuis Pemahaman \(5 Soal\)/i })).toBeInTheDocument();
     unmount();

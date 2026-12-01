@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import {
   prepareShuffledQuestion,
@@ -337,7 +337,9 @@ describe('QuizPlayer Component Tests', () => {
     // Tombol ekspor hasil ke guru
     const copyBtn = screen.getByRole('button', { name: /Salin Kode Hasil/i });
     expect(copyBtn).toBeInTheDocument();
-    fireEvent.click(copyBtn);
+    await act(async () => {
+      fireEvent.click(copyBtn);
+    });
     expect(writeTextMock).toHaveBeenCalledTimes(1);
 
     const downloadBtn = screen.getByRole('button', { name: /Unduh File Hasil/i });

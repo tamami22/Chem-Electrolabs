@@ -144,13 +144,21 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.getByRole('link', { name: /Kembali ke Peta Belajar/i })).toBeInTheDocument();
   });
 
-  it('renders electrolysis simulation laboratory in Module 3 (3-elektrolisis)', () => {
+  it('renders electrolysis simulation laboratory on Step 3 of Module 3 (3-elektrolisis)', () => {
     renderModule('3-elektrolisis');
 
     // Header & TP Modul 3
     expect(
       screen.getByRole('heading', { level: 1, name: /Sel Elektrolisis dan Aturan Reaksi Elektrode/i })
     ).toBeInTheDocument();
+
+    // Pada Langkah 1 dan Langkah 2, simulasi belum ditampilkan (materi dahulu)
+    expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
+    expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
+
+    // Pindah ke Langkah 3: Simulasi Elektrolisis muncul
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 3/i }));
 
     // Lab Virtual Simulasi Sel Elektrolisis
     expect(screen.getByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeInTheDocument();
@@ -181,6 +189,188 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     const fullscreenLink = screen.getByRole('link', { name: /Buka Layar Penuh/i });
     expect(fullscreenLink).toBeInTheDocument();
     expect(fullscreenLink).toHaveAttribute('href', '/simulasi/elektrolisis.html');
+  });
+
+  it('renders Modul 1 PDF material tabs without latihan PDF tab', () => {
+    renderModule('1-redoks');
+
+    // Pastikan bahan ajar modul 1 ada
+    expect(screen.getByText(/Bahan Ajar: Reaksi Redoks & Transfer Elektron/i)).toBeInTheDocument();
+
+    // Pastikan tab materi inti ada
+    expect(screen.getByRole('button', { name: /1\.1 Apel & Paku/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /1\.2 Oksidasi-Reduksi/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /1\.3 Aturan Biloks/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /1\.4-1\.5 Penyetaraan/i })).toBeInTheDocument();
+
+    // Pastikan tab Latihan PDF telah dihilangkan
+    expect(screen.queryByRole('button', { name: /Latihan/i })).toBeNull();
+    expect(screen.queryByText(/Latihan Mandiri Pemahaman Konsep/i)).toBeNull();
+  });
+
+  it('renders Modul 2 PDF material with Daniell cell, Volta series, and battery technology tabs', () => {
+    renderModule('2-sel-volta');
+
+    // Pastikan bahan ajar modul 2 ada
+    expect(screen.getByText(/Bahan Ajar: Sel Volta & Potensial Sel Standar/i)).toBeInTheDocument();
+
+    // Pastikan 5 tab materi modul 2 tersedia
+    expect(screen.getByRole('button', { name: /2\.1 Sel Daniell/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /2\.2 Aliran & Notasi/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /2\.3 Deret Volta & E°/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /2\.4 Perhitungan E°sel/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /2\.5 Baterai & Rangkuman/i })).toBeInTheDocument();
+
+    // Verifikasi konten awal tab 2.1
+    expect(screen.getByText(/Pertanyaan Pemantik: Mengapa Baterai Bisa Menghasilkan Listrik\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gambar 2\.1 Skema Sel Daniell/i)).toBeInTheDocument();
+
+    // Klik tab 2.3 Deret Volta & E°
+    fireEvent.click(screen.getByRole('button', { name: /2\.3 Deret Volta & E°/i }));
+    expect(screen.getByText(/Gambar 2\.2 Skala Potensial Reduksi Standar/i)).toBeInTheDocument();
+    expect(screen.getByText(/Standard Hydrogen Electrode \(SHE\)/i)).toBeInTheDocument();
+
+    // Klik tab 2.4 Perhitungan E°sel
+    fireEvent.click(screen.getByRole('button', { name: /2\.4 Perhitungan E°sel/i }));
+    expect(screen.getByText(/Rumus Potensial Sel Standar:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Pasangan Sel Volta Zn–Cu/i)).toBeInTheDocument();
+
+    // Klik tab 2.5 Baterai & Rangkuman
+    fireEvent.click(screen.getByRole('button', { name: /2\.5 Baterai & Rangkuman/i }));
+    expect(screen.getByText(/2\.5 Sel Volta dalam Teknologi: Baterai Praktis/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mengapa Baterai Bisa Habis\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rangkuman Konsep Inti Modul 2/i)).toBeInTheDocument();
+  });
+
+  it('renders Modul 3 PDF material with electrolysis concepts, electrode rules, and industrial applications', () => {
+    renderModule('3-elektrolisis');
+
+    // Pastikan bahan ajar modul 3 ada
+    expect(screen.getByText(/Bahan Ajar: Sel Elektrolisis & Aturan Reaksi Elektrode/i)).toBeInTheDocument();
+
+    // Pastikan 5 tab materi modul 3 tersedia
+    expect(screen.getByRole('button', { name: /3\.1 Konsep & Perbedaan/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /3\.2 Aturan Katode/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /3\.3 Aturan Anode/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /3\.4 Reaksi Larutan/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /3\.5 Industri & Rangkuman/i })).toBeInTheDocument();
+
+    // Verifikasi konten awal tab 3.1
+    expect(screen.getByText(/Pertanyaan Pemantik: Bagaimana Reaksi Non-spontan Dipaksa Berjalan\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Elektrolisis Lelehan NaCl \(Murni Tanpa Air\)/i)).toBeInTheDocument();
+
+    // Klik tab 3.2 Aturan Katode -> TripleRepTabs otomatis ikut pindah ke Langkah 2 (Katoda, bukan Anoda)
+    fireEvent.click(screen.getByRole('button', { name: /3\.2 Aturan Katode/i }));
+    expect(screen.getByText(/3\.2 Aturan Reaksi di Katode \(Persaingan Kation vs Air\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/1\. Kation Golongan IA, IIA, Al³⁺, dan Mn²⁺/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Pengamatan di Katoda/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
+
+    // Klik tab 3.3 Aturan Anode -> otomatis pindah ke Langkah 3 (Anoda + Simulasi)
+    fireEvent.click(screen.getByRole('button', { name: /3\.3 Aturan Anode/i }));
+    expect(screen.getByText(/3\.3 Aturan Reaksi di Anode \(Pengaruh Jenis Elektrode & Anion\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Elektrode Inert \(Pt, Karbon\/Grafit, Au\):/i)).toBeInTheDocument();
+    expect(screen.getByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeInTheDocument();
+
+    // Klik tab 3.4 Reaksi Larutan
+    fireEvent.click(screen.getByRole('button', { name: /3\.4 Reaksi Larutan/i }));
+    expect(screen.getByText(/3\.4 Langkah Sistematis Menyusun Persamaan Reaksi Elektrolisis/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tabel 3\.2 Contoh Reaksi Elektrolisis Larutan/i)).toBeInTheDocument();
+
+    // Klik tab 3.5 Industri & Rangkuman
+    fireEvent.click(screen.getByRole('button', { name: /3\.5 Industri & Rangkuman/i }));
+    expect(screen.getByText(/3\.5 Penerapan Elektrolisis dalam Industri dan Kehidupan Nyata/i)).toBeInTheDocument();
+    expect(screen.getByText(/1\. Industri Klor-Alkali/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mengapa Aluminium Tidak Dielektrolisis dari Larutan Garamnya\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rangkuman Konsep Inti Modul 3/i)).toBeInTheDocument();
+
+    // Klik kembali 3.2 Aturan Katode saat sedang di Langkah 3 -> kembali ke Langkah 2 (tidak memunculkan Anoda)
+    fireEvent.click(screen.getByRole('button', { name: /3\.2 Aturan Katode/i }));
+    expect(screen.getAllByText(/Pengamatan di Katoda/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
+  });
+
+  it('renders Modul 4 PDF material with Faraday laws, stoichiometry, gas volume, and pH calculation tabs', () => {
+    renderModule('4-faraday');
+
+    // Pastikan bahan ajar modul 4 ada
+    expect(screen.getByText(/Bahan Ajar: Hukum Faraday & Stoikiometri Elektrokimia/i)).toBeInTheDocument();
+
+    // Pastikan 5 tab materi modul 4 tersedia
+    expect(screen.getByRole('button', { name: /4\.1 Arus & Mol Elektron/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /4\.2 Mol Elektron ke Zat/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /4\.3 Hukum Faraday I & II/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /4\.4 Volume Gas/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /4\.5 Soal pH & Rangkuman/i })).toBeInTheDocument();
+
+    // Verifikasi konten awal tab 4.1
+    expect(screen.getByText(/Pertanyaan Pemantik: Berapa Lama Harus Melakukan Elektrolisis\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gambar 4\.1 Jalur Perhitungan Elektrolisis/i)).toBeInTheDocument();
+
+    // Klik tab 4.2 Mol Elektron ke Zat
+    fireEvent.click(screen.getByRole('button', { name: /4\.2 Mol Elektron ke Zat/i }));
+    expect(screen.getByText(/4\.2 Hubungan Mol Elektron dengan Mol Zat \(Nilai n\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Data Percobaan Nyata \(Ilustrasi Elektrolisis Larutan CuSO₄ Arus 1 A\):/i)).toBeInTheDocument();
+
+    // Klik tab 4.3 Hukum Faraday I & II
+    fireEvent.click(screen.getByRole('button', { name: /4\.3 Hukum Faraday I & II/i }));
+    expect(screen.getByText(/Rumus Utama Hukum Faraday \(Massa Endapan Logam\):/i)).toBeInTheDocument();
+    expect(screen.getByText(/Penerapan pada Rangkaian Sel Seri \(Jumlah Elektron Sama\)/i)).toBeInTheDocument();
+
+    // Klik tab 4.4 Volume Gas
+    fireEvent.click(screen.getByRole('button', { name: /4\.4 Volume Gas/i }));
+    expect(screen.getByText(/4\.4 Menghitung Volume Gas Hasil Elektrolisis/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mengapa Volume H₂ Tepat Dua Kali Volume O₂\?/i)).toBeInTheDocument();
+
+    // Klik tab 4.5 Soal pH & Rangkuman
+    fireEvent.click(screen.getByRole('button', { name: /4\.5 Soal pH & Rangkuman/i }));
+    expect(screen.getByText(/4\.5 Perhitungan Perubahan pH Larutan Hasil Elektrolisis/i)).toBeInTheDocument();
+    expect(screen.getByText(/4 Langkah Strategi Umum Menyelesaikan Soal Elektrolisis:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rangkuman Rumus Inti Modul 4/i)).toBeInTheDocument();
+
+    // Kalkulator Faraday belum muncul di Langkah 1, baru muncul saat pindah ke Langkah 2
+    expect(screen.queryByText(/Kalkulator Hukum Faraday Bertahap/i)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
+    expect(screen.getByText(/Kalkulator Hukum Faraday Bertahap/i)).toBeInTheDocument();
+  });
+
+  it('renders Modul 5 PDF material with nail experiment, mini volta cell, galvanic corrosion, and prevention methods', () => {
+    renderModule('5-korosi');
+
+    // Pastikan bahan ajar modul 5 ada
+    expect(screen.getByText(/Bahan Ajar: Korosi Logam & Metode Pencegahannya/i)).toBeInTheDocument();
+
+    // Pastikan 5 tab materi modul 5 tersedia
+    expect(screen.getByRole('button', { name: /5\.1 Percobaan & Konsep/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /5\.2 Sel Volta Mini/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /5\.3 Faktor & Galvanik/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /5\.4 Metode Pencegahan/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /5\.5 Kasus & Rangkuman/i })).toBeInTheDocument();
+
+    // Verifikasi konten awal tab 5.1
+    expect(screen.getByText(/5\.1 Mengamati Perkaratan Paku Besi/i)).toBeInTheDocument();
+    expect(screen.getByText(/Data Percobaan Tabung Reaksi Paku Besi/i)).toBeInTheDocument();
+
+    // Klik tab 5.2 Sel Volta Mini
+    fireEvent.click(screen.getByRole('button', { name: /5\.2 Sel Volta Mini/i }));
+    expect(screen.getByText(/5\.2 Korosi Besi sebagai Sel Volta Mini/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gambar 5\.1 Skema Sel Volta Mini di Bawah Tetesan Air/i)).toBeInTheDocument();
+
+    // Klik tab 5.3 Faktor & Galvanik
+    fireEvent.click(screen.getByRole('button', { name: /5\.3 Faktor & Galvanik/i }));
+    expect(screen.getByText(/5\.3 Faktor yang Mempercepat dan Memperlambat Korosi/i)).toBeInTheDocument();
+    expect(screen.getByText(/Korosi Galvanik/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mengapa Aluminium \(Al\) Tidak Rapuh\?/i)).toBeInTheDocument();
+
+    // Klik tab 5.4 Metode Pencegahan
+    fireEvent.click(screen.getByRole('button', { name: /5\.4 Metode Pencegahan/i }));
+    expect(screen.getByText(/5\.4 Prinsip Berbagai Metode Pencegahan Korosi/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gambar 5\.2 Skema Proteksi Katodik: Mg sebagai Anode Tumbal/i)).toBeInTheDocument();
+
+    // Klik tab 5.5 Kasus & Rangkuman
+    fireEvent.click(screen.getByRole('button', { name: /5\.5 Kasus & Rangkuman/i }));
+    expect(screen.getByText(/5\.5 Menentukan Solusi untuk Kasus Nyata di Lapangan/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rangkuman Inti Modul 5: Korosi & Metode Pencegahannya/i)).toBeInTheDocument();
   });
 });
 
