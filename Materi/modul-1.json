@@ -1,0 +1,443 @@
+{
+  "id": "modul-1",
+  "moduleNumber": 1,
+  "slug": "1-redoks",
+  "title": "Konsep Reaksi Redoks dalam Elektrokimia",
+  "subtitle": "Apel yang digigit lalu didiamkan berubah cokelat. Paku yang dicelup ke larutan biru ditutupi lapisan merah. Kedua kejadian ini tampak berbeda, tetapi sama-sama menunjukkan perpindahan elektron dari satu zat ke zat lain.",
+  "tpCodes": ["TP1"],
+  "learningObjectives": [
+    "Mengaitkan gejala yang terlihat dengan perpindahan elektron.",
+    "Menentukan bilangan oksidasi serta mengenali oksidator dan reduktor.",
+    "Menulis setengah reaksi dan menyetarakan persamaan redoks.",
+    "Menjelaskan mengapa perpindahan elektron dapat dimanfaatkan sebagai listrik."
+  ],
+  "estimatedMinutes": 35,
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "1.1 Apa yang Berubah pada Apel dan Paku?",
+      "summary": "Dua peristiwa yang tampak berbeda — potongan apel yang berubah cokelat di udara dan paku besi dalam larutan biru tembaga(II) sulfat — sama-sama merupakan reaksi redoks yang digerakkan oleh perpindahan elektron.",
+      "starterQuestion": "Mengapa apel yang dipotong berubah cokelat, sedangkan apel yang diberi air jeruk tetap pucat lebih lama?",
+      "keyConcept": "Perubahan warna, endapan, gas, serta cahaya dan panas adalah petunjuk adanya reaksi kimia. Pada reaksi redoks, petunjuk itu muncul karena elektron berpindah dari satu spesi ke spesi lain.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Gejala Terlihat pada Potongan Apel & Paku Besi",
+          "visualType": "redox-apple-nail-macro",
+          "description": "Pada potongan apel di udara terbuka, daging apel berubah dari krem menjadi cokelat, terutama di bagian yang bersentuhan dengan udara. Sebaliknya, apel yang diberi air jeruk tetap pucat lebih lama. Pada percobaan paku besi dalam larutan tembaga(II) sulfat ($\\text{CuSO}_4$) selama ±15 menit, warna biru larutan memudar dan permukaan paku tertutup lapisan merah-cokelat (tembaga).",
+          "visualAlt": "Gambar 1.1 potongan apel di udara terbuka beserta cara pencegahan dengan vitamin C, dan Gambar 1.2 paku besi dalam larutan CuSO4 sebelum dan sesudah ±15 menit",
+          "observations": [
+            "Daging apel berubah dari krem menjadi cokelat di bagian yang bersentuhan dengan udara (terbentuk pigmen melanin).",
+            "Pencokelatan apel dapat dicegah dengan melumuri air perasan lemon/jeruk nipis (vitamin C), merendam air garam ringan, mengoles madu, atau menyimpan dalam air dingin.",
+            "Pada percobaan paku besi di larutan $\\text{CuSO}_4$ biru, setelah ±15 menit warna biru larutan memudar.",
+            "Permukaan paku besi yang semula abu-abu tertutup lapisan merah-cokelat (tembaga)."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Perpindahan Elektron pada Apel & Larutan CuSO₄",
+          "visualType": "redox-apple-nail-submicro",
+          "description": "Di balik perubahan warna yang tampak, terjadi perpindahan elektron antarpartikel. Pada apel, senyawa fenolik melepas elektron yang diambil oksigen dari udara (dibantu enzim polifenol oksidase/PPO) menghasilkan zat berwarna cokelat; vitamin C di air jeruk lebih mudah melepas elektron sehingga “dikorbankan” lebih dulu. Pada paku besi, warna biru berasal dari ion $\\text{Cu}^{2+}$; warna memudar karena ion $\\text{Cu}^{2+}$ berkurang menjadi atom $\\text{Cu}$ yang menempel pada paku, sementara atom $\\text{Fe}$ larut sebagai ion $\\text{Fe}^{2+}$.",
+          "visualAlt": "Model partikel perpindahan elektron: vitamin C berkorban melepas elektron ke O2 untuk melindungi senyawa fenolik apel, serta atom Fe melepas 2 elektron ke ion Cu2+",
+          "particles": [
+            "Senyawa fenolik dalam apel melepas elektron ke oksigen ($\\text{O}_2$) udara dengan bantuan enzim PPO.",
+            "Vitamin C di air jeruk lebih mudah melepas elektron daripada senyawa fenolik, sehingga vitamin C “dikorbankan” lebih dulu.",
+            "Ion $\\text{Cu}^{2+}$ pemberi warna biru larutan menerima elektron dan berubah menjadi atom $\\text{Cu}$ yang menempel pada paku.",
+            "Pada saat yang sama, atom $\\text{Fe}$ pada paku melepaskan elektron dan larut ke dalam larutan sebagai ion $\\text{Fe}^{2+}$."
+          ]
+        },
+        "symbolic": {
+          "title": "Lambang & Persamaan Reaksi Peristiwa 1.1",
+          "latexFormulas": [
+            "\\text{Apel: } \\text{Senyawa fenolik} + \\text{O}_2 \\xrightarrow{\\text{enzim PPO}} \\text{Zat cokelat (melanin)}",
+            "\\text{Paku besi: } \\text{Fe(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Fe}^{2+}\\text{(aq)} + \\text{Cu(s)}"
+          ],
+          "explanation": "Peristiwa pencokelatan apel adalah oksidasi senyawa fenolik oleh $\\text{O}_2$. Sementara itu, reaksi paku besi dalam larutan tembaga(II) sulfat dituliskan sebagai $\\text{Fe(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Fe}^{2+}\\text{(aq)} + \\text{Cu(s)}$. Di bagian selanjutnya kamu akan memecah reaksi ini menjadi setengah reaksi pelepasan dan penerimaan elektron.",
+          "reactions": [
+            "Apel: oksidasi senyawa fenolik oleh $\\text{O}_2$ udara",
+            "Paku besi: $\\text{Fe(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Fe}^{2+}\\text{(aq)} + \\text{Cu(s)}$"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Mengapa apel yang diberi perasan air jeruk tetap pucat lebih lama dibandingkan apel yang dibiarkan terbuka begitu saja?",
+        "options": [
+          "Air jeruk menutup seluruh ruang udara sehingga gas oksigen hilang dari ruangan.",
+          "Vitamin C pada air jeruk lebih mudah melepas elektron daripada senyawa fenolik apel, sehingga vitamin C “dikorbankan” lebih dulu.",
+          "Vitamin C mengubah lapisan cokelat melanin kembali menjadi daging buah segar.",
+          "Air jeruk membekukan enzim polifenol oksidase menjadi padatan logam."
+        ],
+        "correctAnswer": 1,
+        "correctIndex": 1,
+        "explanation": "Vitamin C (asam askorbat) lebih mudah melepaskan elektron daripada senyawa fenolik pada apel, sehingga vitamin C bereaksi lebih dulu dengan oksigen dan melindungi apel dari pencokelatan."
+      }
+    },
+    {
+      "stepNumber": 2,
+      "title": "1.2 Oksidasi dan Reduksi: Melepas dan Menerima Elektron",
+      "summary": "Dulu oksidasi dikenal sebagai “bereaksi dengan oksigen”. Definisi itu tidak cukup, karena Fe bereaksi dengan Cu²⁺ tanpa oksigen sama sekali. Definisi yang lebih umum memakai konsep elektron.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Reaksi Redoks Tanpa Oksigen vs Pembakaran Magnesium",
+          "description": "Pada percobaan paku besi ($\\text{Fe}$) dalam larutan $\\text{Cu}^{2+}$, reaksi berjalan sempurna tanpa gas oksigen sedikit pun—yang tampak adalah warna biru memudar dan lapisan merah-cokelat tembaga menempel di paku. Sebaliknya, pada pembakaran pita magnesium di udara, pita $\\text{Mg}$ menyala putih terang dan berubah menjadi serbuk putih $\\text{MgO}$.",
+          "visualAlt": "Perbandingan gejala reaksi paku besi dalam larutan Cu2+ tanpa oksigen dan pembakaran pita magnesium menghasilkan nyala putih terang serta serbuk MgO",
+          "observations": [
+            "Reaksi $\\text{Fe}$ dengan $\\text{Cu}^{2+}$ tetap terjadi tanpa melibatkan oksigen ($\\text{O}_2$) sama sekali.",
+            "Pembakaran magnesium: pita $\\text{Mg}$ menyala putih terang dan menjadi serbuk putih $\\text{MgO}$."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Elektron Berpindah Langsung Antarpartikel",
+          "visualType": "redox-electron-transfer",
+          "description": "Hubungkan dengan percobaan 1.1: atom $\\text{Fe}$ melepas elektron (oksidasi), sedangkan ion $\\text{Cu}^{2+}$ menerimanya (reduksi). Elektron tidak berenang bebas di larutan; ia berpindah langsung dari satu partikel ke partikel lain. Pada pembakaran magnesium, setiap atom $\\text{Mg}$ melepas 2 elektron menjadi $\\text{Mg}^{2+}$, dan setiap atom $\\text{O}$ menerima elektron menjadi $\\text{O}^{2-}$.",
+          "visualAlt": "Gambar 1.3 dua elektron berpindah langsung dari atom Fe ke ion Cu2+ sehingga paku larut menjadi Fe2+ dan tembaga Cu mengendap",
+          "particles": [
+            "Elektron tidak berenang bebas di larutan; ia berpindah langsung dari satu partikel ke partikel lain.",
+            "Atom $\\text{Fe}$ melepas 2 elektron (oksidasi) dan larut sebagai ion $\\text{Fe}^{2+}$.",
+            "Ion $\\text{Cu}^{2+}$ menerima 2 elektron tersebut (reduksi) lalu mengendap sebagai atom $\\text{Cu}$.",
+            "Pada pembakaran $\\text{Mg}$: setiap atom $\\text{Mg}$ melepas 2 elektron menjadi $\\text{Mg}^{2+}$, sedangkan $\\text{O}_2$ menerima 4 elektron menjadi $2\\text{O}^{2-}$."
+          ]
+        },
+        "symbolic": {
+          "title": "Definisi Elektron & Persamaan Setengah Reaksi",
+          "table": {
+            "caption": "Ringkasan Pengertian Oksidasi, Reduksi, dan Redoks",
+            "headers": ["Istilah", "Arti", "Perubahan bilangan oksidasi"],
+            "rows": [
+              ["Oksidasi", "Pelepasan elektron", "Naik"],
+              ["Reduksi", "Penerimaan elektron", "Turun"],
+              ["Redoks", "Oksidasi dan reduksi terjadi bersamaan", "Elektron dilepas = elektron diterima"]
+            ]
+          },
+          "latexFormulas": [
+            "\\text{Fe} \\rightarrow \\text{Fe}^{2+} + 2e^- \\quad (\\text{oksidasi}) \\qquad \\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu} \\quad (\\text{reduksi})",
+            "2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}",
+            "\\text{Mg} \\rightarrow \\text{Mg}^{2+} + 2e^- \\qquad \\text{O}_2 + 4e^- \\rightarrow 2\\text{O}^{2-}"
+          ],
+          "explanation": "Definisi yang lebih umum menggunakan elektron: oksidasi adalah pelepasan elektron (bilangan oksidasi naik), reduksi adalah penerimaan elektron (bilangan oksidasi turun), dan keduanya selalu terjadi bersamaan dalam reaksi redoks karena elektron yang dilepas harus sama dengan elektron yang diterima.",
+          "reactions": [
+            "$\\text{Fe} \\rightarrow \\text{Fe}^{2+} + 2e^-$ (oksidasi)",
+            "$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$ (reduksi)",
+            "Pembakaran magnesium: $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Pada reaksi pembakaran pita magnesium $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$, proses manakah yang menunjukkan peristiwa oksidasi?",
+        "options": [
+          "Molekul $\\text{O}_2$ menerima 4 elektron membentuk ion $2\\text{O}^{2-}$.",
+          "Setiap atom $\\text{Mg}$ melepas 2 elektron membentuk ion $\\text{Mg}^{2+}$.",
+          "Ion $\\text{Mg}^{2+}$ menangkap 2 elektron dari serbuk putih $\\text{MgO}$.",
+          "Elektron berenang bebas di udara tanpa berpindah ke atom oksigen."
+        ],
+        "correctAnswer": 1,
+        "correctIndex": 1,
+        "explanation": "Oksidasi adalah pelepasan elektron (biloks naik). Setiap atom Mg melepas 2 elektron menjadi Mg²⁺ (biloks naik dari 0 ke +2)."
+      }
+    },
+    {
+      "stepNumber": 3,
+      "title": "1.3 Bilangan Oksidasi: Cara Melacak Elektron",
+      "summary": "Pada zat kovalen seperti CH₄, elektron tidak berpindah penuh, melainkan bergeser mendekati atom yang lebih elektronegatif. Bilangan oksidasi (biloks) adalah “pembukuan” elektron agar pergeseran itu dapat dilacak.",
+      "cautionNote": "Biloks tidak selalu sama dengan muatan nyata pada senyawa kovalen. Ia adalah alat hitung untuk melacak elektron.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Gejala Makroskopik Pembakaran Metana & Senyawa Berbiloks Tinggi",
+          "description": "Saat gas metana ($\\text{CH}_4$) terbakar dengan oksigen menghasilkan gas $\\text{CO}_2$ dan uap air $\\text{H}_2\\text{O}$, dilepaskan energi panas dan nyala api. Selain itu, banyak pereaksi redoks di laboratorium seperti kalium permanganat ($\\text{KMnO}_4$, ungu) dan dikromat ($\\text{Cr}_2\\text{O}_7^{2-}$, jingga) menunjukkan warna khas sesuai bilangan oksidasinya.",
+          "visualAlt": "Pembakaran gas metana menghasilkan nyala api biru serta larutan KMnO4 dan Cr2O7^2- yang memiliki atom pusat berbiloks tinggi",
+          "observations": [
+            "Pembakaran metana ($\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$) merupakan reaksi redoks meskipun melibatkan senyawa kovalen.",
+            "Senyawa oksidator seperti $\\text{KMnO}_4$ (Mn = +7) dan $\\text{Cr}_2\\text{O}_7^{2-}$ (Cr = +6) memiliki atom pusat berbiloks tinggi."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Pergeseran Elektron pada Ikatan Kovalen",
+          "description": "Pada zat kovalen seperti $\\text{CH}_4$, elektron tidak berpindah penuh seperti pada ikatan ionik, melainkan bergeser mendekati atom yang lebih elektronegatif. Biloks berfungsi sebagai “pembukuan” elektron agar pergeseran kerapatan elektron dari reaktan ke produk dapat dilacak dengan tepat.",
+          "visualAlt": "Model pergeseran pasangan elektron ikatan mendekati atom lebih elektronegatif pada CH4 dan CO2",
+          "particles": [
+            "Pada molekul $\\text{CH}_4$, atom $\\text{C}$ lebih elektronegatif daripada $\\text{H}$ sehingga secara pembukuan biloks $\\text{C} = -4$ dan $\\text{H} = +1$.",
+            "Pada molekul $\\text{CO}_2$, atom $\\text{O}$ lebih elektronegatif daripada $\\text{C}$ sehingga kerapatan elektron bergeser ke $\\text{O}$ (biloks $\\text{C} = +4$, $\\text{O} = -2$).",
+            "Ingat: biloks bukanlah muatan ion nyata pada senyawa kovalen, melainkan alat pembukuan untuk melacak elektron."
+          ]
+        },
+        "symbolic": {
+          "title": "Aturan Biloks & Contoh Perhitungan",
+          "rules": [
+            "1. Unsur bebas ($\\text{Fe}, \\text{O}_2, \\text{Cl}_2$) bernilai $0$.",
+            "2. Ion monoatom bernilai sama dengan muatannya ($\\text{Fe}^{2+} = +2$).",
+            "3. Oksigen umumnya $-2$, hidrogen umumnya $+1$.",
+            "4. Jumlah biloks semua atom sama dengan muatan spesi ($0$ untuk senyawa netral)."
+          ],
+          "table": {
+            "caption": "Contoh Perhitungan Bilangan Oksidasi",
+            "headers": ["Spesi", "Atom yang dicari", "Perhitungan", "Biloks"],
+            "rows": [
+              ["$\\text{KMnO}_4$", "Mn", "$(+1) + \\text{Mn} + 4(-2) = 0$", "$+7$"],
+              ["$\\text{Cr}_2\\text{O}_7^{2-}$", "Cr", "$2\\text{Cr} + 7(-2) = -2$", "$+6$"],
+              ["$\\text{SO}_4^{2-}$", "S", "$\\text{S} + 4(-2) = -2$", "$+6$"]
+            ]
+          },
+          "latexFormulas": [
+            "\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}",
+            "\\text{Biloks C: } -4 \\rightarrow +4 \\text{ (naik, oksidasi)} \\qquad \\text{Biloks O: } 0 \\rightarrow -2 \\text{ (turun, reduksi)}"
+          ],
+          "explanation": "Pada contoh pembakaran metana ($\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$), biloks $\\text{C}$ berubah dari $-4$ menjadi $+4$ (naik, oksidasi), sedangkan biloks $\\text{O}$ berubah dari $0$ menjadi $-2$ (turun, reduksi). Jadi $\\text{CH}_4$ adalah reduktor dan $\\text{O}_2$ adalah oksidator.",
+          "reactions": [
+            "$\\text{KMnO}_4$: $(+1) + \\text{Mn} + 4(-2) = 0 \\rightarrow \\text{Mn} = +7$",
+            "$\\text{Cr}_2\\text{O}_7^{2-}$: $2\\text{Cr} + 7(-2) = -2 \\rightarrow \\text{Cr} = +6$",
+            "$\\text{SO}_4^{2-}$: $\\text{S} + 4(-2) = -2 \\rightarrow \\text{S} = +6$",
+            "$\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$ ($\\text{CH}_4$ = reduktor, $\\text{O}_2$ = oksidator)"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Berapakah bilangan oksidasi atom $\\text{Cr}$ dalam ion dikromat $\\text{Cr}_2\\text{O}_7^{2-}$?",
+        "options": ["+3", "+6", "+7", "+12"],
+        "correctAnswer": 1,
+        "correctIndex": 1,
+        "explanation": "Jumlah biloks semua atom dalam ion $\\text{Cr}_2\\text{O}_7^{2-}$ sama dengan muatannya ($-2$). Maka $2\\text{Cr} + 7(-2) = -2 \\rightarrow 2\\text{Cr} = +12 \\rightarrow \\text{Cr} = +6$."
+      }
+    },
+    {
+      "stepNumber": 4,
+      "title": "1.4 Oksidator, Reduktor, dan Setengah Reaksi",
+      "summary": "Zat yang menyebabkan zat lain teroksidasi disebut oksidator (ia sendiri tereduksi). Zat yang menyebabkan zat lain tereduksi disebut reduktor (ia sendiri teroksidasi). Setiap reaksi redoks dapat “dibelah” menjadi dua setengah reaksi.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Tiga Representasi Terhubung pada Reaksi Seng & Apel",
+          "description": "Ketika logam seng ($\\text{Zn}$) dimasukkan ke larutan tembaga(II) sulfat, warna biru larutan memudar seiring terbentuknya endapan tembaga merah-cokelat. Dalam kehidupan sehari-hari, vitamin C pada air jeruk bekerja sebagai reduktor yang melindungi apel dari pencokelatan (lihat bagian 1.1).",
+          "visualAlt": "Pelat seng dalam larutan biru CuSO4 yang memudar disertai endapan tembaga, dihubungkan dengan peran vitamin C sebagai reduktor pada potongan apel",
+          "observations": [
+            "Warna biru larutan $\\text{CuSO}_4$ memudar (gejala makroskopik) saat bereaksi dengan $\\text{Zn}$.",
+            "Vitamin C pada air jeruk bertindak sebagai reduktor dalam kehidupan sehari-hari untuk melindungi apel."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Menghubungkan Gejala Nyata dengan Transfer Elektron",
+          "description": "Tiga representasi saling terhubung erat: warna biru yang memudar (makroskopik) terjadi karena ion $\\text{Cu}^{2+}$ menerima elektron dari atom $\\text{Zn}$ (submikroskopik). Atom $\\text{Zn}$ bertindak sebagai reduktor (mendonorkan elektron dan teroksidasi), sedangkan $\\text{Cu}^{2+}$ bertindak sebagai oksidator (menerima elektron dan tereduksi).",
+          "visualAlt": "Model submikroskopik atom Zn mendonorkan 2 elektron ke ion Cu2+ sehingga jumlah ion Cu2+ berkurang dan memudarkan warna biru",
+          "particles": [
+            "Oksidator ($\\text{Cu}^{2+}$): menyebabkan zat lain teroksidasi, sedangkan dirinya sendiri mengalami reduksi.",
+            "Reduktor ($\\text{Zn}$): menyebabkan zat lain tereduksi, sedangkan dirinya sendiri mengalami oksidasi.",
+            "Pada apel (1.1), vitamin C adalah reduktor yang lebih mudah teroksidasi sehingga melindungi senyawa fenolik."
+          ]
+        },
+        "symbolic": {
+          "title": "Membelah & Menjumlahkan Dua Setengah Reaksi",
+          "table": {
+            "caption": "Reaksi: Zn + Cu²⁺ → Zn²⁺ + Cu",
+            "headers": ["Proses", "Setengah reaksi", "Peran"],
+            "rows": [
+              ["$\\text{Zn} \\rightarrow \\text{Zn}^{2+}$", "$\\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^-$", "Oksidasi; $\\text{Zn}$ = reduktor"],
+              ["$\\text{Cu}^{2+} \\rightarrow \\text{Cu}$", "$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$", "Reduksi; $\\text{Cu}^{2+}$ = oksidator"]
+            ]
+          },
+          "latexFormulas": [
+            "\\text{Oksidasi: } \\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^- \\quad (\\text{Zn = reduktor})",
+            "\\text{Reduksi: } \\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu} \\quad (\\text{Cu}^{2+} = \\text{oksidator})",
+            "\\text{Jumlahkan: } \\text{Zn} + \\text{Cu}^{2+} \\rightarrow \\text{Zn}^{2+} + \\text{Cu}"
+          ],
+          "explanation": "Jumlahkan kedua setengah reaksi, lalu elektron ($2e^-$) di ruas kiri dan kanan saling meniadakan. Tiga representasi terhubung: warna biru yang memudar (makroskopik) terjadi karena $\\text{Cu}^{2+}$ menerima elektron (submikroskopik), yang ditulis $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$ (simbolik).",
+          "reactions": [
+            "$\\text{Zn} \\rightarrow \\text{Zn}^{2+} + 2e^-$ (Oksidasi; $\\text{Zn}$ = reduktor)",
+            "$\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$ (Reduksi; $\\text{Cu}^{2+}$ = oksidator)"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Pada reaksi $\\text{Zn} + \\text{Cu}^{2+} \\rightarrow \\text{Zn}^{2+} + \\text{Cu}$, manakah pernyataan yang tepat?",
+        "options": [
+          "$\\text{Zn}$ adalah oksidator karena menyebabkan $\\text{Cu}^{2+}$ tereduksi.",
+          "$\\text{Cu}^{2+}$ adalah oksidator (mengalami reduksi) dan $\\text{Zn}$ adalah reduktor (mengalami oksidasi).",
+          "$\\text{Cu}^{2+}$ mengalami oksidasi sehingga warna biru larutan memudar.",
+          "Elektron muncul pada hasil reaksi total di ruas kanan."
+        ],
+        "correctAnswer": 1,
+        "correctIndex": 1,
+        "explanation": "Zn melepas 2 elektron (oksidasi), sehingga Zn bertindak sebagai reduktor. Cu²⁺ menerima 2 elektron (reduksi), sehingga Cu²⁺ bertindak sebagai oksidator. Saat dijumlahkan, 2e⁻ di kiri dan kanan saling meniadakan."
+      }
+    },
+    {
+      "stepNumber": 5,
+      "title": "1.5 Menyetarakan Persamaan Redoks",
+      "summary": "Persamaan redoks yang benar harus setara dalam jumlah atom dan muatan. Salah satu cara yang rapi adalah metode setengah reaksi, baik pada suasana asam maupun suasana basa.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Perubahan Warna Permanganat pada Reaksi Asam & Basa",
+          "description": "Pada reaksi dalam suasana asam antara ion permanganat ($\\text{MnO}_4^-$) dan ion $\\text{Fe}^{2+}$, larutan ungu $\\text{MnO}_4^-$ memudar saat $\\text{Fe}^{2+}$ ditambahkan. Sementara pada suasana basa, reaksi $\\text{MnO}_4^-$ dengan ion iodida ($\\text{I}^-$) menghasilkan padatan $\\text{MnO}_2$ dan $\\text{I}_2$.",
+          "visualAlt": "Larutan ungu MnO4- memudar saat ditetesi larutan Fe2+ dalam suasana asam",
+          "observations": [
+            "Contoh suasana asam: larutan ungu $\\text{MnO}_4^-$ memudar ketika ion $\\text{Fe}^{2+}$ ditambahkan (terbentuk $\\text{Mn}^{2+}$).",
+            "Contoh suasana basa: $\\text{MnO}_4^- + \\text{I}^- \\rightarrow \\text{MnO}_2 + \\text{I}_2$ berlangsung dalam medium berlebih ion $\\text{OH}^-$."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Prinsip Kesetaraan Elektron, Atom, dan Muatan",
+          "description": "Agar reaksi memenuhi hukum kekekalan massa dan muatan, jumlah elektron yang dilepaskan partikel reduktor harus sama persis dengan jumlah elektron yang ditangkap partikel oksidator. Karena 1 ion $\\text{MnO}_4^-$ menangkap $5e^-$, diperlukan tepat 5 ion $\\text{Fe}^{2+}$ yang masing-masing melepas $1e^-$.",
+          "visualAlt": "Lima ion Fe2+ masing-masing menyerahkan 1 elektron sehingga total 5 elektron diterima satu ion MnO4-",
+          "particles": [
+            "Pada suasana asam: kekurangan atom $\\text{O}$ disetarakan dengan molekul $\\text{H}_2\\text{O}$, dan kekurangan $\\text{H}$ disetarakan dengan ion $\\text{H}^+$.",
+            "Jumlah elektron dilepas ($5 \\times 1e^-$ dari $\\text{Fe}^{2+}$) sama dengan elektron diterima ($5e^-$ oleh $\\text{MnO}_4^-$).",
+            "Pada suasana basa: molekul $\\text{H}_2\\text{O}$ dan ion $\\text{OH}^-$ dipakai sebagai pengganti ion $\\text{H}^+$."
+          ]
+        },
+        "symbolic": {
+          "title": "Metode Setengah Reaksi (Suasana Asam & Basa)",
+          "stepsList": [
+            "1. Pisahkan: $\\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+}$ (reduksi) dan $\\text{Fe}^{2+} \\rightarrow \\text{Fe}^{3+}$ (oksidasi).",
+            "2. Setarakan $\\text{O}$ dengan $\\text{H}_2\\text{O}$: $\\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$.",
+            "3. Setarakan $\\text{H}$ dengan $\\text{H}^+$: $\\text{MnO}_4^- + 8\\text{H}^+ \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$.",
+            "4. Setarakan muatan dengan elektron: $\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$ dan $\\text{Fe}^{2+} \\rightarrow \\text{Fe}^{3+} + e^-$.",
+            "5. Samakan elektron (kalikan $\\text{Fe}$ dengan 5), lalu jumlahkan."
+          ],
+          "latexFormulas": [
+            "\\text{Suasana Asam: } \\text{MnO}_4^- + 8\\text{H}^+ + 5\\text{Fe}^{2+} \\rightarrow \\text{Mn}^{2+} + 5\\text{Fe}^{3+} + 4\\text{H}_2\\text{O}",
+            "\\text{Periksa muatan: kiri} = (-1) + 8 + 10 = +17 \\quad ; \\quad \\text{kanan} = 2 + 15 = +17",
+            "\\text{Suasana Basa: } 2\\text{MnO}_4^- + 4\\text{H}_2\\text{O} + 6\\text{I}^- \\rightarrow 2\\text{MnO}_2 + 8\\text{OH}^- + 3\\text{I}_2"
+          ],
+          "explanation": "Periksa selalu kesetaraan atom dan muatan! Pada contoh suasana asam, muatan kiri $= (-1) + 8 + 10 = +17$ dan muatan kanan $= 2 + 15 = +17$; jumlah atom $\\text{Mn}, \\text{Fe}, \\text{O},$ dan $\\text{H}$ juga sama banyak. Pada suasana basa ($\\text{MnO}_4^- + \\text{I}^- \\rightarrow \\text{MnO}_2 + \\text{I}_2$), $\\text{H}_2\\text{O}$ dan $\\text{OH}^-$ dipakai sebagai pengganti $\\text{H}^+$.",
+          "reactions": [
+            "Suasana asam: $\\text{MnO}_4^- + 8\\text{H}^+ + 5\\text{Fe}^{2+} \\rightarrow \\text{Mn}^{2+} + 5\\text{Fe}^{3+} + 4\\text{H}_2\\text{O}$",
+            "Suasana basa: $2\\text{MnO}_4^- + 4\\text{H}_2\\text{O} + 6\\text{I}^- \\rightarrow 2\\text{MnO}_2 + 8\\text{OH}^- + 3\\text{I}_2$"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Dalam menyetarakan persamaan redoks $\\text{MnO}_4^- + \\text{Fe}^{2+} \\rightarrow \\text{Mn}^{2+} + \\text{Fe}^{3+}$ pada suasana asam, berapakah total muatan pada ruas kiri dan ruas kanan setelah persamaan setara?",
+        "options": ["+2", "+8", "+15", "+17"],
+        "correctAnswer": 3,
+        "correctIndex": 3,
+        "explanation": "Pada persamaan setara MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O, muatan kiri = (−1) + 8(+1) + 5(+2) = +17, dan muatan kanan = (+2) + 5(+3) = +17."
+      }
+    }
+  ],
+  "summaryPoints": [
+    "Redoks adalah perpindahan elektron: oksidasi melepas, reduksi menerima.",
+    "Biloks naik berarti oksidasi; biloks turun berarti reduksi.",
+    "Oksidator tereduksi, reduktor teroksidasi.",
+    "Setiap reaksi redoks dapat dibelah menjadi dua setengah reaksi.",
+    "Persamaan redoks yang benar setara dalam atom dan muatan."
+  ],
+  "practiceProblems": [
+    {
+      "id": "lat-1-1",
+      "question": "Tentukan biloks $\\text{N}$ dalam $\\text{NO}_3^-$ dan $\\text{NH}_4^+$.",
+      "answer": "$\\text{NO}_3^-$: $\\text{N} + 3(-2) = -1$, jadi $\\text{N} = +5$. $\\text{NH}_4^+$: $\\text{N} + 4(+1) = +1$, jadi $\\text{N} = -3$."
+    },
+    {
+      "id": "lat-1-2",
+      "question": "Pada $\\text{Zn} + 2\\text{HCl} \\rightarrow \\text{ZnCl}_2 + \\text{H}_2$, tentukan oksidator dan reduktornya.",
+      "answer": "Biloks $\\text{Zn}$ naik dari $0$ ke $+2$ (reduktor). Biloks $\\text{H}$ turun dari $+1$ ke $0$ (oksidator: $\\text{H}^+$ dari $\\text{HCl}$)."
+    },
+    {
+      "id": "lat-1-3",
+      "question": "Tulis setengah reaksi oksidasi dan reduksi untuk $\\text{Mg} + \\text{Cu}^{2+} \\rightarrow \\text{Mg}^{2+} + \\text{Cu}$.",
+      "answer": "Oksidasi: $\\text{Mg} \\rightarrow \\text{Mg}^{2+} + 2e^-$. Reduksi: $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$."
+    },
+    {
+      "id": "lat-1-4",
+      "question": "Setarakan: $\\text{Cr}_2\\text{O}_7^{2-} + \\text{Fe}^{2+} \\rightarrow \\text{Cr}^{3+} + \\text{Fe}^{3+}$ (suasana asam).",
+      "answer": "$\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{H}^+ + 6e^- \\rightarrow 2\\text{Cr}^{3+} + 7\\text{H}_2\\text{O}$ dan $\\text{Fe}^{2+} \\rightarrow \\text{Fe}^{3+} + e^-$ ($\\times 6$). Hasil: $\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{H}^+ + 6\\text{Fe}^{2+} \\rightarrow 2\\text{Cr}^{3+} + 6\\text{Fe}^{3+} + 7\\text{H}_2\\text{O}$."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-1-1",
+      "title": "Klasifikasi Peran Reaksi Redoks",
+      "instruction": "Kelompokkan setiap spesi berikut ke dalam kategori yang tepat untuk reaksi: Fe(s) + Cu²⁺(aq) → Fe²⁺(aq) + Cu(s).",
+      "type": "classification",
+      "categories": ["Reduktor", "Oksidator", "Hasil Oksidasi", "Hasil Reduksi"],
+      "items": [
+        { "id": "item-1", "prompt": "Fe(s)", "targetCategory": "Reduktor" },
+        { "id": "item-2", "prompt": "Cu²⁺(aq)", "targetCategory": "Oksidator" },
+        { "id": "item-3", "prompt": "Fe²⁺(aq)", "targetCategory": "Hasil Oksidasi" },
+        { "id": "item-4", "prompt": "Cu(s)", "targetCategory": "Hasil Reduksi" }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1-1",
+      "type": "multiple_choice",
+      "tpCode": "TP1",
+      "tripleRepLevel": "submikroskopik",
+      "question": "Mengapa potongan apel yang diberi air jeruk (mengandung vitamin C) tetap pucat lebih lama di udara terbuka?",
+      "options": [
+        "Vitamin C menutup pori apel sehingga gas oksigen tidak menyentuh buah.",
+        "Vitamin C lebih mudah melepas elektron daripada senyawa fenolik, sehingga vitamin C “dikorbankan” lebih dulu.",
+        "Vitamin C menerima elektron dari zat cokelat melanin dan mengembalikannya ke udara.",
+        "Vitamin C mengubah oksigen udara menjadi gas hidrogen yang tidak bereaksi."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Vitamin C berperan sebagai reduktor yang lebih mudah melepaskan elektron dibandingkan senyawa fenolik dalam apel, sehingga vitamin C bereaksi dengan O₂ lebih dulu dan mencegah pencokelatan."
+    },
+    {
+      "id": "q1-2",
+      "type": "multiple_choice",
+      "tpCode": "TP1",
+      "tripleRepLevel": "makroskopik",
+      "question": "Ketika paku besi (Fe) dicelupkan ke dalam larutan tembaga(II) sulfat (CuSO₄) selama ±15 menit, gejala makroskopik yang teramati adalah...",
+      "options": [
+        "Larutan biru bertambah pekat dan paku besi tetap mengilap abu-abu.",
+        "Warna biru larutan memudar dan permukaan paku tertutup lapisan merah-cokelat tembaga.",
+        "Terbentuk endapan putih dan larutan berubah menjadi ungu pekat.",
+        "Tidak terjadi perubahan warna maupun lapisan pada permukaan paku."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Ion Cu²⁺ pemberi warna biru tereduksi menjadi atom Cu yang melapisi permukaan paku dengan warna merah-cokelat, sedangkan atom Fe larut sebagai ion Fe²⁺ sehingga warna biru memudar."
+    },
+    {
+      "id": "q1-3",
+      "type": "multiple_choice",
+      "tpCode": "TP1",
+      "tripleRepLevel": "simbolik",
+      "question": "Berapakah bilangan oksidasi (biloks) atom N dalam ion nitrat ($\\text{NO}_3^-$) dan ion amonium ($\\text{NH}_4^+$) secara berturut-turut?",
+      "options": ["+5 dan -3", "+3 dan -3", "+5 dan +3", "-5 dan +3"],
+      "correctAnswer": 0,
+      "explanation": "Pada NO₃⁻: N + 3(−2) = −1 sehingga N = +5. Pada NH₄⁺: N + 4(+1) = +1 sehingga N = −3."
+    },
+    {
+      "id": "q1-4",
+      "type": "multiple_choice",
+      "tpCode": "TP1",
+      "tripleRepLevel": "simbolik",
+      "question": "Pada reaksi $\\text{Zn} + 2\\text{HCl} \\rightarrow \\text{ZnCl}_2 + \\text{H}_2$, spesi yang bertindak sebagai reduktor dan oksidator berturut-turut adalah...",
+      "options": [
+        "HCl sebagai reduktor dan Zn sebagai oksidator",
+        "Zn sebagai reduktor dan H⁺ (dari HCl) sebagai oksidator",
+        "ZnCl₂ sebagai reduktor dan H₂ sebagai oksidator",
+        "Cl⁻ sebagai reduktor dan Zn sebagai oksidator"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Biloks Zn naik dari 0 menjadi +2 (mengalami oksidasi, sehingga Zn = reduktor). Biloks H turun dari +1 pada HCl menjadi 0 pada H₂ (mengalami reduksi, sehingga H⁺ dari HCl = oksidator)."
+    },
+    {
+      "id": "q1-5",
+      "type": "multiple_choice",
+      "tpCode": "TP1",
+      "tripleRepLevel": "submikroskopik",
+      "question": "Pada reaksi $\\text{Mg} + \\text{Cu}^{2+} \\rightarrow \\text{Mg}^{2+} + \\text{Cu}$, pasangan setengah reaksi oksidasi dan reduksi yang tepat adalah...",
+      "options": [
+        "Oksidasi: $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$; Reduksi: $\\text{Mg} \\rightarrow \\text{Mg}^{2+} + 2e^-$",
+        "Oksidasi: $\\text{Mg} \\rightarrow \\text{Mg}^{2+} + 2e^-$; Reduksi: $\\text{Cu}^{2+} + 2e^- \\rightarrow \\text{Cu}$",
+        "Oksidasi: $\\text{Mg} + 2e^- \\rightarrow \\text{Mg}^{2+}$; Reduksi: $\\text{Cu}^{2+} \\rightarrow \\text{Cu} + 2e^-$",
+        "Oksidasi: $\\text{Mg}^{2+} + 2e^- \\rightarrow \\text{Mg}$; Reduksi: $\\text{Cu} \\rightarrow \\text{Cu}^{2+} + 2e^-$"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Oksidasi adalah pelepasan elektron (Mg → Mg²⁺ + 2e⁻), sedangkan reduksi adalah penerimaan elektron (Cu²⁺ + 2e⁻ → Cu)."
+    },
+    {
+      "id": "q1-6",
+      "type": "multiple_choice",
+      "tpCode": "TP1",
+      "tripleRepLevel": "simbolik",
+      "question": "Persamaan reaksi redoks setara untuk $\\text{Cr}_2\\text{O}_7^{2-} + \\text{Fe}^{2+} \\rightarrow \\text{Cr}^{3+} + \\text{Fe}^{3+}$ dalam suasana asam adalah...",
+      "options": [
+        "$\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{H}^+ + 6\\text{Fe}^{2+} \\rightarrow 2\\text{Cr}^{3+} + 6\\text{Fe}^{3+} + 7\\text{H}_2\\text{O}$",
+        "$\\text{Cr}_2\\text{O}_7^{2-} + 7\\text{H}^+ + 3\\text{Fe}^{2+} \\rightarrow 2\\text{Cr}^{3+} + 3\\text{Fe}^{3+} + 7\\text{H}_2\\text{O}$",
+        "$\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{H}^+ + \\text{Fe}^{2+} \\rightarrow 2\\text{Cr}^{3+} + \\text{Fe}^{3+} + 7\\text{H}_2\\text{O}$",
+        "$\\text{Cr}_2\\text{O}_7^{2-} + 14\\text{OH}^- + 6\\text{Fe}^{2+} \\rightarrow 2\\text{Cr}^{3+} + 6\\text{Fe}^{3+} + 7\\text{H}_2\\text{O}$"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Setengah reaksi Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O membutuhkan 6 elektron, sehingga Fe²⁺ → Fe³⁺ + e⁻ dikalikan 6. Jumlahkan keduanya: Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O (muatan kiri = kanan = +24)."
+    }
+  ]
+}
