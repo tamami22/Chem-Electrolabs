@@ -42,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const passwordError = document.getElementById('password-error');
   const submitBtn = document.getElementById('submit-btn');
   const btnText = document.getElementById('btn-text');
-  const btnSpinner = document.getElementById('btn-spinner');
   const togglePasswordBtn = document.getElementById('toggle-password');
   const eyeIcon = document.getElementById('eye-icon');
   const eyeOffIcon = document.getElementById('eye-off-icon');

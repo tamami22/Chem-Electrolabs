@@ -16,8 +16,8 @@
   "steps": [
     {
       "stepNumber": 1,
-      "title": "Sel Volta & Perhitungan Potensial Sel Standar",
-      "summary": "Sel volta (sel Galvani) mengubah energi kimia reaksi redoks spontan menjadi energi listrik melalui dua setengah sel yang dihubungkan kawat penghantar dan jembatan garam, dengan potensial sel standar E°sel = E°katoda − E°anoda.",
+      "title": "Anatomi Sel Volta & Aliran Elektron",
+      "summary": "Sel volta (sel Galvani) mengubah energi kimia reaksi redoks spontan menjadi energi listrik melalui dua setengah sel yang dihubungkan kawat penghantar dan jembatan garam.",
       "tripleRep": {
         "macroscopic": {
           "title": "Prinsip Kerja, Komponen Utama, & Gejala Teramati",
@@ -28,41 +28,35 @@
             "Anoda Zn (kutub negatif): mengalami oksidasi sehingga batang logam Zn perlahan terkikis dan massanya menyusut.",
             "Katoda Cu (kutub positif): mengalami reduksi sehingga endapan logam Cu menempel dan massa elektrode bertambah tebal.",
             "Larutan katoda CuSO₄ yang semula biru pekat perlahan memudar karena ion Cu²⁺ berkurang menjadi endapan Cu(s).",
-            "Reaksi spontan (E°sel > 0): Voltmeter membaca nilai positif (+1,10 V) dan lampu indikator menyala.",
-            "Reaksi tidak spontan (E°sel ≤ 0): Misalnya kepingan Cu dicelupkan ke larutan ZnSO₄ (E°sel = -1,10 V), voltmeter tetap 0 V, lampu mati, dan tidak ada perubahan massa."
+            "Reaksi spontan (E°sel > 0): Voltmeter membaca nilai positif (+1,10 V) dan lampu indikator menyala."
           ]
         },
         "submicroscopic": {
-          "title": "Mekanisme Aliran Elektron, Ion Jembatan Garam, & Deret Volta",
-          "description": "Pada tingkat partikel, logam dengan potensial reduksi standar (E°) lebih negatif memiliki kecenderungan melepas elektron lebih besar (reduktor kuat). Atom Zn di anoda melepaskan 2 elektron menjadi ion Zn²⁺ yang masuk ke larutan. Elektron mengalir melalui kawat penghantar luar menuju katoda Cu, lalu ditangkap oleh ion Cu²⁺ untuk mengendap menjadi atom Cu(s). Perbedaan daya dorong elektron ini disebut Gaya Gerak Listrik (GGL) sel. Urutan kecenderungan ini dirangkum dalam Deret Volta: Li–K–Ba–Ca–Na–Mg–Al–Mn–Zn–Cr–Fe–Cd–Co–Ni–Sn–Pb–(H)–Cu–Hg–Ag–Pt–Au (makin ke kiri makin mudah teroksidasi; makin ke kanan makin mudah tereduksi).",
+          "title": "Mekanisme Aliran Elektron & Ion Jembatan Garam",
+          "description": "Atom Zn di anoda melepaskan 2 elektron menjadi ion Zn²⁺ yang masuk ke larutan. Elektron mengalir melalui kawat penghantar luar menuju katoda Cu, lalu ditangkap oleh ion Cu²⁺ untuk mengendap menjadi atom Cu(s). Jembatan garam menjaga netralitas muatan kedua larutan.",
           "visualType": "volta-submicro",
           "visualAlt": "Model submikroskopik atom Zn melepas 2e- menjadi Zn2+, elektron mengalir ke Cu, ion Cu2+ menangkap 2e- menjadi Cu, serta migrasi Cl- ke anoda dan K+ ke katoda",
           "particles": [
             "Anoda (oksidasi): Atom logam melepas elektron ke kawat luar dan larut sebagai kation (Zn(s) → Zn²⁺(aq) + 2e⁻).",
             "Katoda (reduksi): Kation di larutan menangkap elektron dari kawat dan mengendap pada permukaan katoda (Cu²⁺(aq) + 2e⁻ → Cu(s)).",
             "Jembatan garam menjaga netralitas muatan: anion (Cl⁻/NO₃⁻) bermigrasi ke bejana anoda untuk menetralkan kelebihan Zn²⁺, sedangkan kation (K⁺) bermigrasi ke bejana katoda menggantikan Cu²⁺ yang tereduksi.",
-            "Catatan pemilihan elektrolit jembatan garam: KCl umum dipakai, tetapi jika terdapat ion Ag⁺ wajib memakai KNO₃ karena Cl⁻ akan mengendapkan Ag⁺ menjadi AgCl(s).",
-            "Deret Volta: Logam di sebelah kiri (E° lebih negatif, mis. Mg, Zn, Fe) selalu menjadi anoda bila dipasangkan dengan logam di sebelah kanannya (E° lebih positif, mis. Cu, Ag)."
+            "Catatan pemilihan elektrolit jembatan garam: KCl umum dipakai, tetapi jika terdapat ion Ag⁺ wajib memakai KNO₃ karena Cl⁻ akan mengendapkan Ag⁺ menjadi AgCl(s)."
           ]
         },
         "symbolic": {
-          "title": "Reaksi Setengah Sel, Penyetaraan, Notasi Sel, & Rumus E°sel",
+          "title": "Reaksi Setengah Sel, Penyetaraan, & Notasi Sel",
           "visualType": "volta-series",
           "latexFormulas": [
-            "E^\\circ_{\\text{sel}} = E^\\circ_{\\text{katoda}} - E^\\circ_{\\text{anoda}} = E^\\circ_{\\text{reduksi}} - E^\\circ_{\\text{oksidasi}}",
             "\\text{Anoda (-): } \\text{Zn(s)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + 2e^- \\quad (E^\\circ = -0{,}76\\text{ V})",
             "\\text{Katoda (+): } \\text{Cu}^{2+}\\text{(aq)} + 2e^- \\rightarrow \\text{Cu(s)} \\quad (E^\\circ = +0{,}34\\text{ V})",
-            "\\text{Reaksi Sel: } \\text{Zn(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + \\text{Cu(s)} \\quad (E^\\circ_{\\text{sel}} = +1{,}10\\text{ V} > 0)",
-            "\\text{Contoh Penyetaraan (Zn/Ag): } \\text{Zn(s)} + 2\\text{Ag}^{+}\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + 2\\text{Ag(s)} \\quad (E^\\circ_{\\text{sel}} = +1{,}56\\text{ V})",
+            "\\text{Reaksi Sel: } \\text{Zn(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + \\text{Cu(s)} \\quad (E^\\circ_{\\text{sel}} = +1{,}10\\text{ V})",
             "\\text{Notasi Sel: } \\text{Zn(s)} \\mid \\text{Zn}^{2+}\\text{(aq, 1 M)} \\parallel \\text{Cu}^{2+}\\text{(aq, 1 M)} \\mid \\text{Cu(s)}"
           ],
-          "explanation": "Aturan perhitungan dan penulisan: (1) Tentukan katoda (E° lebih positif) dan anoda (E° lebih negatif). (2) Hitung E°sel = E°katoda − E°anoda (nilai E° tidak ikut dikalikan koefisien reaksi karena bersifat intensif). (3) Setarakan jumlah elektron pada setengah reaksi anoda dan katoda sebelum dijumlahkan (misalnya pada Zn/Ag, setengah reaksi Ag⁺ + e⁻ → Ag dikali 2). (4) Tulis notasi sel dengan urutan Anoda | Ion Anoda || Ion Katoda | Katoda. Jika E°sel > 0 reaksi spontan; jika E°sel ≤ 0 reaksi tidak spontan.",
+          "explanation": "Notasi sel ditulis dengan urutan Anoda | Ion Anoda || Ion Katoda | Katoda. Garis tunggal (|) menandai batas fase padat-larutan, dan garis ganda (||) menandai jembatan garam.",
           "reactions": [
-            "Zn/Cu: E°sel = +0,34 - (-0,76) = +1,10 V (Spontan, ada arus)",
-            "Zn/Ag: E°sel = +0,80 - (-0,76) = +1,56 V (Spontan; 2Ag⁺ + Zn → 2Ag + Zn²⁺)",
-            "Fe/Cu: E°sel = +0,34 - (-0,44) = +0,78 V (Spontan)",
-            "Mg/Zn: E°sel = -0,76 - (-2,37) = +1,61 V (Spontan)",
-            "Cu + Zn²⁺: E°sel = -0,76 - (+0,34) = -1,10 V (Non-spontan, tidak ada arus)"
+            "Anoda (Oksidasi): Zn(s) → Zn²⁺(aq) + 2e⁻",
+            "Katoda (Reduksi): Cu²⁺(aq) + 2e⁻ → Cu(s)",
+            "Reaksi Sel Total: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)"
           ]
         }
       },
@@ -81,6 +75,65 @@
     },
     {
       "stepNumber": 2,
+      "title": "Perhitungan Potensial Sel (E°sel), Deret Volta & Kespontanan",
+      "summary": "Nilai E°sel dihitung pada kondisi standar (25 °C, 1 M, 1 atm) dengan rumus E°sel = E°katoda − E°anoda. Jika E°sel > 0 reaksi spontan menghasilkan listrik; jika E°sel ≤ 0 reaksi tidak spontan.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Indikator Kespontanan & Gejala Teramati",
+          "description": "Pada reaksi spontan seperti pasangan Zn/Cu, voltmeter menunjukkan angka positif (+1,10 V) dan lampu menyala. Sebaliknya, pada reaksi tidak spontan seperti memasukkan kepingan tembaga Cu ke dalam larutan ZnSO₄ (reaksi: Cu + Zn²⁺ → Cu²⁺ + Zn dengan E°sel = -1,10 V), tidak terjadi reaksi kimia apa pun, voltmeter tetap di angka 0 V, dan tidak ada arus listrik yang dihasilkan.",
+          "visualType": "volta-macro",
+          "visualAlt": "Voltmeter digital bernilai 0 V dengan lampu padam saat reaksi non-spontan tembaga dalam larutan seng",
+          "observations": [
+            "Pengukuran nilai potensial standar berlaku pada kondisi standar: suhu 25 °C (298 K), konsentrasi larutan 1 M, dan tekanan gas 1 atm.",
+            "Reaksi spontan (E°sel > 0): Voltmeter membaca nilai positif, arus listrik mengalir, dan lampu menyala.",
+            "Reaksi tidak spontan (E°sel ≤ 0): Seperti pasangan Cu(s) + Zn²⁺(aq) dengan E°sel = -1,10 V, voltmeter menunjukkan 0 V dan tidak ada arus listrik."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Kekuatan Desakan Elektron & Deret Volta",
+          "description": "Pada tingkat partikel, logam dengan potensial reduksi standar (E°) lebih negatif memiliki kecenderungan melepas elektron lebih besar (reduktor kuat). Perbedaan energi potensial kimia pendorong elektron disebut Gaya Gerak Listrik (GGL) sel. Urutan kecenderungan ini dirangkum dalam Deret Volta: Li–K–Ba–Ca–Na–Mg–Al–Mn–Zn–Cr–Fe–Cd–Co–Ni–Sn–Pb–(H)–Cu–Hg–Ag–Pt–Au (makin ke kiri makin mudah teroksidasi/anoda; makin ke kanan makin mudah tereduksi/katoda).",
+          "visualType": "volta-series",
+          "visualAlt": "Skala Deret Volta dan Potensial Reduksi Standar E° dari Mg (-2,37 V) hingga Ag (+0,80 V)",
+          "particles": [
+            "Perbedaan energi potensial kimia pendorong elektron disebut Gaya Gerak Listrik (GGL) sel.",
+            "Deret Volta: Logam di sebelah kiri (E° lebih negatif, mis. Mg, Zn, Fe) selalu mendesak elektron ke logam di sebelah kanannya (E° lebih positif, mis. Cu, Ag).",
+            "Pada pasangan Cu + Zn²⁺, ion Zn²⁺ tidak mempunyai daya tarik elektron yang cukup kuat untuk menarik elektron dari atom Cu sehingga reaksi tidak berlangsung spontan."
+          ]
+        },
+        "symbolic": {
+          "title": "Rumus E°sel & Penentuan Kespontanan Reaksi",
+          "visualType": "volta-series",
+          "latexFormulas": [
+            "E^\\circ_{\\text{sel}} = E^\\circ_{\\text{katoda}} - E^\\circ_{\\text{anoda}} = E^\\circ_{\\text{reduksi}} - E^\\circ_{\\text{oksidasi}}",
+            "\\text{Zn/Cu: } E^\\circ_{\\text{sel}} = +0{,}34\\text{ V} - (-0{,}76\\text{ V}) = +1{,}10\\text{ V} > 0 \\quad (\\text{Spontan})",
+            "\\text{Cu/Zn}^{2+}\\text{: } E^\\circ_{\\text{sel}} = -0{,}76\\text{ V} - (+0{,}34\\text{ V}) = -1{,}10\\text{ V} < 0 \\quad (\\text{Non-Spontan})",
+            "\\text{Zn/Ag: } E^\\circ_{\\text{sel}} = +0{,}80\\text{ V} - (-0{,}76\\text{ V}) = +1{,}56\\text{ V} > 0 \\quad (\\text{Spontan})"
+          ],
+          "explanation": "Aturan perhitungan dan penulisan: (1) Tentukan katoda (E° lebih positif) dan anoda (E° lebih negatif). (2) Hitung E°sel = E°katoda − E°anoda (nilai E° tidak ikut dikalikan koefisien reaksi karena bersifat intensif). (3) Jika E°sel > 0 reaksi spontan; jika E°sel ≤ 0 reaksi tidak spontan.",
+          "reactions": [
+            "Zn/Cu: E°sel = +0,34 - (-0,76) = +1,10 V (Spontan, ada arus)",
+            "Zn/Ag: E°sel = +0,80 - (-0,76) = +1,56 V (Spontan; 2Ag⁺ + Zn → 2Ag + Zn²⁺)",
+            "Fe/Cu: E°sel = +0,34 - (-0,44) = +0,78 V (Spontan)",
+            "Mg/Zn: E°sel = -0,76 - (-2,37) = +1,61 V (Spontan)",
+            "Cu + Zn²⁺: E°sel = -0,76 - (+0,34) = -1,10 V (Non-spontan, tidak ada arus)"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Jika kepingan tembaga (Cu, E° = +0,34 V) dicelupkan ke dalam larutan seng sulfat (ZnSO₄, E° Zn = -0,76 V), mengapa tidak timbul arus listrik?",
+        "options": [
+          "Karena reaksi menghasilkan E°sel bernilai negatif (-1,10 V) sehingga reaksi berlangsung tidak spontan.",
+          "Karena jembatan garam menghambat larutnya tembaga.",
+          "Karena kedua logam memiliki massa jenis yang sama.",
+          "Karena voltmeter memerlukan tegangan minimal di atas +2,00 V."
+        ],
+        "correctAnswer": 0,
+        "correctIndex": 0,
+        "explanation": "Pada pasangan tersebut, Cu akan bertindak sebagai anoda dan Zn²⁺ sebagai katoda dengan E°sel = E°katoda - E°anoda = -0,76 - (+0,34) = -1,10 V. Karena E°sel < 0, reaksi tidak spontan dan tidak menghasilkan aliran elektron."
+      }
+    },
+    {
+      "stepNumber": 3,
       "title": "Simulasi Sel Volta & Mini Kuis",
       "summary": "Lakukan simulasi interaktif: pilih pasangan elektrode, tentukan anoda dan katoda, hitung E°sel pada mode Uji Pemahaman untuk membuka data reaksi lengkap, lalu kerjakan 5 soal mini kuis di bawahnya.",
       "showSimulation": true,

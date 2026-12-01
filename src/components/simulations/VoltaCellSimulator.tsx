@@ -51,6 +51,7 @@ function formatIonLatex(el: StandardPotential): string {
   return `\\text{${el.symbol}}^{${charge}}\\text{(aq)}`;
 }
 
+// oxlint-disable-next-line react/only-export-components
 export function analyzeVoltaCell(leftId: string, rightId: string): VoltaAnalysis {
   const left = VOLTA_ELECTRODES.find((e) => e.id === leftId) ?? VOLTA_ELECTRODES[1];
   const right = VOLTA_ELECTRODES.find((e) => e.id === rightId) ?? VOLTA_ELECTRODES[6];

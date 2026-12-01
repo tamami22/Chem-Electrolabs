@@ -3,7 +3,14 @@ import { useParams, Link } from 'react-router-dom';
 import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
+import FaradayCalculator from '../components/modules/FaradayCalculator.tsx';
+import InteractiveExerciseCard from '../components/modules/InteractiveExerciseCard.tsx';
 import VoltaCellSimulator from '../components/simulations/VoltaCellSimulator.tsx';
+import Modul1PdfMaterial from '../components/modules/Modul1PdfMaterial.tsx';
+import Modul2PdfMaterial from '../components/modules/Modul2PdfMaterial.tsx';
+import Modul3PdfMaterial from '../components/modules/Modul3PdfMaterial.tsx';
+import Modul4PdfMaterial from '../components/modules/Modul4PdfMaterial.tsx';
+import Modul5PdfMaterial from '../components/modules/Modul5PdfMaterial.tsx';
 import ElectrolysisSimulatorFrame from '../components/simulations/ElectrolysisSimulatorFrame.tsx';
 import ModuleSummaryAndPractice from '../components/modules/ModuleSummaryAndPractice.tsx';
 import FormattedText from '../components/ui/FormattedText.tsx';
@@ -17,6 +24,7 @@ import {
   CheckCircle2,
   ChevronRight,
   BookOpen,
+  Zap,
   Lightbulb,
   AlertTriangle,
   HelpCircle,
@@ -28,6 +36,12 @@ export default function ModulePage() {
 
   // State langkah aktif (step-by-step: 0 sampai steps.length - 1)
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [prevSlug, setPrevSlug] = useState(slug);
+
+  if (slug !== prevSlug) {
+    setPrevSlug(slug);
+    setCurrentStepIndex(0);
+  }
 
   if (!currentModule) {
     return (
@@ -150,6 +164,29 @@ export default function ModulePage() {
       </div>
 
       {/* =========================================================================
+          2B. BAHAN AJAR RESMI BAB (Tampil 1 Kali di Atas Langkah Pembelajaran)
+         ========================================================================= */}
+      {currentModule.id === 'modul-1' && <Modul1PdfMaterial />}
+      {currentModule.id === 'modul-2' && (
+        <Modul2PdfMaterial
+          stepNumber={currentStep.stepNumber}
+          isSimulationStep={!!currentStep.showSimulation}
+        />
+      )}
+      {currentModule.id === 'modul-3' && (
+        <Modul3PdfMaterial
+          stepNumber={currentStep.stepNumber}
+          onSelectStep={handleSelectStep}
+        />
+      )}
+      {currentModule.id === 'modul-4' && (
+        <Modul4PdfMaterial stepNumber={currentStep.stepNumber} />
+      )}
+      {currentModule.id === 'modul-5' && (
+        <Modul5PdfMaterial stepNumber={currentStep.stepNumber} />
+      )}
+
+      {/* =========================================================================
           3. INDIKATOR PROGRES LANGKAH (STEP PROGRESS)
          ========================================================================= */}
       <div className="bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
@@ -187,6 +224,11 @@ export default function ModulePage() {
           {currentModule.steps.map((st, idx) => {
             const isActive = idx === currentStepIndex;
             const isCompleted = idx < currentStepIndex;
+            const simSuffix = st.showSimulation
+              ? currentModule.simulationType === 'faraday'
+                ? ' • Kalkulator'
+                : ' • Simulasi'
+              : '';
 
             return (
               <button
@@ -199,17 +241,21 @@ export default function ModulePage() {
                     ? 'bg-sky-600 text-white shadow-sm ring-2 ring-sky-300'
                     : isCompleted
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
+                    : st.showSimulation
+                    ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100'
                     : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'
                 }`}
               >
                 {isCompleted ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                ) : st.showSimulation ? (
+                  <Zap className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-amber-300' : 'text-amber-600'}`} />
                 ) : (
                   <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">
                     {st.stepNumber}
                   </span>
                 )}
-                <span>Langkah {st.stepNumber}</span>
+                <span>Langkah {st.stepNumber}{simSuffix}</span>
               </button>
             );
           })}
@@ -246,11 +292,15 @@ export default function ModulePage() {
           </div>
         )}
 
-        {/* Tiga Tab Representasi Johnstone (Makroskopik, Submikroskopik, Simbolik) */}
-        <TripleRepTabs
-          key={`${currentModule.id}-step-${currentStep.stepNumber}`}
-          tripleRep={currentStep.tripleRep}
-        />
+        {/* Tiga Tab Representasi Johnstone (Hanya pada langkah materi, tidak berulang di langkah simulasi/kalkulator) */}
+        {!currentStep.showSimulation && (
+          <TripleRepTabs
+            key={`${currentModule.id}-step-${currentStep.stepNumber}`}
+            moduleId={currentModule.id}
+            stepNumber={currentStep.stepNumber}
+            tripleRep={currentStep.tripleRep}
+          />
+        )}
 
         {/* Konsep Kunci (Jika Ada) */}
         {currentStep.keyConcept && (
@@ -274,9 +324,38 @@ export default function ModulePage() {
           </div>
         )}
 
-        {/* Simulasi Interaktif Sel Volta (Langkah dengan showSimulation) */}
+        {/* Simulasi Interaktif & Kalkulator (Sesuai Langkah showSimulation) */}
         {currentModule.simulationType === 'volta' && currentStep.showSimulation && (
           <VoltaCellSimulator />
+        )}
+
+        {currentModule.simulationType === 'electrolysis' && currentStep.showSimulation && (
+          <section
+            id="simulasi-elektrolisis"
+            aria-labelledby="electrolysis-simulation-title"
+            className="pt-2 space-y-4 animate-in fade-in duration-200"
+          >
+            <div className="space-y-1">
+              <h2
+                id="electrolysis-simulation-title"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+              >
+                Simulasi Interaktif Elektrolisis
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600">
+                Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
+              <ElectrolysisSimulatorFrame />
+            </div>
+          </section>
+        )}
+
+        {currentModule.simulationType === 'faraday' && currentStep.showSimulation && (
+          <section id="kalkulator-faraday" className="pt-2 animate-in fade-in duration-200">
+            <FaradayCalculator />
+          </section>
         )}
 
         {/* Quick Check Formatif Per Langkah (Jika Ada) */}
@@ -311,15 +390,6 @@ export default function ModulePage() {
               ))}
             </div>
           </div>
-        )}
-
-        {/* Rangkuman & Latihan Mandiri (Ditampilkan pada Langkah Terakhir) */}
-        {currentStepIndex === totalSteps - 1 && (
-          <ModuleSummaryAndPractice
-            moduleNumber={currentModule.moduleNumber}
-            summaryPoints={currentModule.summaryPoints}
-            practiceProblems={currentModule.practiceProblems}
-          />
         )}
 
         {/* =========================================================================
@@ -358,55 +428,63 @@ export default function ModulePage() {
         </div>
       </section>
 
-      {currentModule.simulationType === 'electrolysis' && (
-        <section aria-labelledby="electrolysis-simulation-title" className="space-y-4">
-          <div className="space-y-1">
-            <h2
-              id="electrolysis-simulation-title"
-              className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
-            >
-              Simulasi Interaktif Elektrolisis
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
-            </p>
-          </div>
-          <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
-            <ElectrolysisSimulatorFrame />
-          </div>
-        </section>
-      )}
-
       {/* =========================================================================
-          6. KARTU EVALUASI KUIS ASESMEN (Tetap Terpisah di Halaman Asesmen)
+          6. BAGIAN AKHIR MODUL: RANGKUMAN, LATIHAN & ASESMEN
+          (Hanya tampil di langkah paling akhir setelah materi & simulasi selesai)
          ========================================================================= */}
-      {currentModule.quiz && currentModule.quiz.length > 0 && (
-        <section className="pt-4">
-          <div className="bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
-            <div className="space-y-2 text-center sm:text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
-                <Award className="w-3.5 h-3.5" />
-                <span>Evaluasi Akhir Modul {currentModule.moduleNumber}</span>
-              </div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                Uji Penguasaan Konsep Mandiri
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-                Kerjakan {currentModule.quiz.filter((q) => q.type === 'multiple_choice').length} butir
-                soal pilihan ganda di halaman <strong>Asesmen</strong> untuk menguji pemahaman konsep
-                tiga representasi kimia dan mencatat rekam skor terbaik Anda.
-              </p>
-            </div>
+      {currentStepIndex === totalSteps - 1 && (
+        <div className="pt-4 space-y-6 border-t-2 border-slate-200 animate-in fade-in duration-200">
+          {/* Rangkuman & Latihan Mandiri (Jika Ada, mis. Modul 1) */}
+          <ModuleSummaryAndPractice
+            moduleNumber={currentModule.moduleNumber}
+            summaryPoints={currentModule.summaryPoints}
+            practiceProblems={currentModule.practiceProblems}
+          />
 
-            <Link
-              to={`/asesmen?modul=${currentModule.id}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow-md shadow-sky-600/20 transition-all min-h-[44px] shrink-0"
-            >
-              <span>Buka Kuis Asesmen Modul {currentModule.moduleNumber}</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
+          {/* Latihan Interaktif Modul */}
+          {currentModule.exercises && currentModule.exercises.length > 0 && (
+            <section id="latihan-modul" className="space-y-4">
+              {currentModule.exercises.map((ex) => (
+                <InteractiveExerciseCard
+                  key={ex.id}
+                  moduleId={currentModule.id}
+                  exercise={ex}
+                />
+              ))}
+            </section>
+          )}
+
+          {/* Kartu Evaluasi Kuis Asesmen (Halaman Asesmen Terpisah) */}
+          {currentModule.quiz && currentModule.quiz.length > 0 && (
+            <section aria-labelledby="asesmen-modul-title">
+              <div className="bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+                <div className="space-y-2 text-center sm:text-left">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+                    <Award className="w-3.5 h-3.5" />
+                    <span>Evaluasi Akhir Modul {currentModule.moduleNumber}</span>
+                  </div>
+                  <h2 id="asesmen-modul-title" className="text-lg sm:text-xl font-extrabold text-slate-900">
+                    Uji Penguasaan Konsep Mandiri
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
+                    Setelah mempelajari materi dan simulasi, kerjakan{' '}
+                    {currentModule.quiz.filter((q) => q.type === 'multiple_choice').length} butir
+                    soal pilihan ganda di halaman <strong>Asesmen</strong> terpisah untuk mencatat
+                    rekam skor terbaik Anda.
+                  </p>
+                </div>
+
+                <Link
+                  to={`/asesmen?modul=${currentModule.id}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow-md shadow-sky-600/20 transition-all min-h-[44px] shrink-0"
+                >
+                  <span>Buka Kuis Asesmen Modul {currentModule.moduleNumber}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </section>
+          )}
+        </div>
       )}
     </div>
   );

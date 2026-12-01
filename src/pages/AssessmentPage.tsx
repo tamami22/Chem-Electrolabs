@@ -4,6 +4,7 @@ import { modules } from '../content/index.ts';
 import { getBestQuizScore } from '../lib/storage.ts';
 import { useStudentStore } from '../stores/useStudentStore.ts';
 import QuizPlayer from '../components/quiz/QuizPlayer.tsx';
+import FinalAssessmentPlayer from '../components/quiz/FinalAssessmentPlayer.tsx';
 import {
   Award,
   CheckCircle2,
@@ -24,6 +25,7 @@ export default function AssessmentPage() {
   const { studentName, className: studentClass } = useStudentStore();
 
   const modulParam = searchParams.get('modul');
+  const modeParam = searchParams.get('mode');
 
   // Cari modul yang aktif bila ada parameter di URL (?modul=modul-1 atau ?modul=1-redoks)
   const activeModule = useMemo(() => {
@@ -39,6 +41,18 @@ export default function AssessmentPage() {
   const handleBackToList = () => {
     setSearchParams({});
   };
+
+  // TAMPILAN 0: ASESMEN AKHIR KOMPREHENSIF (TP7)
+  if (modeParam === 'akhir') {
+    return (
+      <div className="space-y-6 py-4 max-w-4xl mx-auto">
+        <FinalAssessmentPlayer
+          onBackToList={handleBackToList}
+          onFinish={handleQuizFinish}
+        />
+      </div>
+    );
+  }
 
   // TAMPILAN 1: PENGERJAAN KUIS MODUL TERTENTU
   if (activeModule) {
@@ -232,6 +246,32 @@ export default function AssessmentPage() {
             </div>
           );
         })}
+      </div>
+
+      {/* Kotak Asesmen Akhir Komprehensif (TP7) */}
+      <div className="bg-gradient-to-r from-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md border border-indigo-700/60">
+        <div className="space-y-2 text-center sm:text-left">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">
+            <Award className="w-3.5 h-3.5 text-amber-300" />
+            <span>Asesmen Akhir Komprehensif &bull; TP7 (Sintesis Tiga Representasi)</span>
+          </div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-white">
+            Ujian Akhir Terpadu (15 Soal Lintas TP + Tugas 3 Representasi)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
+            Mengukur penguasaan terpadu seluruh modul (TP1–TP6) dan kemampuan menyusun penjelasan makroskopik, submikroskopik, dan simbolik dengan rincian skor per TP yang dapat dicetak atau diunduh.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setSearchParams({ mode: 'akhir' })}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-md transition-all min-h-[44px] shrink-0 cursor-pointer"
+        >
+          <Sparkles className="w-4 h-4" />
+          <span>Mulai Asesmen Akhir (TP7)</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
 
       {/* Kotak Petunjuk & Standar Kuis */}
