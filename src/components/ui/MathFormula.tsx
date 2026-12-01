@@ -42,7 +42,7 @@ export default function MathFormula({
 
   return (
     <span
-      className={`inline-block overflow-x-auto max-w-full align-middle text-inherit scrollbar-thin ${className}`}
+      className={`inline-block overflow-x-auto max-w-full align-middle text-inherit scrollbar-thin pixel-math-inline ${className}`}
       aria-label={ariaLabel || formula}
       dangerouslySetInnerHTML={{ __html: html }}
     />

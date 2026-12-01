@@ -2,9 +2,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { modules } from '../content/index.ts';
 import { getBestQuizScore } from '../lib/storage.ts';
 import { useStudentStore } from '../stores/useStudentStore.ts';
+import PixelLabScene from '../components/ui/PixelLabScene.tsx';
 import {
   ArrowRight,
-  Sparkles,
   Layers,
   Clock,
   Eye,
@@ -26,49 +26,33 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12 sm:space-y-16 py-4">
-      {/* =========================================================================
-          1. HERO SECTION (Kontras Tinggi WCAG 2.1 AA >= 4.5:1)
-         ========================================================================= */}
-      <section className="bg-slate-900 text-white rounded-3xl p-6 sm:p-12 shadow-xl relative overflow-hidden border border-slate-800">
-        {/* Dekorasi Latar Lembut */}
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-3xl space-y-5 relative z-10">
-          {/* Badge Pengenal Platform */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-950/80 text-sky-200 border border-sky-400/40 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-sky-300" />
-            <span>Laboratorium Elektrokimia Virtual SMA Kelas XII</span>
-          </div>
-
-          {/* Judul Hero dengan Kontras Sangat Terang (White & Sky-300 pada Slate-900) */}
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-            Kuasai Elektrokimia Lewat{' '}
-            <span className="text-sky-300">Tiga Representasi Kimia</span>
+      <section className="pixel-hero">
+        <div className="pixel-hero__copy">
+          <h1 className="pixel-hero__title">
+            <span className="pixel-hero__title-primary">Kuasai Elektrokimia</span>
+            <span className="pixel-hero__title-secondary">Lewat Tiga Representasi Kimia</span>
           </h1>
-
-          {/* Satu Kalimat Penjelasan Ringkas & Lugas */}
-          <p className="text-slate-100 text-base sm:text-lg leading-relaxed font-normal max-w-2xl">
+          <p className="pixel-hero__eyebrow">Laboratorium Elektrokimia Virtual SMA Kelas XII</p>
+          <p className="pixel-hero__description">
             Hubungkan gejala fisik kasat mata (makroskopik), perpindahan partikel elektron dan ion (submikroskopik), serta perumusan persamaan reaksi dan potensial sel standar (simbolik) secara paralel.
           </p>
 
-          {/* Tombol Utama & Tautan Guru */}
-          <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="pixel-hero__actions">
             {isEntered && studentName ? (
               <>
                 <button
                   type="button"
                   onClick={handleStartLearning}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-md shadow-sky-500/25 transition-all min-h-[44px] cursor-pointer"
+                  className="pixel-button pixel-button--primary"
                 >
-                  <UserCheck className="w-4 h-4 text-slate-900" />
+                  <UserCheck className="h-4 w-4" />
                   <span>Lanjutkan sebagai {studentName}</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
-
                 <button
                   type="button"
                   onClick={() => navigate('/masuk')}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-slate-100 border border-white/20 transition-all min-h-[44px] cursor-pointer"
+                  className="pixel-button pixel-button--secondary"
                 >
                   <span>Ganti Identitas Siswa</span>
                 </button>
@@ -77,27 +61,23 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleStartLearning}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-extrabold bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-md shadow-sky-500/25 transition-all min-h-[44px] cursor-pointer"
+                className="pixel-button pixel-button--primary"
               >
                 <span>Mulai Belajar</span>
-                <ArrowRight className="w-4 h-4 ml-1" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             )}
 
-            {/* Tautan Kecil Masuk Guru */}
-            <div className="sm:ml-3 flex items-center justify-center sm:justify-start">
-              <Link
-                to="/guru"
-                className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white underline underline-offset-4 font-medium py-2 px-2 transition-colors min-h-[44px]"
-              >
-                <Lock className="w-3.5 h-3.5 text-slate-400" />
-                <span>Masuk Guru &rarr;</span>
-              </Link>
-            </div>
+            <Link to="/guru" className="pixel-hero__teacher-link">
+              <Lock className="h-4 w-4" />
+              <span>Masuk Guru →</span>
+            </Link>
           </div>
         </div>
+        <div className="pixel-hero__art">
+          <PixelLabScene />
+        </div>
       </section>
-
       {/* =========================================================================
           2. TIGA KARTU REPRESENTASI KIMIA (Johnstone Triplet)
          ========================================================================= */}

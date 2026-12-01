@@ -151,7 +151,7 @@ export default function Modul2PdfMaterial({
           {activeTab === 'daniell' && (
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Pertanyaan Pemantik */}
-              <div className="p-4 bg-amber-50/80 border border-amber-200/90 rounded-2xl flex items-start gap-3">
+              <div className="pixel-chemistry-warning p-4 bg-amber-50/80 border border-amber-200/90 rounded-2xl flex items-start gap-3">
                 <HelpCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <h4 className="text-xs sm:text-sm font-extrabold text-amber-950">
@@ -202,9 +202,9 @@ export default function Modul2PdfMaterial({
                 </span>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
                   {/* Ilustrasi Kotak Sel Daniell */}
-                  <div className="w-full max-w-md bg-white border border-sky-300 rounded-xl p-4 shadow-2xs space-y-3 text-center">
-                    <div className="flex items-center justify-between px-6 text-[11px] font-extrabold">
-                      <span className="text-sky-700 flex items-center gap-1">
+                  <div className="pixel-daniell-figure w-full max-w-md bg-white border border-sky-300 rounded-xl p-4 shadow-2xs space-y-3 text-center">
+                    <div className="flex items-center justify-between gap-2 px-2 text-xs font-extrabold">
+                      <span className="pixel-daniell-electron flex items-center gap-1">
                         &larr; Aliran Elektron (e⁻)
                       </span>
                       <span className="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">
@@ -214,7 +214,7 @@ export default function Modul2PdfMaterial({
 
                     {/* Sketsa Bejana */}
                     <div className="grid grid-cols-2 gap-3 pt-2">
-                      <div className="border-2 border-slate-300 bg-slate-100/70 rounded-lg p-2.5 space-y-1">
+                      <div className="pixel-daniell-anode border-2 border-slate-300 bg-slate-100/70 rounded-lg p-2.5 space-y-1">
                         <span className="text-[11px] font-extrabold text-slate-800 block">Anode (−): Zn</span>
                         <div className="h-10 bg-slate-300 rounded flex items-center justify-center text-[10px] font-mono text-slate-700">
                           Batang Zn
@@ -222,7 +222,7 @@ export default function Modul2PdfMaterial({
                         <span className="text-[10px] text-slate-500 block">Larutan ZnSO₄ (Zn²⁺)</span>
                         <span className="text-[10px] font-bold text-rose-700 block">Massa Menipis</span>
                       </div>
-                      <div className="border-2 border-amber-300 bg-amber-50/50 rounded-lg p-2.5 space-y-1">
+                      <div className="pixel-daniell-cathode border-2 border-amber-300 bg-amber-50/50 rounded-lg p-2.5 space-y-1">
                         <span className="text-[11px] font-extrabold text-amber-900 block">Katode (+): Cu</span>
                         <div className="h-10 bg-amber-600 rounded flex items-center justify-center text-[10px] font-mono text-white">
                           Batang Cu
@@ -231,7 +231,7 @@ export default function Modul2PdfMaterial({
                         <span className="text-[10px] font-bold text-emerald-700 block">Massa Menebal</span>
                       </div>
                     </div>
-                    <div className="p-1.5 bg-slate-50 border border-dashed border-slate-300 rounded text-[10px] font-semibold text-slate-600">
+                    <div className="pixel-daniell-salt-bridge p-2 bg-slate-50 border border-dashed border-slate-300 rounded text-xs font-semibold">
                       Jembatan Garam (KNO₃ / KCl) Menghubungkan Kedua Larutan
                     </div>
                   </div>
@@ -379,7 +379,7 @@ export default function Modul2PdfMaterial({
           {activeTab === 'deret' && (
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Pertanyaan Pemantik */}
-              <div className="p-4 bg-amber-50/80 border border-amber-200/90 rounded-2xl flex items-start gap-3">
+              <div className="pixel-chemistry-warning p-4 bg-amber-50/80 border border-amber-200/90 rounded-2xl flex items-start gap-3">
                 <HelpCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <h4 className="text-xs sm:text-sm font-extrabold text-amber-950">

@@ -647,7 +647,7 @@ export default function VoltaCellSimulator() {
           {quizMode ? (
             <form
               onSubmit={handleCheckQuiz}
-              className="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 space-y-4"
+              className="pixel-quiz-panel p-4 sm:p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 space-y-4"
             >
               <div className="space-y-1">
                 <h3 className="text-sm font-extrabold text-slate-900">

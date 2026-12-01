@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00+07:00",
+  "title": "Design System: Chem-ElectroLabs",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Arcade Violet", "canonical": "#9b7bff", "tonalRamp": ["#171222", "#271d43", "#382866", "#4d368b", "#6547b1", "#795ad0", "#a58cff", "#e7ddff"] },
+      "primary-deep": { "role": "primary", "displayName": "Deep Violet", "canonical": "#7955e8", "tonalRamp": ["#130e24", "#24173f", "#36215e", "#4b2c80", "#6139a4", "#7955e8", "#aa91f2", "#e3d9ff"] },
+      "primary-surface": { "role": "primary", "displayName": "Violet Panel Tint", "canonical": "#292340", "tonalRamp": ["#101016", "#191624", "#292340", "#3a3356", "#514a6e", "#6e668a", "#aaa4bf", "#e5e2ef"] },
+      "secondary": { "role": "secondary", "displayName": "Electron Lime", "canonical": "#c7ff4a", "tonalRamp": ["#171c0e", "#293516", "#3d521d", "#587527", "#769b32", "#9cc83e", "#c7ff4a", "#edffc8"] },
+      "secondary-surface": { "role": "secondary", "displayName": "Lime Shadow Surface", "canonical": "#263716", "tonalRamp": ["#10140c", "#1a2510", "#263716", "#374b20", "#4b6429", "#648537", "#91b655", "#d8efb6"] },
+      "anode-orange": { "role": "tertiary", "displayName": "Anode Orange", "canonical": "#ffad5a", "tonalRamp": ["#21150d", "#382315", "#55351d", "#754925", "#9a602e", "#c2793d", "#ffad5a", "#ffe1c2"] },
+      "anode-surface": { "role": "tertiary", "displayName": "Oxidation Surface", "canonical": "#392719", "tonalRamp": ["#15100c", "#25190f", "#392719", "#503921", "#6b4c2c", "#8e673f", "#b9926e", "#ead7c3"] },
+      "cathode-cyan": { "role": "tertiary", "displayName": "Cathode Cyan", "canonical": "#61e8ff", "tonalRamp": ["#0d191c", "#132b31", "#19424b", "#205d6b", "#2a7f91", "#3baac1", "#61e8ff", "#cff9ff"] },
+      "cathode-surface": { "role": "tertiary", "displayName": "Reduction Surface", "canonical": "#12343d", "tonalRamp": ["#0c1416", "#102329", "#12343d", "#194b57", "#216776", "#32899a", "#68b8c6", "#c0e6eb"] },
+      "neutral-bg": { "role": "neutral", "displayName": "Night Canvas", "canonical": "#090a18", "tonalRamp": ["#090a18", "#10111f", "#191a29", "#252633", "#373842", "#555660", "#888994", "#d8d8df"] },
+      "neutral-panel": { "role": "neutral", "displayName": "Lab Panel", "canonical": "#11142a", "tonalRamp": ["#0b0d18", "#11142a", "#1c2038", "#2a2e48", "#3d415a", "#5a5e74", "#898c9b", "#d6d7de"] },
+      "neutral-raised": { "role": "neutral", "displayName": "Raised Panel", "canonical": "#191e3c", "tonalRamp": ["#0b0d18", "#12162d", "#191e3c", "#292f50", "#3c4368", "#586184", "#8790ac", "#d5d8e3"] },
+      "neutral-text": { "role": "neutral", "displayName": "Bright Chalk", "canonical": "#f7f6ff", "tonalRamp": ["#171624", "#302f3c", "#4d4c59", "#6a6977", "#898896", "#aaa9b6", "#ceced8", "#f7f6ff"] },
+      "neutral-copy": { "role": "neutral", "displayName": "Soft Chalk", "canonical": "#dddaf0", "tonalRamp": ["#171624", "#302e3b", "#4c4a58", "#696775", "#888693", "#a8a6b3", "#c6c4d2", "#dddaf0"] },
+      "neutral-muted": { "role": "neutral", "displayName": "Muted Lavender", "canonical": "#aaa8c6", "tonalRamp": ["#161622", "#2b2a3a", "#454455", "#605f70", "#7a798a", "#9291a5", "#aaa8c6", "#e3e1ef"] },
+      "neutral-border": { "role": "neutral", "displayName": "Violet Slate", "canonical": "#45416f", "tonalRamp": ["#11111b", "#201f32", "#302e4a", "#45416f", "#5e5a8b", "#7e7ab0", "#aaa7cd", "#e0def0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Pixel Display", "purpose": "Hero and lesson headings in Pixelify Sans." },
+      "body": { "displayName": "Readable Body", "purpose": "Paragraphs, tables, controls, and chemistry content in Plus Jakarta Sans." },
+      "label": { "displayName": "Pixel Label", "purpose": "Compact navigation and state labels only." }
+    },
+    "shadows": [
+      { "name": "tactile-action", "value": "4px 4px 0 #03040d", "purpose": "Primary and secondary actions." },
+      { "name": "hero-slab", "value": "8px 8px 0 #03040d", "purpose": "Home hero panel." },
+      { "name": "small-badge-lift", "value": "3px 3px 0 #03040d", "purpose": "Brand mark and active compact navigation." }
+    ],
+    "motion": [
+      { "name": "step-motion", "value": "120ms steps(2, end)", "purpose": "Small tactile button hover/press transitions." },
+      { "name": "lab-glow", "value": "2.4s steps(2, end)", "purpose": "Subtle lamp pulse in the original hero illustration; disabled for reduced motion." },
+      { "name": "electron-flow", "value": "1.6s steps(3, end)", "purpose": "Gentle lime electron pulse in the hero illustration; disabled for reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-stack", "value": "767px" },
+      { "name": "desktop-navigation", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main learning action with lime emphasis and tactile lift.",
+      "html": "<button class=\"ds-btn-primary\"><span>Mulai Belajar</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border:2px solid transparent;border-radius:0;background:#c7ff4a;color:#10120a;box-shadow:4px 4px 0 #03040d;font:800 14px/1.25 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform 120ms steps(2,end),box-shadow 120ms steps(2,end),background-color 120ms linear}.ds-btn-primary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.ds-btn-primary:hover{transform:translate(-1px,-1px);background:#d8ff83;box-shadow:5px 5px 0 #03040d}.ds-btn-primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #03040d}.ds-btn-primary:focus-visible{outline:3px solid #61e8ff;outline-offset:4px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting action with violet outline on a raised navy surface.",
+      "html": "<button class=\"ds-btn-secondary\">Ganti Identitas Siswa</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:12px 16px;border:2px solid #9b7bff;border-radius:0;background:#191e3c;color:#f7f6ff;box-shadow:4px 4px 0 #03040d;font:800 14px/1.25 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform 120ms steps(2,end),box-shadow 120ms steps(2,end)}.ds-btn-secondary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #03040d}.ds-btn-secondary:focus-visible{outline:3px solid #61e8ff;outline-offset:4px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Dark high-contrast field for the existing student name/class flow.",
+      "html": "<label class=\"ds-field\"><span>Nama siswa</span><input type=\"text\" placeholder=\"Nama siswa\" /></label>",
+      "css": ".ds-field{display:grid;gap:6px;color:#dddaf0;font:700 14px/1.4 'Plus Jakarta Sans',sans-serif}.ds-field input{min-height:44px;padding:10px 12px;border:1px solid #45416f;border-radius:0;background:#0c1022;color:#f7f6ff;font:400 16px/1.4 'Plus Jakarta Sans',sans-serif;caret-color:#c7ff4a}.ds-field input::placeholder{color:#aaa8c6}.ds-field input:focus-visible{outline:3px solid #61e8ff;outline-offset:3px}"
+    },
+    {
+      "name": "Active Navigation Link",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Current route in the desktop or mobile application navigation.",
+      "html": "<a class=\"ds-nav-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/></svg><span>Beranda</span></a>",
+      "css": ".ds-nav-active{display:inline-flex;min-height:44px;align-items:center;gap:8px;padding:8px 12px;border:1px solid #c7ff4a;border-radius:0;background:#202536;color:#c7ff4a;box-shadow:3px 3px 0 #03040d;text-decoration:none;font:700 14px/1.25 'Pixelify Sans',sans-serif}.ds-nav-active svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}.ds-nav-active:focus-visible{outline:3px solid #61e8ff;outline-offset:3px}"
+    },
+    {
+      "name": "Content Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Dark, square-edged surface for lesson and explanatory content.",
+      "html": "<article class=\"ds-panel\"><h2>Level 1</h2><p>Ikuti jalur pembelajaran elektrokimia.</p></article>",
+      "css": ".ds-panel{padding:20px;border:2px solid #45416f;border-radius:0;background:#11142a;color:#dddaf0;box-shadow:4px 4px 0 #03040d;font:400 16px/1.6 'Plus Jakarta Sans',sans-serif}.ds-panel h2{margin:0 0 10px;color:#f7f6ff;font:700 24px/1.2 'Pixelify Sans',sans-serif;letter-spacing:-.02em}.ds-panel p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pixel Chemistry Quest",
+    "overview": "Chem-ElectroLabs turns electrochemistry study into a focused retro game journey. A midnight navy canvas, fine pixel grid, sparse lime stars, and violet navigation frame original chemistry lab illustrations. The visual world is playful at the edges while lesson text and chemical notation remain easy to read.\n\nPixel lettering belongs to headings and compact labels. Plus Jakarta Sans carries paragraphs, controls, and tables. Inline SVG geometry depicts the lab, electrodes, ions, and electron path. Existing lesson and quiz behavior remains the source of progress and feedback.",
+    "keyCharacteristics": [
+      "Dark navy pixel canvas with a restrained grid and scattered stars.",
+      "Violet navigation; lime electrons and progress; orange anode/oxidation; cyan cathode/reduction.",
+      "Crisp inline vector chemistry scenes and square, tactile controls.",
+      "Readable sans-serif body and formula content."
+    ],
+    "rules": [
+      { "name": "The Chemistry Color Rule", "body": "Keep orange for anode/oxidation, cyan for cathode/reduction, and lime for electrons/current/progress wherever those meanings appear.", "section": "colors" },
+      { "name": "The Readable Formula Rule", "body": "Use a clear sans-serif or math renderer for paragraphs, tables, reactions, and formulas; reserve pixel lettering for headings and compact labels.", "section": "typography" },
+      { "name": "The Pixel Depth Rule", "body": "Use a hard, square offset shadow with an outlined surface; keep the background and panel hierarchy visible beneath it.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the established color meanings for electrode roles and electrons.",
+      "Do keep formulas and lesson paragraphs in readable sans-serif or math text.",
+      "Do preserve horizontal scrolling for wide chemistry tables on mobile.",
+      "Do provide visible keyboard focus and honor reduced-motion preferences.",
+      "Do use original inline SVG or CSS pixel assets."
+    ],
+    "donts": [
+      "Don't use pixel lettering for long passages, tables, or equations.",
+      "Don't blur shadows or add glass-like surfaces to pixel panels.",
+      "Don't add decorative mascots, imagery, or game scoring that changes chemistry content or learning rules."
+    ]
+  }
+}

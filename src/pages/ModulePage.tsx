@@ -94,7 +94,7 @@ export default function ModulePage() {
   };
 
   return (
-    <div className="space-y-6 sm:space-y-8 py-4 max-w-5xl mx-auto">
+    <div className="pixel-module space-y-6 sm:space-y-8 py-4 max-w-5xl mx-auto">
       {/* =========================================================================
           1. NAVIGASI ATAS: KEMBALI KE PETA BELAJAR
          ========================================================================= */}
@@ -121,7 +121,7 @@ export default function ModulePage() {
       {/* =========================================================================
           2. HEADER MODUL: JUDUL, TP, & TUJUAN PEMBELAJARAN
          ========================================================================= */}
-      <div className="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+      <div className="pixel-level-header bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-50 text-sky-700 border border-sky-200">
@@ -189,7 +189,7 @@ export default function ModulePage() {
       {/* =========================================================================
           3. INDIKATOR PROGRES LANGKAH (STEP PROGRESS)
          ========================================================================= */}
-      <div className="bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+      <div className="pixel-level-progress bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-sky-600 shrink-0" />
@@ -207,9 +207,9 @@ export default function ModulePage() {
         </div>
 
         {/* Visual Progress Bar Track */}
-        <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+        <div className="pixel-xp-track w-full h-3 bg-slate-100 overflow-hidden border border-slate-200">
           <div
-            className="h-full bg-gradient-to-r from-sky-500 to-indigo-600 rounded-full transition-all duration-300"
+            className="pixel-xp-fill h-full transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
             role="progressbar"
             aria-valuenow={progressPercent}
@@ -236,7 +236,7 @@ export default function ModulePage() {
                 type="button"
                 onClick={() => handleSelectStep(idx)}
                 aria-label={`Langkah ${st.stepNumber}: ${st.title}`}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-500 ${
+                className={`pixel-level-step flex items-center gap-1.5 px-3 py-2 text-xs font-bold transition-all min-h-[44px] cursor-pointer ${
                   isActive
                     ? 'bg-sky-600 text-white shadow-sm ring-2 ring-sky-300'
                     : isCompleted
@@ -283,7 +283,7 @@ export default function ModulePage() {
 
         {/* Pertanyaan Pemantik (Jika Ada) */}
         {currentStep.starterQuestion && (
-          <div className="p-4 rounded-2xl bg-amber-50/80 border-l-4 border-amber-500 border-y border-r border-amber-200 flex items-start gap-3">
+          <div className="p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-500 flex items-start gap-3">
             <HelpCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm text-slate-800 leading-relaxed">
               <span className="font-extrabold text-amber-900">Pertanyaan pemantik: </span>
@@ -304,7 +304,7 @@ export default function ModulePage() {
 
         {/* Konsep Kunci (Jika Ada) */}
         {currentStep.keyConcept && (
-          <div className="p-4 sm:p-5 rounded-2xl bg-sky-50 border-l-4 border-sky-600 border-y border-r border-sky-200 flex items-start gap-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-sky-50 border-2 border-sky-600 flex items-start gap-3">
             <Lightbulb className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
               <span className="font-extrabold text-sky-900 block">Konsep kunci</span>
@@ -315,7 +315,7 @@ export default function ModulePage() {
 
         {/* Catatan Hati-hati (Jika Ada) */}
         {currentStep.cautionNote && (
-          <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border-l-4 border-amber-600 border-y border-r border-amber-200 flex items-start gap-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border-2 border-amber-600 flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
               <span className="font-extrabold text-amber-900 block">Hati-hati</span>

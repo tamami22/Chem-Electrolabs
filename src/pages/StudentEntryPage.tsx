@@ -316,7 +316,7 @@ export default function StudentEntryPage() {
           {/* Tampilan 1: Ada Sesi Tersimpan */}
           {hasSavedProfile && !isEditing ? (
             <div className="space-y-6 animate-in fade-in duration-200">
-              <div className="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3">
+              <div className="pixel-session-card p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-sky-800 text-xs font-extrabold uppercase tracking-wider">
                     <UserCheck className="w-4 h-4 text-sky-600" />
@@ -344,7 +344,7 @@ export default function StudentEntryPage() {
                     )}
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 pt-1 border-t border-sky-100">
+                <p className="pixel-session-summary text-xs text-slate-500 pt-1 border-t border-sky-100">
                   Data dan evaluasi kuis Anda tersimpan dan tersinkronisasi di database Firestore.
                 </p>
               </div>
