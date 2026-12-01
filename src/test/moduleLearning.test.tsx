@@ -97,6 +97,18 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     ).toBeInTheDocument();
   });
 
+  it('embeds the electrolysis simulator in Module 3', () => {
+    renderModule('3-elektrolisis');
+
+    expect(
+      screen.getByRole('heading', { name: /Simulasi Interaktif Elektrolisis/i })
+    ).toBeInTheDocument();
+    expect(screen.getByTitle(/Simulasi elektrolisis interaktif/i)).toHaveAttribute(
+      'src',
+      '/elektrolisis.html'
+    );
+  });
+
   it('navigates through all 5 steps and reveals Rangkuman & Latihan with toggleable Kunci Jawaban on Step 5', () => {
     renderModule('1-redoks');
 

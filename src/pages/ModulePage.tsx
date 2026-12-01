@@ -4,6 +4,7 @@ import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
 import VoltaCellSimulator from '../components/simulations/VoltaCellSimulator.tsx';
+import ElectrolysisSimulatorFrame from '../components/simulations/ElectrolysisSimulatorFrame.tsx';
 import ModuleSummaryAndPractice from '../components/modules/ModuleSummaryAndPractice.tsx';
 import FormattedText from '../components/ui/FormattedText.tsx';
 import {
@@ -356,6 +357,25 @@ export default function ModulePage() {
           )}
         </div>
       </section>
+
+      {currentModule.simulationType === 'electrolysis' && (
+        <section aria-labelledby="electrolysis-simulation-title" className="space-y-4">
+          <div className="space-y-1">
+            <h2
+              id="electrolysis-simulation-title"
+              className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+            >
+              Simulasi Interaktif Elektrolisis
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
+            <ElectrolysisSimulatorFrame />
+          </div>
+        </section>
+      )}
 
       {/* =========================================================================
           6. KARTU EVALUASI KUIS ASESMEN (Tetap Terpisah di Halaman Asesmen)
