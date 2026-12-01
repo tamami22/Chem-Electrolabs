@@ -248,6 +248,18 @@ const GAS_COLORS: Record<string, string> = {
   Cl2: '#c9e24a',
 };
 
+const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+
+const mkIon = (l: string, s: number, x?: number, y?: number): Ion => ({
+  l,
+  s,
+  w: l.length * 6.5 + 10,
+  x: x != null ? x : rnd(CX + EW + 40, AX - 40),
+  y: y != null ? y : rnd(LIQ + 20, BOT - 15),
+  vx: 0,
+  vy: 0,
+});
+
 export default function ElectrolysisSimulator() {
   const [currentKey, setCurrentKey] = useState<ElectrolyteKey>('cu');
   const [isOn, setIsOn] = useState(false);
@@ -278,18 +290,6 @@ export default function ElectrolysisSimulator() {
     stateRef.current.isOn = isOn;
     stateRef.current.voltage = voltage;
   }, [isOn, voltage]);
-
-  const rnd = (a: number, b: number) => a + Math.random() * (b - a);
-
-  const mkIon = (l: string, s: number, x?: number, y?: number): Ion => ({
-    l,
-    s,
-    w: l.length * 6.5 + 10,
-    x: x != null ? x : rnd(CX + EW + 40, AX - 40),
-    y: y != null ? y : rnd(LIQ + 20, BOT - 15),
-    vx: 0,
-    vy: 0,
-  });
 
   const initSimState = (keyToSet: ElectrolyteKey) => {
     const sys = SYSTEMS[keyToSet];
