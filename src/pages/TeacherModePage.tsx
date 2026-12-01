@@ -47,6 +47,7 @@ import {
   syncLocalAttemptsToRoster,
   clearTeacherRoster,
 } from '../features/teacher/teacherStorage.ts';
+import { buildVoltaLkpdHtml } from '../features/teacher/voltaLkpd.ts';
 
 export default function TeacherModePage() {
   // Status Akses Terbuka / Terkunci (sessionStorage)
@@ -71,6 +72,7 @@ export default function TeacherModePage() {
   // State Firestore Loading & Error
   const [isLoadingFirestore, setIsLoadingFirestore] = useState(false);
   const [firestoreError, setFirestoreError] = useState<string | null>(null);
+  const [lkpdExportError, setLkpdExportError] = useState('');
 
   // State Data Roster Siswa
   const [roster, setRoster] = useState<TeacherStudentRecord[]>(() => getTeacherRoster());
@@ -445,35 +447,36 @@ export default function TeacherModePage() {
     }
   };
 
-  // Handler Unduh LKPD Sel Daniell (Modul 2)
-  const handleDownloadLkpd = () => {
-    const lkpdHtml = `<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="utf-8"><title>LKPD Sel Daniell - Chem-ElectroLabs</title>
-<style>body{font-family:sans-serif;max-width:800px;margin:2rem auto;line-height:1.6;color:#1e293b}h1,h2{color:#0369a1}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}</style>
-</head><body>
-<h1>LKPD Praktikum Virtual: Sel Volta (Sel Daniell)</h1>
-<p><strong>Mata Pelajaran:</strong> Kimia Kelas XII SMA &bull; <strong>Tujuan:</strong> TP2 &amp; TP3</p>
-<hr/>
-<h2>A. Pengamatan Tiga Representasi (Pasangan Zn | Cu)</h2>
-<table>
-<tr><th>Level Representasi</th><th>Hasil Pengamatan Siswa</th><th>Panduan Kunci Guru</th></tr>
-<tr><td>1. Makroskopik</td><td><br/><br/></td><td>Voltmeter membaca +1,10 V, lampu menyala, lempeng Zn menyusut, endapan Cu bertambah, warna biru memudar.</td></tr>
-<tr><td>2. Submikroskopik</td><td><br/><br/></td><td>Elektron mengalir dari anode Zn ke katode Cu melalui kawat luar. K+ ke gelas katode, Cl- ke gelas anode.</td></tr>
-<tr><td>3. Simbolik</td><td><br/><br/></td><td>Zn -> Zn2+ + 2e- | Cu2+ + 2e- -> Cu | Notasi: Zn(s) | Zn2+(aq) || Cu2+(aq) | Cu(s) | E°sel = +1,10 V.</td></tr>
-</table>
-<h2>B. Eksperimen Variasi Pasangan Logam Lainnya</h2>
-<p>Catat hasil uji pasangan Mg-Zn (+1,61 V), Fe-Cu (+0,78 V), Cu-Ag (+0,46 V), dan pasangan identik Zn-Zn (0,00 V / non-spontan).</p>
-</body></html>`;
-    const blob = new Blob([lkpdHtml], { type: 'text/html;charset=utf-8' });
-    const url = typeof URL.createObjectURL === 'function' ? URL.createObjectURL(blob) : '#';
+  const handleDownloadLkpdWord = () => {
+    const blob = new Blob([buildVoltaLkpdHtml()], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'LKPD-Sel-Daniell-Modul-2.html';
+    a.download = 'LKPD-Praktikum-Sel-Volta.doc';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handlePrintLkpdPdf = () => {
+    setLkpdExportError('');
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      setLkpdExportError('Jendela cetak diblokir. Izinkan pop-up untuk menyimpan LKPD sebagai PDF.');
+      return;
+    }
+
+    printWindow.opener = null;
+    printWindow.document.open();
+    printWindow.document.write(buildVoltaLkpdHtml());
+    printWindow.document.close();
+    window.setTimeout(() => {
+      if (!printWindow.closed) {
+        printWindow.focus();
+        printWindow.print();
+      }
+    }, 100);
   };
 
   const handleToggleSort = (field: typeof sortField) => {
@@ -1161,25 +1164,30 @@ export default function TeacherModePage() {
         <div className="max-w-2xl space-y-2">
           <h2 className="text-lg font-bold text-white">Unduh Instrumen &amp; Lembar Kerja Siswa (LKPD)</h2>
           <p className="text-xs text-slate-200 leading-relaxed">
-            Format lembar kerja terstruktur yang dirancang khusus untuk memandu siswa mencatat data makroskopik, menggambarkan model submikroskopik, dan merumuskan persamaan reaksi simbolik.
+            LKPD memuat pengamatan tiga representasi, seluruh 28 pasangan berbeda dari delapan logam di simulasi, kontrol Zn–Zn, dan pertanyaan pembahasan. Unduh Word (.doc), atau pilih “Simpan sebagai PDF” pada jendela cetak.
           </p>
         </div>
+        {lkpdExportError && (
+          <p role="alert" className="text-sm text-amber-200">
+            {lkpdExportError}
+          </p>
+        )}
         <div className="flex flex-wrap gap-3 pt-2">
           <button
             type="button"
-            onClick={handleDownloadLkpd}
+            onClick={handleDownloadLkpdWord}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition-colors min-h-[44px] cursor-pointer"
           >
             <Download className="w-4 h-4" />
-            <span>Unduh LKPD Sel Daniell (Modul 2)</span>
+            <span>Unduh LKPD Word (.doc)</span>
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={handlePrintLkpdPdf}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/20 transition-colors min-h-[44px] cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            <span>Cetak Panduan Praktikum Virtual</span>
+            <span>Cetak / Simpan sebagai PDF</span>
           </button>
         </div>
       </div>

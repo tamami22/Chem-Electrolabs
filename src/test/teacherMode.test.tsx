@@ -270,6 +270,19 @@ describe('TeacherModePage Component Access & Session Tests', () => {
     });
   });
 
+  it('offers the complete LKPD exports and reports a blocked PDF popup', async () => {
+    sessionStorage.setItem(TEACHER_SESSION_KEY, 'unlocked');
+    vi.spyOn(teacherStorage, 'getAllFirestoreProgress').mockResolvedValue([]);
+    vi.spyOn(window, 'open').mockReturnValue(null);
+
+    render(<TeacherModePage />);
+
+    expect(await screen.findByRole('button', { name: /Unduh LKPD Word \(\.doc\)/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Cetak \/ Simpan sebagai PDF/i }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/Izinkan pop-up/i);
+  });
+
   it('displays clear error message when Firestore access is denied (permission-denied)', async () => {
     sessionStorage.setItem(TEACHER_SESSION_KEY, 'unlocked');
     const permError = new Error('Missing or insufficient permissions') as Error & { code?: string };
