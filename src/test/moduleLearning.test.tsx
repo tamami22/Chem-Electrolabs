@@ -184,7 +184,7 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.getByRole('link', { name: /Kembali ke Peta Belajar/i })).toBeInTheDocument();
   });
 
-  it('renders electrolysis simulation laboratory on Step 3 of Module 3 (3-elektrolisis)', () => {
+  it('renders electrolysis simulation on Step 3 of Module 3 (3-elektrolisis) with header and TP', () => {
     renderModule('3-elektrolisis');
 
     // Header & TP Modul 3
@@ -193,43 +193,19 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     ).toBeInTheDocument();
 
     // Pada Langkah 1 dan Langkah 2, simulasi belum ditampilkan (materi dahulu)
-    expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
+    expect(screen.queryByTitle(/Simulasi elektrolisis interaktif/i)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
-    expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
+    expect(screen.queryByTitle(/Simulasi elektrolisis interaktif/i)).toBeNull();
 
-    // Pindah ke Langkah 3 lalu pilih tab Lab Virtual Alternatif
+    // Pindah ke Langkah 3: Simulasi Elektrolisis versi main (/elektrolisis.html) langsung muncul
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 3/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Lab Virtual Alternatif/i }));
-
-    // Lab Virtual Simulasi Sel Elektrolisis
-    expect(screen.getByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeInTheDocument();
-    expect(screen.getByText(/Pilih Sistem Elektrolit & Jenis Elektrode:/i)).toBeInTheDocument();
-
-    // Pilihan Sistem Elektrolit
-    expect(screen.getByRole('button', { name: /CuSO₄ \(larutan\).*karbon/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /CuSO₄ \(larutan\).*tembaga/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /NaCl \(larutan\)/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /NaCl \(leburan\)/i })).toBeInTheDocument();
-
-    // Kontrol Daya & Slider Tegangan
-    const togglePowerBtn = screen.getByRole('button', { name: /Nyalakan Arus/i });
-    expect(togglePowerBtn).toBeInTheDocument();
-    const voltageSlider = screen.getByLabelText(/Tegangan Baterai/i);
-    expect(voltageSlider).toBeInTheDocument();
-
-    // Reaksi di Katoda dan Anoda
-    expect(screen.getByText('KATODE (−)')).toBeInTheDocument();
-    expect(screen.getByText('ANODE (+)')).toBeInTheDocument();
-    expect(screen.getByText(/Persamaan Reaksi Total Sel/i)).toBeInTheDocument();
-
-    // Toggle Nyalakan Arus
-    fireEvent.click(togglePowerBtn);
-    expect(screen.getByRole('button', { name: /Matikan Arus/i })).toBeInTheDocument();
-
-    // Tautan Buka Layar Penuh ke /simulasi/elektrolisis.html
-    const fullscreenLink = screen.getByRole('link', { name: /Buka Layar Penuh/i });
-    expect(fullscreenLink).toBeInTheDocument();
-    expect(fullscreenLink).toHaveAttribute('href', '/simulasi/elektrolisis.html');
+    expect(
+      screen.getByRole('heading', { name: /Simulasi Interaktif Elektrolisis/i })
+    ).toBeInTheDocument();
+    expect(screen.getByTitle(/Simulasi elektrolisis interaktif/i)).toHaveAttribute(
+      'src',
+      '/elektrolisis.html'
+    );
   });
 
   it('renders Modul 1 PDF material tabs without latihan PDF tab', () => {

@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
-import ElectrolysisSimulator from '../components/modules/ElectrolysisSimulator.tsx';
 import FaradayCalculator from '../components/modules/FaradayCalculator.tsx';
 import InteractiveExerciseCard from '../components/modules/InteractiveExerciseCard.tsx';
 import VoltaCellSimulator from '../components/simulations/VoltaCellSimulator.tsx';
@@ -37,13 +36,11 @@ export default function ModulePage() {
 
   // State langkah aktif (step-by-step: 0 sampai steps.length - 1)
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [electrolysisView, setElectrolysisView] = useState<'frame' | 'interactive'>('frame');
   const [prevSlug, setPrevSlug] = useState(slug);
 
   if (slug !== prevSlug) {
     setPrevSlug(slug);
     setCurrentStepIndex(0);
-    setElectrolysisView('frame');
   }
 
   if (!currentModule) {
@@ -333,62 +330,25 @@ export default function ModulePage() {
         )}
 
         {currentModule.simulationType === 'electrolysis' && currentStep.showSimulation && (
-          <section id="simulasi-elektrolisis" className="pt-2 space-y-4 animate-in fade-in duration-200">
-            <div className="bg-slate-100/90 border border-slate-200 p-1.5 rounded-2xl inline-flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => setElectrolysisView('frame')}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all min-h-[40px] cursor-pointer ${
-                  electrolysisView === 'frame'
-                    ? 'bg-sky-600 text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-white'
-                }`}
+          <section
+            id="simulasi-elektrolisis"
+            aria-labelledby="electrolysis-simulation-title"
+            className="pt-2 space-y-4 animate-in fade-in duration-200"
+          >
+            <div className="space-y-1">
+              <h2
+                id="electrolysis-simulation-title"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
               >
-                Simulasi Sel Elektrolisis (Utama)
-              </button>
-              <button
-                type="button"
-                onClick={() => setElectrolysisView('interactive')}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all min-h-[40px] cursor-pointer ${
-                  electrolysisView === 'interactive'
-                    ? 'bg-sky-600 text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-white'
-                }`}
-              >
-                Lab Virtual Alternatif
-              </button>
+                Simulasi Interaktif Elektrolisis
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600">
+                Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
+              </p>
             </div>
-
-            {electrolysisView === 'frame' ? (
-              <div aria-labelledby="electrolysis-simulation-title" className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-1">
-                    <h2
-                      id="electrolysis-simulation-title"
-                      className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
-                    >
-                      Simulasi Interaktif Elektrolisis
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-600">
-                      Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
-                    </p>
-                  </div>
-                  <a
-                    href="/elektrolisis.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:border-sky-400 text-slate-700 hover:text-sky-700 transition-all min-h-[40px] shrink-0"
-                  >
-                    <span>Buka Layar Penuh</span>
-                  </a>
-                </div>
-                <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
-                  <ElectrolysisSimulatorFrame />
-                </div>
-              </div>
-            ) : (
-              <ElectrolysisSimulator />
-            )}
+            <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
+              <ElectrolysisSimulatorFrame />
+            </div>
           </section>
         )}
 
