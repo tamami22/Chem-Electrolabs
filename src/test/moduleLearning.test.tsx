@@ -105,7 +105,6 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.queryByTitle(/Simulasi elektrolisis interaktif/i)).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 3/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Simulasi Praktikum Lengkap/i }));
 
     expect(
       screen.getByRole('heading', { name: /Simulasi Interaktif Elektrolisis/i })
@@ -198,8 +197,9 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
     expect(screen.queryByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeNull();
 
-    // Pindah ke Langkah 3: Simulasi Elektrolisis muncul
+    // Pindah ke Langkah 3 lalu pilih tab Lab Virtual Alternatif
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 3/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Lab Virtual Alternatif/i }));
 
     // Lab Virtual Simulasi Sel Elektrolisis
     expect(screen.getByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeInTheDocument();
@@ -311,7 +311,7 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: /3\.3 Aturan Anode/i }));
     expect(screen.getByText(/3\.3 Aturan Reaksi di Anode \(Pengaruh Jenis Elektrode & Anion\)/i)).toBeInTheDocument();
     expect(screen.getByText(/Elektrode Inert \(Pt, Karbon\/Grafit, Au\):/i)).toBeInTheDocument();
-    expect(screen.getByText(/⚡ Simulasi Sel Elektrolisis/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Simulasi Interaktif Elektrolisis/i })).toBeInTheDocument();
 
     // Klik tab 3.4 Reaksi Larutan
     fireEvent.click(screen.getByRole('button', { name: /3\.4 Reaksi Larutan/i }));
