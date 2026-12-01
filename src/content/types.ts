@@ -11,7 +11,8 @@ export type StepVisualType =
   | 'volta-series'
   | 'redox-apple-nail-macro'
   | 'redox-apple-nail-submicro'
-  | 'redox-electron-transfer';
+  | 'redox-electron-transfer'
+  | 'corrosion-nail-experiment';
 
 export interface ContentTable {
   caption?: string;

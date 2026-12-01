@@ -97,6 +97,32 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     ).toBeInTheDocument();
   });
 
+  it('organizes Module 5 into corrosion, the five-nail experiment, and prevention', () => {
+    renderModule('5-korosi');
+
+    expect(screen.getByText(/Korosi besi merupakan reaksi redoks spontan/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Dari lima tabung pada gambar/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Langkah 2:/i }));
+    expect(
+      screen.getByText(/Dari lima tabung pada gambar/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /air suling didihkan dengan lapisan minyak di dalam tabung/i })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /Submikroskopik/i }));
+    expect(
+      screen.getByText(/Tabung 2—air garam: air dan oksigen tersedia/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Tabung 4—air suling didihkan \+ lapisan minyak/i)
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Langkah 3:/i }));
+    expect(screen.getByText(/Berbagai Cara Melindungi Besi/i)).toBeInTheDocument();
+    expect(screen.getByText(/Elektroplating melapisi benda besi dengan logam melalui elektrolisis/i)).toBeInTheDocument();
+  });
+
   it('embeds the electrolysis simulator in Module 3', () => {
     renderModule('3-elektrolisis');
 

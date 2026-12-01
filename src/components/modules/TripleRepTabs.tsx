@@ -4,6 +4,7 @@ import MathFormula from '../ui/MathFormula.tsx';
 import FormattedText from '../ui/FormattedText.tsx';
 import VoltaStepVisuals from './VoltaStepVisuals.tsx';
 import RedoxStepVisuals from './RedoxStepVisuals.tsx';
+import CorrosionStepVisuals from './CorrosionStepVisuals.tsx';
 import {
   Eye,
   Atom,
@@ -18,6 +19,9 @@ import {
 
 function StepVisual({ type }: { type?: StepVisualType }) {
   if (!type) return null;
+  if (type.startsWith('corrosion-')) {
+    return <CorrosionStepVisuals type={type} />;
+  }
   if (type.startsWith('redox-')) {
     return <RedoxStepVisuals type={type} />;
   }

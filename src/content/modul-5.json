@@ -9,23 +9,24 @@
     "Menjelaskan proses perkaratan besi sebagai reaksi sel elektrokimia alami.",
     "Mengidentifikasi faktor-faktor yang mempercepat korosi (air, oksigen, pH asam, elektrolit).",
     "Menganalisis prinsip kerja pencegahan korosi dengan pelapisan pelindung dan proteksi katodik (anoda kurban).",
-    "Menjelaskan perbedaan perlindungan galvanisasi seng (Zn) dan pelapisan timah (Sn) pada kaleng makanan."
+    "Menjelaskan perbedaan perlindungan galvanisasi seng (Zn) dan pelapisan timah (Sn) pada kaleng makanan.",
+    "Menghubungkan pencegahan korosi melalui elektroplating dengan prinsip elektrolisis."
   ],
   "estimatedMinutes": 35,
   "steps": [
     {
       "stepNumber": 1,
-      "title": "Mekanisme Elektrokimia Perkaratan Besi",
-      "summary": "Perkaratan besi bukan sekadar reaksi oksidasi biasa, melainkan sel volta mikroskopik yang terbentuk spontan pada tetesan air di permukaan logam.",
+      "title": "Korosi Besi dan Mekanisme Elektrokimia",
+      "summary": "Korosi besi merupakan reaksi redoks spontan yang membentuk sel elektrokimia kecil pada permukaan besi yang basah dan terpapar oksigen.",
       "tripleRep": {
         "macroscopic": {
-          "title": "Gejala Korosi Kasat Mata",
-          "description": "Besi yang terpapar udara lembap perlahan berubah warna menghasilkan kerak rapuh berwarna cokelat kemerahan yang mudah mengelupas.",
-          "visualAlt": "Paku besi berkarat dengan serbuk cokelat kemerahan di permukaannya",
+          "title": "Gejala Korosi pada Besi",
+          "description": "Besi yang terpapar air dan oksigen perlahan membentuk karat berwarna cokelat kemerahan. Lapisan karat rapuh dan berpori sehingga tidak melindungi besi di bawahnya.",
+          "visualAlt": "",
           "observations": [
-            "Terbentuk lapisan karat cokelat kemerahan Fe₂O₃·xH₂O.",
-            "Struktur logam menjadi rapuh dan keropos.",
-            "Paku di dalam minyak tanah atau air yang dididihkan (tanpa oksigen) tidak mengalami perkaratan."
+            "Karat besi merupakan oksida besi terhidrasi yang sering ditulis Fe₂O₃·xH₂O.",
+            "Korosi mengurangi massa dan kekuatan besi; permukaan dapat menjadi keropos.",
+            "Air menjadi medium perpindahan ion, sedangkan oksigen berperan sebagai zat yang mengalami reduksi."
           ]
         },
         "submicroscopic": {
@@ -68,39 +69,88 @@
     },
     {
       "stepNumber": 2,
-      "title": "Metode Pencegahan: Pelapisan vs Proteksi Katodik",
-      "summary": "Pencegahan korosi dilakukan dengan mengisolasi logam dari kontak lingkungan atau menghubungkannya dengan anoda kurban.",
+      "title": "Percobaan Lima Tabung: Faktor yang Memengaruhi Korosi",
+      "summary": "Amati lima kondisi paku, buat prediksi, lalu gunakan penjelasan partikel dan reaksi untuk membandingkan hasilnya.",
+      "starterQuestion": "Dari lima tabung pada gambar, paku mana yang menurutmu paling cepat berkarat dan mana yang paling lambat? Jelaskan prediksimu berdasarkan keberadaan air, oksigen, dan garam.",
       "tripleRep": {
         "macroscopic": {
-          "title": "Penerapan Nyata di Kehidupan",
-          "description": "Bodi mobil dicat, rantai sepeda diberi pelumas oli, kaleng biskuit dilapisi timah, dan tiang jembatan/pipa kilang minyak dipasangi balok magnesium.",
-          "visualAlt": "Pipa baja bawah tanah dihubungkan kawat ke lempeng magnesium sebagai anoda kurban",
+          "title": "Pertanyaan Pemantik: Lima Paku, Lima Lingkungan",
+          "description": "Bandingkan paku di udara, air garam, air suling, air suling yang dididihkan lalu diberi lapisan minyak di dalam tabung, serta minyak goreng. Catat prediksi sebelum membaca penjelasan di tab Submikroskopik.",
+          "visualType": "corrosion-nail-experiment",
+          "visualAlt": "Lima tabung paku: udara, air garam, air suling, air suling didihkan dengan lapisan minyak di dalam tabung, serta minyak goreng",
           "observations": [
-            "Cat dan oli mencegah kontak langsung besi dengan oksigen dan air.",
-            "Galvanisasi: pelapisan seng pada atap seng tetap melindungi besi meski permukaan tergores.",
-            "Kaleng timah (tin): jika lapisan tergores, besi di bawahnya justru berkarat jauh lebih cepat."
+            "Gunakan paku besi identik, volume cairan yang sama, suhu dan lama pengamatan yang sama.",
+            "Didihkan air suling tabung 4 untuk mengurangi oksigen terlarut. Setelah cukup dingin untuk ditangani, beri lapisan minyak pada permukaannya agar oksigen udara tidak mudah masuk kembali; jangan memanaskan minyak."
           ]
         },
         "submicroscopic": {
-          "title": "Prinsip Anoda Kurban",
-          "description": "Logam dengan potensial reduksi lebih negatif (misal Mg atau Zn) lebih mudah melepas elektron daripada Fe. Logam ini mengorbankan dirinya teroksidasi untuk menyuplai elektron ke besi.",
-          "visualAlt": "Atom Mg melepas elektron mengalirkan muatan negatif ke kisi Fe sehingga Fe terlindungi dari oksidasi",
+          "title": "Penjelasan Partikel pada Lima Tabung",
+          "description": "Korosi berlangsung ketika Fe teroksidasi di anoda dan oksigen terlarut direduksi di katoda. Air memungkinkan ion bergerak, sedangkan larutan garam menghantarkan ion lebih baik daripada air suling.",
+          "visualAlt": "Penjelasan tingkat partikel tentang perbedaan korosi paku pada lima kondisi",
           "particles": [
-            "Mg teroksidasi: Mg -> Mg²⁺ + 2e⁻.",
-            "Elektron mengalir ke besi, menjaga besi tetap berada pada kondisi netral (katoda)."
+            "Tabung 1—udara: tanpa air cair, korosi sangat lambat; kelembapan udara dapat tetap memicu sedikit karat.",
+            "Tabung 2—air garam: air dan oksigen tersedia, sementara ion garam mempercepat hantaran muatan; paku biasanya paling cepat berkarat.",
+            "Tabung 3—air suling: air dan oksigen terlarut masih dapat menyebabkan korosi, tetapi sedikit ion membuat prosesnya biasanya lebih lambat daripada dalam air garam.",
+            "Tabung 4—air suling didihkan + lapisan minyak: pendidihan mengurangi oksigen terlarut dan lapisan minyak di dalam tabung menghambat oksigen udara larut kembali, sehingga korosi sangat lambat.",
+            "Tabung 5—minyak goreng: hampir tidak ada air sebagai medium elektrolit yang bersentuhan dengan paku, sehingga korosi sangat sedikit.",
+            "Di permukaan paku: Fe(s) → Fe²⁺(aq) + 2e⁻. Elektron kemudian digunakan oleh oksigen dan air: O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq)."
           ]
         },
         "symbolic": {
-          "title": "Deret Volta dan Kespontanan Proteksi",
+          "title": "Reaksi Oksidasi-Reduksi Korosi",
+          "latexFormulas": [
+            "\\text{Anoda: } \\text{Fe(s)} \\rightarrow \\text{Fe}^{2+}\\text{(aq)} + 2e^-",
+            "\\text{Katoda: } \\text{O}_2\\text{(g)} + 2\\text{H}_2\\text{O(l)} + 4e^- \\rightarrow 4\\text{OH}^-\\text{(aq)}"
+          ],
+          "explanation": "Air garam umumnya mempercepat korosi karena ion-ionnya meningkatkan daya hantar larutan. Namun, air dan oksigen tetap diperlukan; tanpa oksigen terlarut, reaksi katodik sulit berlangsung.",
+          "reactions": [
+            "Oksidasi: Fe → Fe²⁺ + 2e⁻",
+            "Reduksi: O₂ + 2H₂O + 4e⁻ → 4OH⁻"
+          ]
+        }
+      }
+    },
+    {
+      "stepNumber": 3,
+      "title": "Cara Mencegah Korosi dan Hubungannya dengan Elektrolisis",
+      "summary": "Pilih penghalang yang tepat, lindungi besi dengan anoda kurban, atau gunakan elektrolisis untuk menyepuh permukaannya.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Berbagai Cara Melindungi Besi",
+          "description": "Metode pencegahan bekerja dengan menghalangi air dan oksigen, membuat logam lain terkorosi lebih dulu, atau melapisi permukaan besi dengan bantuan arus listrik.",
+          "visualAlt": "Contoh metode pencegahan korosi pada besi",
+          "observations": [
+            "Cat, plastik, dan oli membentuk penghalang antara besi, air, dan oksigen. Lapisan harus utuh agar efektif.",
+            "Galvanisasi melapisi besi dengan seng (Zn). Seng menjadi penghalang dan tetap dapat melindungi besi ketika tergores karena Zn lebih mudah teroksidasi.",
+            "Proteksi katodik menggunakan anoda kurban, misalnya Mg atau Zn, yang dipasang terhubung pada pipa atau badan kapal sehingga logam kurban teroksidasi lebih dulu.",
+            "Timah (Sn) melindungi besi selama lapisannya utuh. Jika tergores, besi dapat menjadi anoda dan berkarat lebih cepat daripada timah.",
+            "Elektroplating melapisi benda besi dengan logam melalui elektrolisis, misalnya penyepuhan seng atau nikel untuk mengurangi kontak besi dengan lingkungan."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Anoda Kurban dan Pelapisan Elektrolitik",
+          "description": "Pada proteksi katodik, Mg atau Zn teroksidasi sebagai anoda kurban sehingga besi menjadi katode. Pada elektroplating, sumber arus searah mendorong ion logam dari elektrolit untuk direduksi dan melapisi benda besi di katode.",
+          "visualAlt": "Perbandingan besi yang dilindungi anoda kurban dengan benda besi yang dilapisi logam melalui elektrolisis",
+          "particles": [
+            "Anoda kurban: Mg(s) → Mg²⁺(aq) + 2e⁻; elektron membantu menjaga besi sebagai katode agar tidak teroksidasi.",
+            "Anoda elektroplating seng: Zn(s) → Zn²⁺(aq) + 2e⁻; ion Zn²⁺ bergerak melalui elektrolit.",
+            "Katode berupa benda besi: Zn²⁺(aq) + 2e⁻ → Zn(s), sehingga terbentuk lapisan seng pada permukaan besi."
+          ]
+        },
+        "symbolic": {
+          "title": "Reaksi Proteksi Katodik dan Elektroplating",
           "latexFormulas": [
             "E^\\circ_{\\text{Mg}^{2+}/\\text{Mg}} = -2{,}37\\text{ V} \\ll E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0{,}44\\text{ V} \\implies \\text{Mg terkorosi lebih dulu}",
             "E^\\circ_{\\text{Zn}^{2+}/\\text{Zn}} = -0{,}76\\text{ V} < E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0{,}44\\text{ V} \\implies \\text{Galvanisasi}",
-            "E^\\circ_{\\text{Sn}^{2+}/\\text{Sn}} = -0{,}14\\text{ V} > E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0{,}44\\text{ V} \\implies \\text{Fe terkorosi jika tergores}"
+            "E^\\circ_{\\text{Sn}^{2+}/\\text{Sn}} = -0{,}14\\text{ V} > E^\\circ_{\\text{Fe}^{2+}/\\text{Fe}} = -0{,}44\\text{ V} \\implies \\text{Fe terkorosi jika tergores}",
+            "\\text{Katode (benda besi): } \\text{Zn}^{2+}\\text{(aq)} + 2e^- \\rightarrow \\text{Zn(s)}"
           ],
-          "explanation": "Pada kaleng timah (Sn), E° Sn (-0,14 V) lebih positif daripada Fe (-0,44 V). Jika lapisan tergores, Fe menjadi anoda dan Sn menjadi katoda, sehingga besi terkorosi lebih cepat.",
+          "explanation": "Proteksi katodik dengan anoda kurban berlangsung melalui reaksi spontan logam yang lebih mudah teroksidasi. Elektroplating berbeda: sumber arus searah mendorong elektrolisis agar ion logam mengendap pada benda besi yang menjadi katode.",
           "reactions": [
             "Proteksi katodik: Mg(s) -> Mg²⁺(aq) + 2e⁻ (Mg larut terkorosi, Fe aman)",
-            "Galvanisasi: Zn(s) -> Zn²⁺(aq) + 2e⁻ (Zn berkorban melindungi Fe)"
+            "Galvanisasi/proteksi Zn: Zn(s) -> Zn²⁺(aq) + 2e⁻ (Zn berkorban melindungi Fe)",
+            "Anoda elektroplating: Zn(s) -> Zn²⁺(aq) + 2e⁻",
+            "Katoda besi: Zn²⁺(aq) + 2e⁻ -> Zn(s) (lapisan pelindung mengendap)"
           ]
         }
       }
@@ -112,12 +162,13 @@
       "title": "Pemilihan Metode Pencegahan Korosi",
       "instruction": "Pasangkan benda logam di kehidupan sehari-hari dengan metode pencegahan korosi yang paling tepat dan efisien.",
       "type": "matching",
-      "categories": ["Proteksi Katodik (Anoda Kurban)", "Galvanisasi (Lapisan Seng)", "Pelapisan Timah (Tin Plating)", "Pemberian Oli / Pelumas"],
+      "categories": ["Proteksi Katodik (Anoda Kurban)", "Galvanisasi (Lapisan Seng)", "Pelapisan Timah (Tin Plating)", "Pemberian Oli / Pelumas", "Elektroplating (Elektrolisis)"],
       "items": [
         { "id": "c1", "prompt": "Pipa baja kilang minyak yang ditanam di dalam tanah basah", "targetCategory": "Proteksi Katodik (Anoda Kurban)" },
         { "id": "c2", "prompt": "Atap seng bangunan dan pagar besi luar ruangan", "targetCategory": "Galvanisasi (Lapisan Seng)" },
         { "id": "c3", "prompt": "Kaleng kemasan biskuit dan susu kental manis", "targetCategory": "Pelapisan Timah (Tin Plating)" },
-        { "id": "c4", "prompt": "Rantai sepeda dan mesin transmisi bergerak", "targetCategory": "Pemberian Oli / Pelumas" }
+        { "id": "c4", "prompt": "Rantai sepeda dan mesin transmisi bergerak", "targetCategory": "Pemberian Oli / Pelumas" },
+        { "id": "c5", "prompt": "Benda besi diberi lapisan seng dengan bantuan sumber arus searah", "targetCategory": "Elektroplating (Elektrolisis)" }
       ]
     }
   ],
