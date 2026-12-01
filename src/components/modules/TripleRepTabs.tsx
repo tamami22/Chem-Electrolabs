@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { TripleRepContent, TripleRepLevel } from '../../content/types.ts';
 import MathFormula from '../ui/MathFormula.tsx';
 import VoltaStepVisuals from './VoltaStepVisuals.tsx';
+import StepTripleVisuals from './StepTripleVisuals.tsx';
 import {
   Eye,
   Atom,
@@ -14,6 +15,8 @@ import {
 
 export interface TripleRepTabsProps {
   tripleRep: TripleRepContent;
+  moduleId?: string;
+  stepNumber?: number;
   initialLevel?: TripleRepLevel;
   onLevelChange?: (level: TripleRepLevel) => void;
   className?: string;
@@ -63,6 +66,8 @@ const TAB_LEVELS: {
 
 export default function TripleRepTabs({
   tripleRep,
+  moduleId,
+  stepNumber,
   initialLevel = 'makroskopik',
   onLevelChange,
   className = '',
@@ -177,7 +182,11 @@ export default function TripleRepTabs({
               {tripleRep.macroscopic.description}
             </p>
 
-            <VoltaStepVisuals type={tripleRep.macroscopic.visualType} />
+            {moduleId ? (
+              <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level="makroskopik" />
+            ) : (
+              <VoltaStepVisuals type={tripleRep.macroscopic.visualType} />
+            )}
 
             {/* Daftar Observasi Poin demi Poin */}
             {tripleRep.macroscopic.observations &&
@@ -246,7 +255,11 @@ export default function TripleRepTabs({
               {tripleRep.submicroscopic.description}
             </p>
 
-            <VoltaStepVisuals type={tripleRep.submicroscopic.visualType} />
+            {moduleId ? (
+              <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level="submikroskopik" />
+            ) : (
+              <VoltaStepVisuals type={tripleRep.submicroscopic.visualType} />
+            )}
 
             {/* Daftar Partikel Poin demi Poin */}
             {tripleRep.submicroscopic.particles &&
@@ -310,7 +323,11 @@ export default function TripleRepTabs({
               </div>
             </div>
 
-            <VoltaStepVisuals type={tripleRep.symbolic.visualType} />
+            {moduleId ? (
+              <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level="simbolik" />
+            ) : (
+              <VoltaStepVisuals type={tripleRep.symbolic.visualType} />
+            )}
 
             {/* Rumus Matematika / LaTeX Formula (dengan KaTeX) */}
             {tripleRep.symbolic.latexFormulas &&

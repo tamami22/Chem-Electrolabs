@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Zap, FlaskConical, Calculator, Shield, BookOpen, GraduationCap,
@@ -19,20 +19,17 @@ const NODE_ICONS = {
 }
 
 export default function LearningMapPage() {
-  const [progress, setProgress] = useState({})
+  const [progress] = useState(() => {
+    try {
+      const raw = localStorage.getItem('chem-electrolabs.v1.progress')
+      return raw ? JSON.parse(raw) : {}
+    } catch {
+      return {}
+    }
+  })
   const [selectedNodeId, setSelectedNodeId] = useState('node-1')
   const [filterTrack, setFilterTrack] = useState('all') // 'all' | 'volta' | 'elektrolisis' | 'aplikasi'
   const [showTpMatrix, setShowTpMatrix] = useState(false)
-
-  // Load progress from localStorage
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem('chem-electrolabs.v1.progress')
-      if (raw) setProgress(JSON.parse(raw))
-    } catch {
-      // ignore
-    }
-  }, [])
 
   // Calculate overall stats
   const completedModules = [1, 2, 3, 4, 5].filter(num => progress[`module_${num}_done`])

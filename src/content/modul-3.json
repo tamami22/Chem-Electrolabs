@@ -95,8 +95,9 @@
     },
     {
       "stepNumber": 3,
-      "title": "Aturan Reaksi di Anoda (Inert vs Aktif) & Reaksi Total",
-      "summary": "Jika anoda inert (C, Pt, Au), anion atau air yang teroksidasi. Jika anoda aktif (Cu, Fe, Ni), logam anoda itu sendiri yang larut teroksidasi.",
+      "title": "Aturan Reaksi di Anoda, Reaksi Total & Simulasi Elektrolisis",
+      "summary": "Jika anoda inert (C, Pt, Au), anion atau air yang teroksidasi. Jika anoda aktif (Cu, Fe, Ni), logam anoda itu sendiri yang larut teroksidasi. Uji langsung seluruh sistem elektrolit pada Simulasi Sel Elektrolisis di bawah.",
+      "showSimulation": true,
       "tripleRep": {
         "macroscopic": {
           "title": "Pengamatan di Anoda",

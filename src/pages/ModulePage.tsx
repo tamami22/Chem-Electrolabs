@@ -4,7 +4,14 @@ import { modules } from '../content/index.ts';
 import TripleRepTabs from '../components/modules/TripleRepTabs.tsx';
 import QuickCheckCard from '../components/quiz/QuickCheckCard.tsx';
 import ElectrolysisSimulator from '../components/modules/ElectrolysisSimulator.tsx';
+import FaradayCalculator from '../components/modules/FaradayCalculator.tsx';
+import InteractiveExerciseCard from '../components/modules/InteractiveExerciseCard.tsx';
 import VoltaCellSimulator from '../components/simulations/VoltaCellSimulator.tsx';
+import Modul1PdfMaterial from '../components/modules/Modul1PdfMaterial.tsx';
+import Modul2PdfMaterial from '../components/modules/Modul2PdfMaterial.tsx';
+import Modul3PdfMaterial from '../components/modules/Modul3PdfMaterial.tsx';
+import Modul4PdfMaterial from '../components/modules/Modul4PdfMaterial.tsx';
+import Modul5PdfMaterial from '../components/modules/Modul5PdfMaterial.tsx';
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,6 +31,12 @@ export default function ModulePage() {
 
   // State langkah aktif (step-by-step: 0 sampai steps.length - 1)
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [prevSlug, setPrevSlug] = useState(slug);
+
+  if (slug !== prevSlug) {
+    setPrevSlug(slug);
+    setCurrentStepIndex(0);
+  }
 
   if (!currentModule) {
     return (
@@ -146,6 +159,29 @@ export default function ModulePage() {
       </div>
 
       {/* =========================================================================
+          2B. BAHAN AJAR RESMI BAB (Tampil 1 Kali di Atas Langkah Pembelajaran)
+         ========================================================================= */}
+      {currentModule.id === 'modul-1' && <Modul1PdfMaterial />}
+      {currentModule.id === 'modul-2' && (
+        <Modul2PdfMaterial
+          stepNumber={currentStep.stepNumber}
+          isSimulationStep={!!currentStep.showSimulation}
+        />
+      )}
+      {currentModule.id === 'modul-3' && (
+        <Modul3PdfMaterial
+          stepNumber={currentStep.stepNumber}
+          onSelectStep={handleSelectStep}
+        />
+      )}
+      {currentModule.id === 'modul-4' && (
+        <Modul4PdfMaterial stepNumber={currentStep.stepNumber} />
+      )}
+      {currentModule.id === 'modul-5' && (
+        <Modul5PdfMaterial stepNumber={currentStep.stepNumber} />
+      )}
+
+      {/* =========================================================================
           3. INDIKATOR PROGRES LANGKAH (STEP PROGRESS)
          ========================================================================= */}
       <div className="bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
@@ -183,6 +219,11 @@ export default function ModulePage() {
           {currentModule.steps.map((st, idx) => {
             const isActive = idx === currentStepIndex;
             const isCompleted = idx < currentStepIndex;
+            const simSuffix = st.showSimulation
+              ? currentModule.simulationType === 'faraday'
+                ? ' • Kalkulator'
+                : ' • Simulasi'
+              : '';
 
             return (
               <button
@@ -195,30 +236,24 @@ export default function ModulePage() {
                     ? 'bg-sky-600 text-white shadow-sm ring-2 ring-sky-300'
                     : isCompleted
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
+                    : st.showSimulation
+                    ? 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100'
                     : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'
                 }`}
               >
                 {isCompleted ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                ) : st.showSimulation ? (
+                  <Zap className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-amber-300' : 'text-amber-600'}`} />
                 ) : (
                   <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">
                     {st.stepNumber}
                   </span>
                 )}
-                <span>Langkah {st.stepNumber}</span>
+                <span>Langkah {st.stepNumber}{simSuffix}</span>
               </button>
             );
           })}
-
-          {currentModule.simulationType === 'electrolysis' && (
-            <a
-              href="#simulasi-elektrolisis"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition-all min-h-[44px] shadow-2xs"
-            >
-              <Zap className="w-4 h-4 text-amber-600" />
-              <span>⚡ Praktikum Lab Virtual</span>
-            </a>
-          )}
         </div>
       </div>
 
@@ -241,15 +276,31 @@ export default function ModulePage() {
           </p>
         </div>
 
-        {/* Tiga Tab Representasi Johnstone (Makroskopik, Submikroskopik, Simbolik) */}
-        <TripleRepTabs
-          key={`${currentModule.id}-step-${currentStep.stepNumber}`}
-          tripleRep={currentStep.tripleRep}
-        />
+        {/* Tiga Tab Representasi Johnstone (Hanya pada langkah materi, tidak berulang di langkah simulasi/kalkulator) */}
+        {!currentStep.showSimulation && (
+          <TripleRepTabs
+            key={`${currentModule.id}-step-${currentStep.stepNumber}`}
+            moduleId={currentModule.id}
+            stepNumber={currentStep.stepNumber}
+            tripleRep={currentStep.tripleRep}
+          />
+        )}
 
-        {/* Simulasi Interaktif Sel Volta (Langkah dengan showSimulation) */}
+        {/* Simulasi Interaktif & Kalkulator (Sesuai Langkah showSimulation) */}
         {currentModule.simulationType === 'volta' && currentStep.showSimulation && (
           <VoltaCellSimulator />
+        )}
+
+        {currentModule.simulationType === 'electrolysis' && currentStep.showSimulation && (
+          <section id="simulasi-elektrolisis" className="pt-2 animate-in fade-in duration-200">
+            <ElectrolysisSimulator />
+          </section>
+        )}
+
+        {currentModule.simulationType === 'faraday' && currentStep.showSimulation && (
+          <section id="kalkulator-faraday" className="pt-2 animate-in fade-in duration-200">
+            <FaradayCalculator />
+          </section>
         )}
 
         {/* Quick Check Formatif Per Langkah (Jika Ada) */}
@@ -323,11 +374,17 @@ export default function ModulePage() {
       </section>
 
       {/* =========================================================================
-          5. LABORATORIUM VIRTUAL SEL ELEKTROLISIS (BAB 3)
+          5. LATIHAN INTERAKTIF MODUL (Tampil di Langkah Terakhir Setelah Materi & Simulasi)
          ========================================================================= */}
-      {currentModule.simulationType === 'electrolysis' && (
-        <section id="simulasi-elektrolisis" className="pt-2 animate-in fade-in duration-200">
-          <ElectrolysisSimulator />
+      {currentStepIndex === totalSteps - 1 && currentModule.exercises && currentModule.exercises.length > 0 && (
+        <section id="latihan-modul" className="pt-2 space-y-4 animate-in fade-in duration-200">
+          {currentModule.exercises.map((ex) => (
+            <InteractiveExerciseCard
+              key={ex.id}
+              moduleId={currentModule.id}
+              exercise={ex}
+            />
+          ))}
         </section>
       )}
 

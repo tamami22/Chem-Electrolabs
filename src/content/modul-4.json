@@ -67,8 +67,9 @@
     },
     {
       "stepNumber": 2,
-      "title": "Hukum Faraday II untuk Rangkaian Seri",
-      "summary": "Jika beberapa sel elektrolisis dirangkai secara seri, muatan listrik yang mengalir ke setiap sel bernilai sama persis.",
+      "title": "Hukum Faraday II & Kalkulator Stoikiometri",
+      "summary": "Jika beberapa sel elektrolisis dirangkai secara seri, muatan listrik yang mengalir ke setiap sel bernilai sama persis. Gunakan Kalkulator Hukum Faraday di bawah untuk menghitung massa endapan dan volume gas secara bertahap.",
+      "showSimulation": true,
       "tripleRep": {
         "macroscopic": {
           "title": "Dua Bejana Rangkaian Seri",
