@@ -23,7 +23,7 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     );
   };
 
-  it('renders Module 1 header, learning objectives, and initial step with progress bar', () => {
+  it('renders Module 1 header, 4 learning objectives, and initial step 1.1 with progress bar', () => {
     renderModule('1-redoks');
 
     // 1. Header modul & TP
@@ -33,20 +33,27 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.getByText(/TP1/i)).toBeInTheDocument();
     expect(screen.getByText(/35 Menit/i)).toBeInTheDocument();
 
-    // 2. Tujuan pembelajaran khusus
+    // 2. Tujuan pembelajaran khusus sesuai modul revisi
     expect(
-      screen.getByText(/Menjelaskan konsep oksidasi dan reduksi berdasarkan pelepasan dan penerimaan elektron/i)
+      screen.getByText(/Mengaitkan gejala yang terlihat dengan perpindahan elektron/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Menentukan bilangan oksidasi serta mengenali oksidator dan reduktor/i)
     ).toBeInTheDocument();
 
-    // 3. Progres Langkah (Step 1 dari 2)
-    expect(screen.getByText(/Langkah Pembelajaran 1 dari 2:/i)).toBeInTheDocument();
-    expect(screen.getByText(/Progres: 50%/i)).toBeInTheDocument();
+    // 3. Progres Langkah (Step 1 dari 5 = 20%)
+    expect(screen.getByText(/Langkah Pembelajaran 1 dari 5:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Progres: 20%/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Fenomena Reaksi Seng dalam Larutan Tembaga\(II\) Sulfat/i })
+      screen.getByRole('heading', { level: 2, name: /1\.1 Apa yang Berubah pada Apel dan Paku\?/i })
     ).toBeInTheDocument();
+
+    // 4. Pertanyaan pemantik & Konsep kunci
+    expect(screen.getAllByText(/Pertanyaan pemantik:/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Konsep kunci/i).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('provides accessible triple representation tabs (Makroskopik, Submikroskopik, Simbolik) per step', () => {
+  it('provides accessible triple representation tabs and visuals (Makroskopik, Submikroskopik, Simbolik) per step', () => {
     renderModule('1-redoks');
 
     // Tablist tiga level
@@ -61,76 +68,98 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(submikroTab).toHaveAttribute('aria-selected', 'false');
     expect(simbolikTab).toHaveAttribute('aria-selected', 'false');
 
-    // Konten Makroskopik aktif secara default
+    // Konten Makroskopik & ilustrasi Gambar 1.1 & 1.2 aktif secara default
     expect(screen.getByText(/Level Makroskopik • Gejala Fisik Teramati/i)).toBeInTheDocument();
-    expect(screen.getByText(/Lempeng logam seng \(Zn\) menipis dan permukaannya kasar/i)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Gambar 1\.1/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Gambar 1\.2/i })).toBeInTheDocument();
 
     // Berpindah ke Tab Submikroskopik
     fireEvent.click(submikroTab);
     expect(submikroTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/Level Submikroskopik • Partikel Atom, Ion & Elektron/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Dua elektron berpindah secara langsung dari atom Zn ke ion Cu²⁺/i)
-    ).toBeInTheDocument();
+      screen.getAllByText(/Vitamin C di air jeruk lebih mudah melepas elektron/i).length
+    ).toBeGreaterThanOrEqual(1);
 
     // Berpindah ke Tab Simbolik
     fireEvent.click(simbolikTab);
     expect(simbolikTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/Level Simbolik • Notasi Kimia & KaTeX/i)).toBeInTheDocument();
     expect(screen.getByText(/Rumus & Persamaan Reaksi \(KaTeX\):/i)).toBeInTheDocument();
-    expect(screen.getByText(/KAT-RED/i)).toBeInTheDocument();
-    expect(screen.getByText(/AN-OKS/i)).toBeInTheDocument();
   });
 
   it('renders QuickCheck card for step 1 formatif check', () => {
     renderModule('1-redoks');
 
-    // Pertanyaan QuickCheck muncul
     expect(screen.getByText(/Cek Pemahaman Cepat \(Quick Check\)/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Mengapa warna biru larutan CuSO₄ memudar seiring berjalannya reaksi\?/i)
+      screen.getByText(/Mengapa apel yang diberi perasan air jeruk tetap pucat lebih lama/i)
     ).toBeInTheDocument();
   });
 
-  it('navigates through steps one by one using previous/next and step pills', () => {
+  it('embeds the electrolysis simulator in Module 3', () => {
+    renderModule('3-elektrolisis');
+
+    expect(
+      screen.getByRole('heading', { name: /Simulasi Interaktif Elektrolisis/i })
+    ).toBeInTheDocument();
+    expect(screen.getByTitle(/Simulasi elektrolisis interaktif/i)).toHaveAttribute(
+      'src',
+      '/elektrolisis.html'
+    );
+  });
+
+  it('navigates through all 5 steps and reveals Rangkuman & Latihan with toggleable Kunci Jawaban on Step 5', () => {
     renderModule('1-redoks');
 
     const prevBtn = screen.getByRole('button', { name: /Langkah Sebelumnya/i });
     const nextBtn = screen.getByRole('button', { name: /Lanjut ke Langkah 2/i });
 
-    // Pada langkah 1, tombol sebelumnya dinonaktifkan
     expect(prevBtn).toBeDisabled();
 
-    // Klik lanjut ke langkah 2
+    // Klik lanjut ke langkah 2 (1.2 Oksidasi dan Reduksi)
     fireEvent.click(nextBtn);
-
-    // Langkah 2 aktif, progres 100%
-    expect(screen.getByText(/Langkah Pembelajaran 2 dari 2:/i)).toBeInTheDocument();
-    expect(screen.getByText(/Progres: 100%/i)).toBeInTheDocument();
+    expect(screen.getByText(/Langkah Pembelajaran 2 dari 5:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Progres: 40%/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Konsep Reduktor, Oksidator, dan Transfer Elektron/i })
+      screen.getByRole('heading', { level: 2, name: /1\.2 Oksidasi dan Reduksi/i })
     ).toBeInTheDocument();
 
-    // Pada langkah terakhir, tombol selesai muncul
+    // Lompat ke langkah 3 lewat pill (1.3 Bilangan Oksidasi + Hati-hati + Aturan + Tabel)
+    const step3Pill = screen.getByRole('button', { name: /Langkah 3: 1\.3 Bilangan Oksidasi/i });
+    fireEvent.click(step3Pill);
+    expect(screen.getByText(/Langkah Pembelajaran 3 dari 5:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Hati-hati/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /Simbolik/i }));
+    expect(screen.getByText(/Aturan Penting:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Contoh Perhitungan Bilangan Oksidasi/i)).toBeInTheDocument();
+
+    // Lompat ke langkah 5 lewat pill (1.5 Menyetarakan Persamaan Redoks + Rangkuman + Latihan)
+    const step5Pill = screen.getByRole('button', { name: /Langkah 5: 1\.5 Menyetarakan Persamaan Redoks/i });
+    fireEvent.click(step5Pill);
+    expect(screen.getByText(/Langkah Pembelajaran 5 dari 5:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Progres: 100%/i)).toBeInTheDocument();
     expect(screen.getByText(/Seluruh langkah materi telah diselesaikan!/i)).toBeInTheDocument();
 
-    // Tombol sebelumnya sekarang aktif
+    // Rangkuman dan Latihan muncul di langkah terakhir
+    expect(screen.getByText(/Rangkuman Modul 1/i)).toBeInTheDocument();
+    expect(screen.getByText(/Latihan & Kunci Jawaban/i)).toBeInTheDocument();
+
+    // Toggle Kunci Jawaban pada soal latihan pertama
+    const revealButtons = screen.getAllByRole('button', { name: /Lihat Kunci Jawaban/i });
+    expect(revealButtons).toHaveLength(4);
+    fireEvent.click(revealButtons[0]);
+    expect(screen.getByText(/Kunci Jawaban:/i)).toBeInTheDocument();
+
+    // Kembali ke langkah sebelumnya
     expect(prevBtn).not.toBeDisabled();
     fireEvent.click(prevBtn);
-
-    // Kembali ke langkah 1
-    expect(screen.getByText(/Langkah Pembelajaran 1 dari 2:/i)).toBeInTheDocument();
-
-    // Navigasi lewat pill tombol langkah
-    const step2Pill = screen.getByRole('button', { name: /Langkah 2: Konsep Reduktor/i });
-    fireEvent.click(step2Pill);
-    expect(screen.getByText(/Langkah Pembelajaran 2 dari 2:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Langkah Pembelajaran 4 dari 5:/i)).toBeInTheDocument();
   });
 
   it('keeps full quiz separate and provides assessment link', () => {
     renderModule('1-redoks');
 
-    // Banner evaluasi mandiri terhubung ke halaman Asesmen
     expect(screen.getByText(/Uji Penguasaan Konsep Mandiri/i)).toBeInTheDocument();
     const assessLink = screen.getByRole('link', { name: /Buka Kuis Asesmen Modul 1/i });
     expect(assessLink).toBeInTheDocument();
@@ -373,4 +402,3 @@ describe('Module Learning & Triple Representation Page Tests', () => {
     expect(screen.getByText(/Rangkuman Inti Modul 5: Korosi & Metode Pencegahannya/i)).toBeInTheDocument();
   });
 });
-

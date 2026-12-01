@@ -26,7 +26,11 @@ h1{font-size:1.5rem;margin:0 0 4px}
 .sl{display:flex;align-items:center;gap:8px;flex:1;min-width:200px}
 .sl input{flex:1}
 .cvw{overflow-x:auto}
-canvas{display:block;width:100%;min-width:560px;height:auto;background:var(--card);border-radius:10px}
+canvas{display:block;width:100%;min-width:560px;height:auto;background:linear-gradient(180deg,#f8fbff 0%,var(--card) 100%);border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.scene-notes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:.88rem}
+.material-note,.motion-status{padding:7px 10px;border-radius:9px;background:var(--bg)}
+.material-note{font-weight:700;color:var(--tx)}
+.motion-status{color:var(--mut)}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--mut);margin-top:8px}
 .leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -36,7 +40,7 @@ canvas{display:block;width:100%;min-width:560px;height:auto;background:var(--car
 .k .tag{background:var(--cat)}.a .tag{background:var(--an)}
 .why{color:var(--mut);font-size:.92rem;margin:6px 0}
 .cnt{margin-top:8px;font-weight:600}
-.exp ol{margin:8px 0 0;padding-left:22px}.exp li{margin:8px 0}.exp b{color:var(--acc)}.all{text-align:center;font-size:1.05rem;font-weight:700}
+.exp ol{margin:8px 0 0;padding-left:22px}.exp li{margin:8px 0}.exp b{color:var(--acc)}.all{text-align:center;font-size:1.05rem;font-weight:700;overflow-wrap:anywhere}
 ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
 </style></head><body><div class="w">
 <h1>⚡ Simulasi Sel Elektrolisis</h1>
@@ -50,7 +54,8 @@ ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
 <div class="sl"><label for="v">Tegangan: <b id="vv">3</b> V</label><input id="v" type="range" min="1" max="6" step="1" value="3"></div>
 <button class="rs" id="rs">↺ Ulangi</button>
 </div>
-<div class="cvw" style="margin-top:12px"><canvas id="cv"></canvas></div>
+<div class="cvw" style="margin-top:12px"><canvas id="cv" role="img" aria-label="Simulasi elektrolisis dalam bejana dengan elektrode katode dan anode"></canvas></div>
+<div class="scene-notes"><span class="material-note" id="electrodeInfo"></span><span class="motion-status" id="motionStatus" aria-live="polite"></span></div>
 <div class="leg"><span><i style="background:#e5534b"></i>Kation (+)</span><span><i style="background:#2f7fd0"></i>Anion (−)</span><span><i style="background:#f5c518;border-radius:50%"></i>Elektron (e⁻)</span><span>○ Gelembung gas</span></div>
 </div>
 
@@ -75,48 +80,48 @@ ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
 <script>
 const E={
 cu:{n:'CuSO₄ (larutan)',sub:'elektrode karbon (inert)',liq:'rgba(50,140,235,.38)',cats:[['Cu²⁺',7]],ans:[['SO₄²⁻',7]],
- k:{eq:'Cu²⁺ + 2e⁻ → Cu',pr:'Cu',e:2,ion:'Cu²⁺',tag:'Cu menempel',nm:'Endapan tembaga (Cu)',why:'Cu²⁺ lebih mudah direduksi daripada air, sehingga tembaga mengendap di katode.'},
- a:{eq:'2H₂O → O₂ + 4H⁺ + 4e⁻',pr:'O2',e:4,ion:null,tag:'O₂ ↑',nm:'Gas oksigen (O₂)',why:'SO₄²⁻ sulit dioksidasi, jadi air yang teroksidasi. SO₄²⁻ hanya menumpuk (ion penonton) dan larutan jadi asam karena ada H⁺.'},
- all:'2CuSO₄ + 2H₂O → 2Cu + O₂ + 2H₂SO₄'},
+ k:{eq:'Cu²⁺(aq) + 2e⁻ → Cu(s)',pr:'Cu',e:2,ion:'Cu²⁺',tag:'Cu menempel',nm:'Endapan tembaga (Cu)',why:'Cu²⁺ lebih mudah direduksi daripada air, sehingga tembaga mengendap di katode.'},
+ a:{eq:'2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻',pr:'O2',e:4,ion:null,tag:'O₂ ↑',nm:'Gas oksigen (O₂)',why:'SO₄²⁻ sulit dioksidasi, jadi air yang teroksidasi. SO₄²⁻ hanya menumpuk (ion penonton) dan larutan jadi asam karena ada H⁺.'},
+ all:'2CuSO₄(aq) + 2H₂O(l) → 2Cu(s) + O₂(g) + 2H₂SO₄(aq)'},
 cuA:{n:'CuSO₄ (larutan)',sub:'elektrode tembaga (aktif)',liq:'rgba(50,140,235,.38)',cats:[['Cu²⁺',7]],ans:[['SO₄²⁻',7]],cyc:1,act:1,
- k:{eq:'Cu²⁺ + 2e⁻ → Cu',pr:'Cu',e:2,ion:'Cu²⁺',tag:'Cu menempel',nm:'Katode bertambah tebal (Cu)',why:'Cu²⁺ direduksi dan menempel di katode.'},
- a:{eq:'Cu → Cu²⁺ + 2e⁻',pr:'Cu2+',e:2,ion:null,tag:'Anode menipis',nm:'Anode Cu menipis (larut)',why:'Elektrode aktif ikut bereaksi: logam Cu di anode lebih mudah teroksidasi daripada air atau SO₄²⁻. Cocok untuk penyepuhan dan pemurnian tembaga.'},
- all:'Cu dari anode berpindah ke katode (konsentrasi Cu²⁺ tetap)'},
+ k:{eq:'Cu²⁺(aq) + 2e⁻ → Cu(s)',pr:'Cu',e:2,ion:'Cu²⁺',tag:'Cu menempel',nm:'Katode bertambah tebal (Cu)',why:'Cu²⁺ direduksi dan menempel di katode.'},
+ a:{eq:'Cu(s) → Cu²⁺(aq) + 2e⁻',pr:'Cu2+',e:2,ion:null,tag:'Anode menipis',nm:'Anode Cu menipis (larut)',why:'Elektrode aktif ikut bereaksi: logam Cu di anode lebih mudah teroksidasi daripada air atau SO₄²⁻. Cocok untuk penyepuhan dan pemurnian tembaga.'},
+ all:'Cu(s) anode → Cu(s) katode (Cu²⁺(aq) tetap)'},
 nacl:{n:'NaCl (larutan)',sub:'elektrode karbon (inert)',liq:'rgba(150,200,240,.25)',cats:[['Na⁺',7]],ans:[['Cl⁻',7]],
- k:{eq:'2H₂O + 2e⁻ → H₂ + 2OH⁻',pr:'H2',e:2,ion:null,tag:'H₂ ↑',nm:'Gas hidrogen (H₂)',why:'Na⁺ sangat sulit direduksi, jadi air yang direduksi. Na⁺ hanya menumpuk (ion penonton) dan larutan jadi basa karena ada OH⁻.'},
- a:{eq:'2Cl⁻ → Cl₂ + 2e⁻',pr:'Cl2',e:2,ion:'Cl⁻',tag:'Cl₂ ↑',nm:'Gas klorin (Cl₂)',why:'Cl⁻ lebih mudah dioksidasi daripada air, sehingga terbentuk gas klorin.'},
- all:'2NaCl + 2H₂O → H₂ + Cl₂ + 2NaOH'},
+ k:{eq:'2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)',pr:'H2',e:2,ion:null,tag:'H₂ ↑',nm:'Gas hidrogen (H₂)',why:'Na⁺ sangat sulit direduksi, jadi air yang direduksi. Na⁺ hanya menumpuk (ion penonton) dan larutan jadi basa karena ada OH⁻.'},
+ a:{eq:'2Cl⁻(aq) → Cl₂(g) + 2e⁻',pr:'Cl2',e:2,ion:'Cl⁻',tag:'Cl₂ ↑',nm:'Gas klorin (Cl₂)',why:'Cl⁻ lebih mudah dioksidasi daripada air, sehingga terbentuk gas klorin.'},
+ all:'2NaCl(aq) + 2H₂O(l) → H₂(g) + Cl₂(g) + 2NaOH(aq)'},
 na2:{n:'Na₂SO₄ (larutan)',sub:'elektrode karbon (inert)',liq:'rgba(150,200,240,.25)',cats:[['Na⁺',8]],ans:[['SO₄²⁻',4]],
- k:{eq:'2H₂O + 2e⁻ → H₂ + 2OH⁻',pr:'H2',e:2,ion:null,tag:'H₂ ↑',nm:'Gas hidrogen (H₂)',why:'Na⁺ sulit direduksi, jadi air yang direduksi menjadi H₂.'},
- a:{eq:'2H₂O → O₂ + 4H⁺ + 4e⁻',pr:'O2',e:4,ion:null,tag:'O₂ ↑',nm:'Gas oksigen (O₂)',why:'SO₄²⁻ sulit dioksidasi, jadi air yang teroksidasi menjadi O₂. Perhatikan: gelembung H₂ dua kali lebih banyak dari O₂.'},
- all:'2H₂O → 2H₂ + O₂ (air terurai)'},
+ k:{eq:'2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)',pr:'H2',e:2,ion:null,tag:'H₂ ↑',nm:'Gas hidrogen (H₂)',why:'Na⁺ sulit direduksi, jadi air yang direduksi menjadi H₂.'},
+ a:{eq:'2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻',pr:'O2',e:4,ion:null,tag:'O₂ ↑',nm:'Gas oksigen (O₂)',why:'SO₄²⁻ sulit dioksidasi, jadi air yang teroksidasi menjadi O₂. Perhatikan: gelembung H₂ dua kali lebih banyak dari O₂.'},
+ all:'2H₂O(l) → 2H₂(g) + O₂(g) (air terurai)'},
 mol:{n:'NaCl (leburan)',sub:'elektrode karbon, tanpa air',liq:'rgba(245,150,60,.4)',cats:[['Na⁺',7]],ans:[['Cl⁻',7]],
- k:{eq:'Na⁺ + e⁻ → Na',pr:'Na',e:1,ion:'Na⁺',tag:'Na terbentuk',nm:'Logam natrium (Na)',why:'Tidak ada air, jadi Na⁺ sendiri yang direduksi menjadi logam natrium.'},
- a:{eq:'2Cl⁻ → Cl₂ + 2e⁻',pr:'Cl2',e:2,ion:'Cl⁻',tag:'Cl₂ ↑',nm:'Gas klorin (Cl₂)',why:'Cl⁻ teroksidasi menjadi gas klorin.'},
- all:'2NaCl → 2Na + Cl₂'}
+ k:{eq:'Na⁺(l) + e⁻ → Na(l)',pr:'Na',e:1,ion:'Na⁺',tag:'Na terbentuk',nm:'Logam natrium (Na)',why:'Tidak ada air, jadi Na⁺ sendiri yang direduksi menjadi logam natrium.'},
+ a:{eq:'2Cl⁻(l) → Cl₂(g) + 2e⁻',pr:'Cl2',e:2,ion:'Cl⁻',tag:'Cl₂ ↑',nm:'Gas klorin (Cl₂)',why:'Cl⁻ teroksidasi menjadi gas klorin.'},
+ all:'2NaCl(l) → 2Na(l) + Cl₂(g)'}
 };
 const EXP={
 cuA:[['Ion terbentuk di larutan','CuSO₄ larut di air dan pecah menjadi ion Cu²⁺ (positif) dan SO₄²⁻ (negatif). Ion yang bebas bergerak inilah yang membawa arus listrik.'],
 ['Arus dinyalakan','Baterai membuat katode kelebihan elektron (negatif) dan anode kekurangan elektron (positif). Kation (merah) bergerak ke katode, anion (biru) ke anode.'],
-['Kenapa Cu menempel di katode','Cu²⁺ tertarik ke katode lalu menangkap 2 elektron: Cu²⁺ + 2e⁻ → Cu. Ion yang larut berubah jadi atom Cu padat dan melekat di elektrode, jadi katode bertambah tebal. Menangkap elektron = reduksi.'],
-['Kenapa anode mengikis','Baterai menyedot elektron dari anode. Atom Cu di permukaan anode melepas 2 elektron: Cu → Cu²⁺ + 2e⁻. Atom padat berubah jadi ion dan larut, jadi anode menipis. Melepas elektron = oksidasi.'],
+['Kenapa Cu menempel di katode','Cu²⁺(aq) tertarik ke katode lalu menangkap 2 elektron: Cu²⁺(aq) + 2e⁻ → Cu(s). Ion yang larut berubah jadi atom Cu padat dan melekat di elektrode, jadi katode bertambah tebal. Menangkap elektron = reduksi.'],
+['Kenapa anode mengikis','Baterai menyedot elektron dari anode. Atom Cu di permukaan anode melepas 2 elektron: Cu(s) → Cu²⁺(aq) + 2e⁻. Atom padat berubah jadi ion dan larut, jadi anode menipis. Melepas elektron = oksidasi.'],
 ['Kenapa Cu yang teroksidasi','Di anode ada 3 kandidat: logam Cu, air, dan SO₄²⁻. Cu paling mudah melepas elektron, jadi dia yang bereaksi. Elektrode yang ikut bereaksi disebut elektrode aktif.'],
 ['Hasil akhir','Cu²⁺ yang habis di katode diganti Cu²⁺ baru dari anode, jadi konsentrasi larutan tetap. Intinya tembaga berpindah dari anode ke katode. Prinsip ini dipakai untuk penyepuhan dan pemurnian logam.']],
 cu:[['Ion terbentuk di larutan','CuSO₄ pecah menjadi Cu²⁺ dan SO₄²⁻ sehingga larutan menghantarkan listrik.'],
-['Katode: Cu menempel','Cu²⁺ tertarik ke katode (−) dan menangkap 2 elektron: Cu²⁺ + 2e⁻ → Cu. Tembaga mengendap di katode.'],
-['Anode: tidak mengikis','Elektrode karbon bersifat inert (tidak ikut bereaksi). Yang teroksidasi adalah air: 2H₂O → O₂ + 4H⁺ + 4e⁻, jadi muncul gelembung O₂.'],
+['Katode: Cu menempel','Cu²⁺(aq) tertarik ke katode (−) dan menangkap 2 elektron: Cu²⁺(aq) + 2e⁻ → Cu(s). Tembaga mengendap di katode.'],
+['Anode: tidak mengikis','Elektrode karbon bersifat inert (tidak ikut bereaksi). Yang teroksidasi adalah air: 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻, jadi muncul gelembung O₂.'],
 ['Hasil akhir','Cu²⁺ terus berkurang (larutan biru makin pudar) dan larutan menjadi asam karena ada H⁺. Bandingkan dengan pilihan elektrode tembaga (aktif) untuk melihat anode yang mengikis.']],
 nacl:[['Ion di larutan','NaCl pecah menjadi Na⁺ dan Cl⁻. Di larutan juga ada air yang ikut bersaing bereaksi.'],
-['Katode: air yang bereaksi','Na⁺ sangat sulit direduksi, jadi air yang menerima elektron: 2H₂O + 2e⁻ → H₂ + 2OH⁻. Muncul gas H₂ dan OH⁻ (basa).'],
-['Anode: Cl⁻ teroksidasi','Cl⁻ melepas elektron menjadi gas klorin: 2Cl⁻ → Cl₂ + 2e⁻.'],
+['Katode: air yang bereaksi','Na⁺ sangat sulit direduksi, jadi air yang menerima elektron: 2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq). Muncul gas H₂ dan OH⁻ (basa).'],
+['Anode: Cl⁻ teroksidasi','Cl⁻(aq) melepas elektron menjadi gas klorin: 2Cl⁻(aq) → Cl₂(g) + 2e⁻.'],
 ['Hasil akhir','Na⁺ dan OH⁻ tertinggal di larutan sebagai NaOH. Inilah dasar pembuatan NaOH, Cl₂, dan H₂ di industri.']],
 na2:[['Ion di larutan','Na₂SO₄ pecah menjadi Na⁺ dan SO₄²⁻. Keduanya sulit bereaksi, jadi air yang akan bereaksi.'],
-['Katode','Na⁺ tidak direduksi. Air yang direduksi: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (gas H₂).'],
-['Anode','SO₄²⁻ tidak teroksidasi. Air yang teroksidasi: 2H₂O → O₂ + 4H⁺ + 4e⁻ (gas O₂).'],
+['Katode','Na⁺ tidak direduksi. Air yang direduksi: 2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq).'],
+['Anode','SO₄²⁻ tidak teroksidasi. Air yang teroksidasi: 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻.'],
 ['Kenapa H₂ dua kali lebih banyak','Untuk jumlah elektron yang sama, 4 e⁻ menghasilkan 2 H₂ di katode tetapi hanya 1 O₂ di anode. Jadi perbandingan gas H₂ : O₂ = 2 : 1. Intinya air terurai.']],
 mol:[['Leburan, bukan larutan','NaCl dilelehkan tanpa air, jadi hanya ada Na⁺ dan Cl⁻. Tidak ada air yang ikut bersaing.'],
-['Katode','Na⁺ langsung menangkap elektron: Na⁺ + e⁻ → Na. Terbentuk logam natrium.'],
-['Anode','Cl⁻ melepas elektron: 2Cl⁻ → Cl₂ + 2e⁻. Terbentuk gas klorin.'],
+['Katode','Na⁺(l) langsung menangkap elektron: Na⁺(l) + e⁻ → Na(l). Terbentuk logam natrium.'],
+['Anode','Cl⁻(l) melepas elektron: 2Cl⁻(l) → Cl₂(g) + 2e⁻. Terbentuk gas klorin.'],
 ['Hasil akhir','Natrium murni hanya bisa dibuat dari leburan, karena di larutan air yang akan direduksi lebih dulu.']]};
 function expl(){expT.textContent='· '+E[cur].n+' ('+E[cur].sub+')';expL.innerHTML=EXP[cur].map(s=>'<li><b>'+s[0]+'.</b> '+s[1]+'</li>').join('')}
 const keys=['cu','cuA','nacl','na2','mol'];
@@ -136,7 +141,10 @@ function init(){const e=E[cur];ions=[];bub=[];dep=0;eros=0;qk=0;qa=0;nk=0;na=0;
  e.ans.forEach(([l,n])=>{for(let i=0;i<n;i++)ions.push(mk(l,-1))});
  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k===cur));
  kEq.textContent=e.k.eq;kWhy.textContent=e.k.why;aEq.textContent=e.a.eq;aWhy.textContent=e.a.why;all.textContent='Reaksi total: '+e.all;
- sw.textContent=on?'■ Matikan arus':'▶ Nyalakan arus';sw.className='sw'+(on?' off':'');cnt();expl()}
+ sw.textContent=on?'■ Matikan arus':'▶ Nyalakan arus';sw.className='sw'+(on?' off':'');
+ electrodeInfo.textContent='Bahan katode & anode: '+e.sub;
+ motionStatus.textContent=on?'Arus aktif: kation menuju katode, anion menuju anode.':'Arus mati: ion bergerak acak.';
+ cnt();expl()}
 function cnt(){const e=E[cur];kCnt.textContent=e.k.nm+': '+nk+' satuan';aCnt.textContent=e.a.nm+': '+na+' satuan'}
 function bubble(x,c){bub.push({x:x+rnd(-4,4),y:rnd(LIQ+50,BOT-10),r:rnd(2.5,4.5),c,vy:rnd(.6,1.2)})}
 function remove(label,pick){let b=null;ions.forEach(i=>{if(i.l===label&&(!b||pick(i,b)))b=i});return b}
@@ -161,17 +169,39 @@ function step(){
   if(qa>=e.a.e){qa-=e.a.e;prod('a',e.a,e)}}
  bub.forEach(b=>{b.y-=b.vy+(on?V*.1:0);b.x+=rnd(-.4,.4)});
  bub=bub.filter(b=>b.y>LIQ+2)}
+function drawElectrode(x,y,width,height,active,baseColor){
+ const front=ctx.createLinearGradient(x,0,x+width,0);
+ if(active){front.addColorStop(0,'#704022');front.addColorStop(.42,'#e1a15e');front.addColorStop(1,'#94522d')}
+ else{front.addColorStop(0,'#252c3b');front.addColorStop(.42,baseColor);front.addColorStop(1,'#8993a3')}
+ ctx.fillStyle=front;ctx.fillRect(x,y,width,height);
+ ctx.fillStyle=active?'#673a22':'#252c3b';ctx.beginPath();ctx.moveTo(x+width,y);ctx.lineTo(x+width+5,y-4);ctx.lineTo(x+width+5,y+height-4);ctx.lineTo(x+width,y+height);ctx.closePath();ctx.fill();
+ ctx.fillStyle=active?'#e4ad70':'#8993a3';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+5,y-4);ctx.lineTo(x+width+5,y-4);ctx.lineTo(x+width,y);ctx.closePath();ctx.fill();
+}
+function drawProductTag(text,x,y,color){
+ ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ const width=ctx.measureText(text).width+18,height=22,left=x-width/2,top=y-height/2;
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(left,top,width,height,11);ctx.fill();
+ ctx.fillStyle='#fff';ctx.fillText(text,x,y);
+}
+function drawMaterialTag(text,x,y){
+ ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ const width=ctx.measureText(text).width+14,height=20,left=x-width/2,top=y-height/2;
+ ctx.fillStyle='rgba(255,255,255,.94)';ctx.beginPath();ctx.roundRect(left,top,width,height,10);ctx.fill();
+ ctx.strokeStyle='rgba(69,75,89,.35)';ctx.lineWidth=1;ctx.stroke();
+ ctx.fillStyle='#30394a';ctx.fillText(text,x,y);
+}
 function draw(){
  const c=ctx,e=E[cur],s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim();
- const fk=CX+EW+dep;
  c.clearRect(0,0,W,H);
- c.fillStyle=e.liq;c.fillRect(62,LIQ,576,BOT+35-LIQ);
+ const liquid=c.createLinearGradient(0,LIQ,0,BOT+35);liquid.addColorStop(0,e.liq);liquid.addColorStop(1,'rgba(30,90,160,.24)');
+ c.fillStyle=liquid;c.fillRect(62,LIQ,576,BOT+35-LIQ);
+ c.fillStyle='rgba(255,255,255,.3)';c.beginPath();c.ellipse(350,LIQ,288,11,0,0,Math.PI*2);c.fill();
+ c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();c.moveTo(68,LIQ+12);c.lineTo(68,BOT+20);c.stroke();
  c.strokeStyle=g('--glass');c.lineWidth=3;c.beginPath();c.moveTo(60,110);c.lineTo(60,360);c.lineTo(640,360);c.lineTo(640,110);c.stroke();
  // elektrode
- const copper='#b87333';
- c.fillStyle=e.act?copper:g('--elec');c.fillRect(CX,TOP,EW,BOT-TOP);
- c.fillStyle=e.act?copper:g('--elec');c.fillRect(AX+eros,TOP,EW-eros,BOT-TOP);
- if(dep>0){c.fillStyle=e.k.pr==='Na'?'#cfd4dc':'#c8662c';c.fillRect(CX+EW,LIQ,dep,BOT-LIQ)}
+ drawElectrode(CX,TOP,EW,BOT-TOP,Boolean(e.act),g('--elec'));
+ drawElectrode(AX+eros,TOP,EW-eros,BOT-TOP,Boolean(e.act),g('--elec'));
+ if(dep>0){const coating=c.createLinearGradient(CX+EW,0,CX+EW+dep,0);coating.addColorStop(0,'#713e25');coating.addColorStop(.5,e.k.pr==='Na'?'#e4e8ef':'#e5a165');coating.addColorStop(1,e.k.pr==='Na'?'#8f98a6':'#9e552d');c.fillStyle=coating;c.fillRect(CX+EW,LIQ,dep,BOT-LIQ)}
  // kabel
  const P=[[AX+EW/2,TOP],[AX+EW/2,30],[390,30],[310,30],[CX+EW/2,30],[CX+EW/2,TOP]];
  c.strokeStyle=g('--mut');c.lineWidth=3;c.lineJoin='round';
@@ -194,18 +224,20 @@ function draw(){
   c.fillStyle='#fff';c.fillText(i.l,i.x,i.y+.5)});
  // gelembung
  bub.forEach(b=>{c.fillStyle=b.c;c.globalAlpha=.85;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();c.globalAlpha=1;c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1;c.stroke()});
+ const electrodeName=e.act?'Tembaga (Cu)':'Karbon (C)';
+ drawMaterialTag(electrodeName,104,91);
+ drawMaterialTag(electrodeName,620,91);
  // label produk & elektrode
- c.font='bold 13px system-ui';
- if(nk>0){c.fillStyle='#e5534b';c.fillText(e.k.tag,fk+40,LIQ-10)}
- if(na>0){c.fillStyle='#2f7fd0';c.fillText(e.a.tag,AX-30,LIQ-10)}
+ if(nk>0)drawProductTag(e.k.tag,CX+EW+78,LIQ-18,'#c7423c');
+ if(na>0)drawProductTag(e.a.tag,AX-78,LIQ-18,'#286bb6');
  c.font='bold 14px system-ui';
+ c.textAlign='center';
  c.fillStyle='#e5534b';c.fillText('Katode (−) · Reduksi',CX+EW/2,384);
  c.fillStyle='#2f7fd0';c.fillText('Anode (+) · Oksidasi',AX+EW/2,384);
- c.fillStyle=g('--mut');c.font='12px system-ui';
- c.fillText(on?'Kation bergerak ke katode, anion ke anode':'Arus mati: ion bergerak acak',350,135)}
+}
 function loop(){step();draw();requestAnimationFrame(loop)}
-const expT=document.getElementById('expT'),expL=document.getElementById('expL'),sw=document.getElementById('sw'),kEq=document.getElementById('kEq'),kWhy=document.getElementById('kWhy'),aEq=document.getElementById('aEq'),aWhy=document.getElementById('aWhy'),kCnt=document.getElementById('kCnt'),aCnt=document.getElementById('aCnt'),all=document.getElementById('all');
-sw.onclick=()=>{on=!on;sw.textContent=on?'■ Matikan arus':'▶ Nyalakan arus';sw.className='sw'+(on?' off':'')};
+const expT=document.getElementById('expT'),expL=document.getElementById('expL'),sw=document.getElementById('sw'),kEq=document.getElementById('kEq'),kWhy=document.getElementById('kWhy'),aEq=document.getElementById('aEq'),aWhy=document.getElementById('aWhy'),kCnt=document.getElementById('kCnt'),aCnt=document.getElementById('aCnt'),all=document.getElementById('all'),electrodeInfo=document.getElementById('electrodeInfo'),motionStatus=document.getElementById('motionStatus');
+sw.onclick=()=>{on=!on;sw.textContent=on?'■ Matikan arus':'▶ Nyalakan arus';sw.className='sw'+(on?' off':'');motionStatus.textContent=on?'Arus aktif: kation menuju katode, anion menuju anode.':'Arus mati: ion bergerak acak.'};
 document.getElementById('rs').onclick=()=>{on=false;init()};
 document.getElementById('v').oninput=ev=>{V=+ev.target.value;document.getElementById('vv').textContent=V};
 init();loop();

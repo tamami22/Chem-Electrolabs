@@ -12,6 +12,9 @@ import Modul2PdfMaterial from '../components/modules/Modul2PdfMaterial.tsx';
 import Modul3PdfMaterial from '../components/modules/Modul3PdfMaterial.tsx';
 import Modul4PdfMaterial from '../components/modules/Modul4PdfMaterial.tsx';
 import Modul5PdfMaterial from '../components/modules/Modul5PdfMaterial.tsx';
+import ElectrolysisSimulatorFrame from '../components/simulations/ElectrolysisSimulatorFrame.tsx';
+import ModuleSummaryAndPractice from '../components/modules/ModuleSummaryAndPractice.tsx';
+import FormattedText from '../components/ui/FormattedText.tsx';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +26,9 @@ import {
   ChevronRight,
   BookOpen,
   Zap,
+  Lightbulb,
+  AlertTriangle,
+  HelpCircle,
 } from 'lucide-react';
 
 export default function ModulePage() {
@@ -272,9 +278,20 @@ export default function ModulePage() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl pl-10">
-            {currentStep.summary}
+            <FormattedText text={currentStep.summary} />
           </p>
         </div>
+
+        {/* Pertanyaan Pemantik (Jika Ada) */}
+        {currentStep.starterQuestion && (
+          <div className="p-4 rounded-2xl bg-amber-50/80 border-l-4 border-amber-500 border-y border-r border-amber-200 flex items-start gap-3">
+            <HelpCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <span className="font-extrabold text-amber-900">Pertanyaan pemantik: </span>
+              <FormattedText text={currentStep.starterQuestion} />
+            </div>
+          </div>
+        )}
 
         {/* Tiga Tab Representasi Johnstone (Hanya pada langkah materi, tidak berulang di langkah simulasi/kalkulator) */}
         {!currentStep.showSimulation && (
@@ -284,6 +301,28 @@ export default function ModulePage() {
             stepNumber={currentStep.stepNumber}
             tripleRep={currentStep.tripleRep}
           />
+        )}
+
+        {/* Konsep Kunci (Jika Ada) */}
+        {currentStep.keyConcept && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-sky-50 border-l-4 border-sky-600 border-y border-r border-sky-200 flex items-start gap-3">
+            <Lightbulb className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
+            <div className="space-y-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <span className="font-extrabold text-sky-900 block">Konsep kunci</span>
+              <FormattedText text={currentStep.keyConcept} />
+            </div>
+          </div>
+        )}
+
+        {/* Catatan Hati-hati (Jika Ada) */}
+        {currentStep.cautionNote && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border-l-4 border-amber-600 border-y border-r border-amber-200 flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <div className="space-y-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <span className="font-extrabold text-amber-900 block">Hati-hati</span>
+              <FormattedText text={currentStep.cautionNote} />
+            </div>
+          </div>
         )}
 
         {/* Simulasi Interaktif & Kalkulator (Sesuai Langkah showSimulation) */}
@@ -337,6 +376,15 @@ export default function ModulePage() {
           </div>
         )}
 
+        {/* Rangkuman & Latihan Mandiri (Ditampilkan pada Langkah Terakhir) */}
+        {currentStepIndex === totalSteps - 1 && (
+          <ModuleSummaryAndPractice
+            moduleNumber={currentModule.moduleNumber}
+            summaryPoints={currentModule.summaryPoints}
+            practiceProblems={currentModule.practiceProblems}
+          />
+        )}
+
         {/* =========================================================================
             5. TOMBOL NAVIGASI LANGKAH (Sebelumnya / Lanjut)
            ========================================================================= */}
@@ -372,6 +420,25 @@ export default function ModulePage() {
           )}
         </div>
       </section>
+
+      {currentModule.simulationType === 'electrolysis' && (
+        <section aria-labelledby="electrolysis-simulation-title" className="space-y-4">
+          <div className="space-y-1">
+            <h2
+              id="electrolysis-simulation-title"
+              className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+            >
+              Simulasi Interaktif Elektrolisis
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Pilih larutan dan bahan elektrode untuk mengamati reaksi di katode dan anode.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xs">
+            <ElectrolysisSimulatorFrame />
+          </div>
+        </section>
+      )}
 
       {/* =========================================================================
           5. LATIHAN INTERAKTIF MODUL (Tampil di Langkah Terakhir Setelah Materi & Simulasi)

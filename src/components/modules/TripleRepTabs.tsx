@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import type { TripleRepContent, TripleRepLevel } from '../../content/types.ts';
+import type { StepVisualType, TripleRepContent, TripleRepLevel } from '../../content/types.ts';
 import MathFormula from '../ui/MathFormula.tsx';
+import FormattedText from '../ui/FormattedText.tsx';
 import VoltaStepVisuals from './VoltaStepVisuals.tsx';
 import StepTripleVisuals from './StepTripleVisuals.tsx';
+import RedoxStepVisuals from './RedoxStepVisuals.tsx';
 import {
   Eye,
   Atom,
@@ -11,7 +13,29 @@ import {
   Zap,
   FileText,
   Info,
+  ListChecks,
+  Table as TableIcon,
 } from 'lucide-react';
+
+function StepVisual({
+  type,
+  moduleId,
+  stepNumber,
+  level,
+}: {
+  type?: StepVisualType;
+  moduleId?: string;
+  stepNumber?: number;
+  level: TripleRepLevel;
+}) {
+  if (type?.startsWith('redox-')) {
+    return <RedoxStepVisuals type={type} />;
+  }
+  if (moduleId) {
+    return <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level={level} />;
+  }
+  return <VoltaStepVisuals type={type} />;
+}
 
 export interface TripleRepTabsProps {
   tripleRep: TripleRepContent;
@@ -179,14 +203,15 @@ export default function TripleRepTabs({
 
             {/* Deskripsi Pengamatan */}
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {tripleRep.macroscopic.description}
+              <FormattedText text={tripleRep.macroscopic.description} />
             </p>
 
-            {moduleId ? (
-              <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level="makroskopik" />
-            ) : (
-              <VoltaStepVisuals type={tripleRep.macroscopic.visualType} />
-            )}
+            <StepVisual
+              type={tripleRep.macroscopic.visualType}
+              moduleId={moduleId}
+              stepNumber={stepNumber}
+              level="makroskopik"
+            />
 
             {/* Daftar Observasi Poin demi Poin */}
             {tripleRep.macroscopic.observations &&
@@ -205,7 +230,7 @@ export default function TripleRepTabs({
                         <span className="w-5 h-5 rounded-md bg-amber-100 text-amber-900 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
-                        <span>{obs}</span>
+                        <FormattedText text={obs} />
                       </li>
                     ))}
                   </ul>
@@ -252,14 +277,15 @@ export default function TripleRepTabs({
 
             {/* Deskripsi Partikel */}
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {tripleRep.submicroscopic.description}
+              <FormattedText text={tripleRep.submicroscopic.description} />
             </p>
 
-            {moduleId ? (
-              <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level="submikroskopik" />
-            ) : (
-              <VoltaStepVisuals type={tripleRep.submicroscopic.visualType} />
-            )}
+            <StepVisual
+              type={tripleRep.submicroscopic.visualType}
+              moduleId={moduleId}
+              stepNumber={stepNumber}
+              level="submikroskopik"
+            />
 
             {/* Daftar Partikel Poin demi Poin */}
             {tripleRep.submicroscopic.particles &&
@@ -278,7 +304,7 @@ export default function TripleRepTabs({
                         <span className="w-5 h-5 rounded-md bg-sky-100 text-sky-900 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
-                        <span>{part}</span>
+                        <FormattedText text={part} />
                       </li>
                     ))}
                   </ul>
@@ -323,10 +349,81 @@ export default function TripleRepTabs({
               </div>
             </div>
 
-            {moduleId ? (
-              <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level="simbolik" />
-            ) : (
-              <VoltaStepVisuals type={tripleRep.symbolic.visualType} />
+            <StepVisual
+              type={tripleRep.symbolic.visualType}
+              moduleId={moduleId}
+              stepNumber={stepNumber}
+              level="simbolik"
+            />
+
+            {/* Aturan Penentuan (mis. Aturan Biloks) */}
+            {tripleRep.symbolic.rules && tripleRep.symbolic.rules.length > 0 && (
+              <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2.5">
+                <h4 className="text-xs font-extrabold text-sky-900 uppercase tracking-wider flex items-center gap-2">
+                  <ListChecks className="w-4 h-4 text-sky-600" />
+                  <span>Aturan Penting:</span>
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  {tripleRep.symbolic.rules.map((rule, idx) => (
+                    <li key={idx} className="pl-1">
+                      <FormattedText text={rule} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Langkah Berurutan (mis. Metode Setengah Reaksi) */}
+            {tripleRep.symbolic.stepsList && tripleRep.symbolic.stepsList.length > 0 && (
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                  <ListChecks className="w-4 h-4 text-indigo-600" />
+                  <span>Langkah Penyelesaian:</span>
+                </h4>
+                <ol className="space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  {tripleRep.symbolic.stepsList.map((item, idx) => (
+                    <li key={idx} className="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                      <FormattedText text={item} />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {/* Tabel Ringkasan / Contoh Biloks / Setengah Reaksi */}
+            {tripleRep.symbolic.table && (
+              <div className="space-y-2">
+                {tripleRep.symbolic.table.caption && (
+                  <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                    <TableIcon className="w-4 h-4 text-indigo-600" />
+                    <span>{tripleRep.symbolic.table.caption}</span>
+                  </h4>
+                )}
+                <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead className="bg-slate-100 text-slate-800">
+                      <tr>
+                        {tripleRep.symbolic.table.headers.map((header, idx) => (
+                          <th key={idx} className="py-2.5 px-3.5 font-extrabold border-b border-slate-200">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 bg-white">
+                      {tripleRep.symbolic.table.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className="hover:bg-slate-50/70">
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="py-2.5 px-3.5 text-slate-800">
+                              <FormattedText text={cell} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             )}
 
             {/* Rumus Matematika / LaTeX Formula (dengan KaTeX) */}
@@ -367,7 +464,7 @@ export default function TripleRepTabs({
                         className="px-4 py-2.5 rounded-xl bg-indigo-50/50 border border-indigo-200/80 font-mono text-xs sm:text-sm text-indigo-950 font-semibold flex items-center gap-2"
                       >
                         <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
-                        <span>{rxn}</span>
+                        <FormattedText text={rxn} />
                       </div>
                     ))}
                   </div>
@@ -381,7 +478,7 @@ export default function TripleRepTabs({
                   Penjelasan Konseptual Notasi:
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-normal">
-                  {tripleRep.symbolic.explanation}
+                  <FormattedText text={tripleRep.symbolic.explanation} />
                 </p>
               </div>
             )}

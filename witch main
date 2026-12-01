@@ -1,0 +1,23 @@
+[33m7f5da4a[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge branch 'main' of https://github.com/tamami22/Chem-Electrolabs
+[33ma020b71[m feat: add triple representation tabs and voltaic cell simulation components
+[33m3482cde[m Merge pull request #3 from tamami22/Simulasi
+[33ma6a0dcf[m feat: add VoltaCellSimulator component and supporting pages, UI helpers, and tests
+[33mb4c4925[m[33m ([m[1;31morigin/Simulasi[m[33m)[m Tambah simulasi sel elektrolisis
+[33m1ab5f68[m chore: commit file skill ponytail yang terinstal di workspace
+[33m8c4760b[m fix: lengkapi profil kelas setelah Google Sign-In dari halaman masuk dan daftar
+[33m602b3ab[m feat: add ponytail audit, debt, review, gain, and help skills
+[33m62044c8[m fix: kembalikan fungsi loginWithGoogle yang terhapus dari store
+[33m8ed6321[m fix: tampilkan pesan error spesifik Firebase pada Google login
+[33mcc4c327[m fix: tulis ulang StudentEntryPage - pisahkan isBusy lokal, pindahkan tombol Google keluar form, hapus ketergantungan store.isLoading
+[33m5150b3d[m feat: tambah tombol Google sign-in di halaman login dan daftar siswa
+[33m0a09c61[m feat: tambahkan halaman reset password mandiri (/reset-password) dan panduan anti-expired link
+[33m42006ab[m feat: tambahkan opsi lupa kata sandi dan alur reset password via Firebase Auth
+[33m92e2d40[m Merge branch 'Dashboard-guru' into main
+[33mae89cbc[m Merge origin/Dashboard-guru into Dashboard-guru
+[33mc6aea12[m chore: update package-lock.json after merging dependencies
+[33m82272f3[m Merge branch 'Halaman-Login'
+[33md1532cf[m Add app and start scripts to package.json
+[33mac7f2a1[m[33m ([m[1;31morigin/Dashboard-guru[m[33m)[m Perbarui mode guru: login Firebase Auth dan baca data siswa dari Firestore
+[33mbd42f27[m[33m ([m[1;31morigin/Halaman-Login[m[33m)[m 1
+[33m86f2c43[m halaman login
+[33mb1be5e8[m[33m ([m[1;31morigin/fitursoal[m[33m)[m fitur latihan soal

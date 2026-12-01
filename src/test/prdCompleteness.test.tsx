@@ -126,7 +126,7 @@ describe('PRD Completeness & Feature Integration Tests', () => {
         <AppRoutes />
       </MemoryRouter>
     );
-    const labelM1S1 = screen.getByRole('img', { name: /reaksi seng dalam larutan CuSO4/i }).getAttribute('aria-label');
+    const labelM1S1 = screen.getByRole('img', { name: /Gambar 1\.1: Potongan apel di udara terbuka/i }).getAttribute('aria-label');
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
     const labelM1S2 = screen.getByRole('img', { name: /gejala makroskopik oksidasi logam menyusut/i }).getAttribute('aria-label');
     expect(labelM1S1).not.toBe(labelM1S2);
