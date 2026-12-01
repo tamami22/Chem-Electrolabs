@@ -2,22 +2,38 @@ import { useState } from 'react';
 import { glossary } from '../content/index.ts';
 import { standardPotentials, salts } from '../data/index.ts';
 import MathFormula from '../components/ui/MathFormula.tsx';
-import { BookMarked, Search, Layers, Table, FlaskConical } from 'lucide-react';
+import { BookMarked, Search, Layers, Table, FlaskConical, ArrowUpDown } from 'lucide-react';
 
-export default function GlossaryPage() {
-  const [activeTab, setActiveTab] = useState<'glossary' | 'potentials' | 'salts'>('glossary');
+export interface GlossaryPageProps {
+  initialTab?: 'glossary' | 'potentials' | 'salts';
+}
+
+export default function GlossaryPage({ initialTab = 'glossary' }: GlossaryPageProps) {
+  const [activeTab, setActiveTab] = useState<'glossary' | 'potentials' | 'salts'>(initialTab);
+  const [prevInitialTab, setPrevInitialTab] = useState(initialTab);
   const [searchTerm, setSearchTerm] = useState('');
+  const [sortAsc, setSortAsc] = useState<boolean | null>(null);
+
+  if (initialTab !== prevInitialTab) {
+    setPrevInitialTab(initialTab);
+    setActiveTab(initialTab);
+  }
 
   const filteredGlossary = glossary.filter((term) =>
     term.term.toLowerCase().includes(searchTerm.toLowerCase()) ||
     term.definition.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const filteredPotentials = standardPotentials.filter((pot) =>
-    pot.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    pot.symbol.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    pot.halfReactionReduction.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredPotentials = standardPotentials
+    .filter((pot) =>
+      pot.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pot.symbol.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      pot.halfReactionReduction.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+    .sort((a, b) => {
+      if (sortAsc === null) return 0;
+      return sortAsc ? a.standardPotential - b.standardPotential : b.standardPotential - a.standardPotential;
+    });
 
   const filteredSalts = salts.filter((salt) =>
     salt.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -138,7 +154,17 @@ export default function GlossaryPage() {
                 <tr>
                   <th className="py-3 px-4 w-36">Spesi</th>
                   <th className="py-3 px-4">Persamaan Setengah Reaksi Reduksi</th>
-                  <th className="py-3 px-4 text-right w-28">E° (Volt vs SHE)</th>
+                  <th className="py-3 px-4 text-right w-36">
+                    <button
+                      type="button"
+                      onClick={() => setSortAsc((prev) => (prev === null ? true : prev ? false : null))}
+                      className="inline-flex items-center justify-end gap-1 font-bold text-slate-700 hover:text-sky-700 cursor-pointer"
+                      title="Urutkan berdasarkan nilai E°"
+                    >
+                      <span>E° (Volt vs SHE)</span>
+                      <ArrowUpDown className="w-3.5 h-3.5" />
+                    </button>
+                  </th>
                   <th className="py-3 px-4 min-w-[200px]">Wujud & Karakteristik Makroskopik</th>
                 </tr>
               </thead>

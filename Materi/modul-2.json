@@ -1,0 +1,369 @@
+{
+  "id": "modul-2",
+  "moduleNumber": 2,
+  "slug": "2-sel-volta",
+  "title": "Sel Volta dan Potensial Sel Standar",
+  "subtitle": "Mengubah energi kimia reaksi redoks spontan menjadi energi listrik terukur",
+  "tpCodes": ["TP2", "TP3"],
+  "learningObjectives": [
+    "Menganalisis prinsip kerja sel volta: peran anoda, katoda, jembatan garam, dan aliran elektron.",
+    "Menentukan arah aliran elektron dan pergerakan ion pada jembatan garam.",
+    "Menuliskan reaksi setengah sel, reaksi sel total, dan notasi sel volta standar.",
+    "Menghitung nilai potensial sel standar (E°sel) dan memprediksi kespontanan reaksi kimia."
+  ],
+  "estimatedMinutes": 45,
+  "simulationType": "volta",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Anatomi Sel Volta & Aliran Elektron",
+      "summary": "Sel volta (sel Galvani) mengubah energi kimia reaksi redoks spontan menjadi energi listrik melalui dua setengah sel yang dihubungkan kawat penghantar dan jembatan garam.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Prinsip Kerja, Komponen Utama, & Gejala Teramati",
+          "description": "Sel volta terdiri atas dua setengah sel: elektrode anoda (kutub negatif) dalam larutan garamnya dan elektrode katoda (kutub positif) dalam larutan garamnya, dihubungkan kawat penghantar bervoltmeter serta jembatan garam. Pada kondisi standar (suhu 25 °C / 298 K, konsentrasi ion 1 M, tekanan gas 1 atm), pasangan spontan Zn | ZnSO₄ || CuSO₄ | Cu menghasilkan tegangan +1,10 V dan menyalakan lampu. Dalam kehidupan sehari-hari, prinsip sel volta diterapkan pada baterai kering/alkaline, aki timbal-asam, dan baterai litium-ion.",
+          "visualType": "volta-macro",
+          "visualAlt": "Diagram makroskopik dua gelas kimia berisi larutan ZnSO4 dan CuSO4 terhubung jembatan garam KCl, kabel voltmeter +1,10 V, dan lampu menyala",
+          "observations": [
+            "Anoda Zn (kutub negatif): mengalami oksidasi sehingga batang logam Zn perlahan terkikis dan massanya menyusut.",
+            "Katoda Cu (kutub positif): mengalami reduksi sehingga endapan logam Cu menempel dan massa elektrode bertambah tebal.",
+            "Larutan katoda CuSO₄ yang semula biru pekat perlahan memudar karena ion Cu²⁺ berkurang menjadi endapan Cu(s).",
+            "Reaksi spontan (E°sel > 0): Voltmeter membaca nilai positif (+1,10 V) dan lampu indikator menyala."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Mekanisme Aliran Elektron & Ion Jembatan Garam",
+          "description": "Atom Zn di anoda melepaskan 2 elektron menjadi ion Zn²⁺ yang masuk ke larutan. Elektron mengalir melalui kawat penghantar luar menuju katoda Cu, lalu ditangkap oleh ion Cu²⁺ untuk mengendap menjadi atom Cu(s). Jembatan garam menjaga netralitas muatan kedua larutan.",
+          "visualType": "volta-submicro",
+          "visualAlt": "Model submikroskopik atom Zn melepas 2e- menjadi Zn2+, elektron mengalir ke Cu, ion Cu2+ menangkap 2e- menjadi Cu, serta migrasi Cl- ke anoda dan K+ ke katoda",
+          "particles": [
+            "Anoda (oksidasi): Atom logam melepas elektron ke kawat luar dan larut sebagai kation (Zn(s) → Zn²⁺(aq) + 2e⁻).",
+            "Katoda (reduksi): Kation di larutan menangkap elektron dari kawat dan mengendap pada permukaan katoda (Cu²⁺(aq) + 2e⁻ → Cu(s)).",
+            "Jembatan garam menjaga netralitas muatan: anion (Cl⁻/NO₃⁻) bermigrasi ke bejana anoda untuk menetralkan kelebihan Zn²⁺, sedangkan kation (K⁺) bermigrasi ke bejana katoda menggantikan Cu²⁺ yang tereduksi.",
+            "Catatan pemilihan elektrolit jembatan garam: KCl umum dipakai, tetapi jika terdapat ion Ag⁺ wajib memakai KNO₃ karena Cl⁻ akan mengendapkan Ag⁺ menjadi AgCl(s)."
+          ]
+        },
+        "symbolic": {
+          "title": "Reaksi Setengah Sel, Penyetaraan, & Notasi Sel",
+          "visualType": "volta-series",
+          "latexFormulas": [
+            "\\text{Anoda (-): } \\text{Zn(s)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + 2e^- \\quad (E^\\circ = -0{,}76\\text{ V})",
+            "\\text{Katoda (+): } \\text{Cu}^{2+}\\text{(aq)} + 2e^- \\rightarrow \\text{Cu(s)} \\quad (E^\\circ = +0{,}34\\text{ V})",
+            "\\text{Reaksi Sel: } \\text{Zn(s)} + \\text{Cu}^{2+}\\text{(aq)} \\rightarrow \\text{Zn}^{2+}\\text{(aq)} + \\text{Cu(s)} \\quad (E^\\circ_{\\text{sel}} = +1{,}10\\text{ V})",
+            "\\text{Notasi Sel: } \\text{Zn(s)} \\mid \\text{Zn}^{2+}\\text{(aq, 1 M)} \\parallel \\text{Cu}^{2+}\\text{(aq, 1 M)} \\mid \\text{Cu(s)}"
+          ],
+          "explanation": "Notasi sel ditulis dengan urutan Anoda | Ion Anoda || Ion Katoda | Katoda. Garis tunggal (|) menandai batas fase padat-larutan, dan garis ganda (||) menandai jembatan garam.",
+          "reactions": [
+            "Anoda (Oksidasi): Zn(s) → Zn²⁺(aq) + 2e⁻",
+            "Katoda (Reduksi): Cu²⁺(aq) + 2e⁻ → Cu(s)",
+            "Reaksi Sel Total: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Mengapa jembatan garam mutlak diperlukan agar sel volta dapat terus menghasilkan arus listrik?",
+        "options": [
+          "Untuk mengalirkan partikel elektron secara langsung dari bejana anoda menuju katoda.",
+          "Untuk memicu kenaikan suhu larutan agar laju reaksi redoks berlangsung lebih cepat.",
+          "Untuk menjaga kenetralan muatan listrik dengan menyalurkan ion ke kedua larutan setengah sel.",
+          "Untuk mengubah reaksi redoks non-spontan menjadi reaksi yang berlangsung spontan."
+        ],
+        "correctAnswer": 2,
+        "correctIndex": 2,
+        "explanation": "Tanpa jembatan garam, bejana anoda akan mengalami kelebihan muatan positif (ion Zn²⁺) dan bejana katoda kelebihan muatan negatif (ion SO₄²⁻), sehingga terjadi hambatan muatan yang seketika menghentikan aliran elektron."
+      }
+    },
+    {
+      "stepNumber": 2,
+      "title": "Perhitungan Potensial Sel (E°sel), Deret Volta & Kespontanan",
+      "summary": "Nilai E°sel dihitung pada kondisi standar (25 °C, 1 M, 1 atm) dengan rumus E°sel = E°katoda − E°anoda. Jika E°sel > 0 reaksi spontan menghasilkan listrik; jika E°sel ≤ 0 reaksi tidak spontan.",
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Indikator Kespontanan & Gejala Teramati",
+          "description": "Pada reaksi spontan seperti pasangan Zn/Cu, voltmeter menunjukkan angka positif (+1,10 V) dan lampu menyala. Sebaliknya, pada reaksi tidak spontan seperti memasukkan kepingan tembaga Cu ke dalam larutan ZnSO₄ (reaksi: Cu + Zn²⁺ → Cu²⁺ + Zn dengan E°sel = -1,10 V), tidak terjadi reaksi kimia apa pun, voltmeter tetap di angka 0 V, dan tidak ada arus listrik yang dihasilkan.",
+          "visualType": "volta-macro",
+          "visualAlt": "Voltmeter digital bernilai 0 V dengan lampu padam saat reaksi non-spontan tembaga dalam larutan seng",
+          "observations": [
+            "Pengukuran nilai potensial standar berlaku pada kondisi standar: suhu 25 °C (298 K), konsentrasi larutan 1 M, dan tekanan gas 1 atm.",
+            "Reaksi spontan (E°sel > 0): Voltmeter membaca nilai positif, arus listrik mengalir, dan lampu menyala.",
+            "Reaksi tidak spontan (E°sel ≤ 0): Seperti pasangan Cu(s) + Zn²⁺(aq) dengan E°sel = -1,10 V, voltmeter menunjukkan 0 V dan tidak ada arus listrik."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Kekuatan Desakan Elektron & Deret Volta",
+          "description": "Pada tingkat partikel, logam dengan potensial reduksi standar (E°) lebih negatif memiliki kecenderungan melepas elektron lebih besar (reduktor kuat). Perbedaan energi potensial kimia pendorong elektron disebut Gaya Gerak Listrik (GGL) sel. Urutan kecenderungan ini dirangkum dalam Deret Volta: Li–K–Ba–Ca–Na–Mg–Al–Mn–Zn–Cr–Fe–Cd–Co–Ni–Sn–Pb–(H)–Cu–Hg–Ag–Pt–Au (makin ke kiri makin mudah teroksidasi/anoda; makin ke kanan makin mudah tereduksi/katoda).",
+          "visualType": "volta-series",
+          "visualAlt": "Skala Deret Volta dan Potensial Reduksi Standar E° dari Mg (-2,37 V) hingga Ag (+0,80 V)",
+          "particles": [
+            "Perbedaan energi potensial kimia pendorong elektron disebut Gaya Gerak Listrik (GGL) sel.",
+            "Deret Volta: Logam di sebelah kiri (E° lebih negatif, mis. Mg, Zn, Fe) selalu mendesak elektron ke logam di sebelah kanannya (E° lebih positif, mis. Cu, Ag).",
+            "Pada pasangan Cu + Zn²⁺, ion Zn²⁺ tidak mempunyai daya tarik elektron yang cukup kuat untuk menarik elektron dari atom Cu sehingga reaksi tidak berlangsung spontan."
+          ]
+        },
+        "symbolic": {
+          "title": "Rumus E°sel & Penentuan Kespontanan Reaksi",
+          "visualType": "volta-series",
+          "latexFormulas": [
+            "E^\\circ_{\\text{sel}} = E^\\circ_{\\text{katoda}} - E^\\circ_{\\text{anoda}} = E^\\circ_{\\text{reduksi}} - E^\\circ_{\\text{oksidasi}}",
+            "\\text{Zn/Cu: } E^\\circ_{\\text{sel}} = +0{,}34\\text{ V} - (-0{,}76\\text{ V}) = +1{,}10\\text{ V} > 0 \\quad (\\text{Spontan})",
+            "\\text{Cu/Zn}^{2+}\\text{: } E^\\circ_{\\text{sel}} = -0{,}76\\text{ V} - (+0{,}34\\text{ V}) = -1{,}10\\text{ V} < 0 \\quad (\\text{Non-Spontan})",
+            "\\text{Zn/Ag: } E^\\circ_{\\text{sel}} = +0{,}80\\text{ V} - (-0{,}76\\text{ V}) = +1{,}56\\text{ V} > 0 \\quad (\\text{Spontan})"
+          ],
+          "explanation": "Aturan perhitungan dan penulisan: (1) Tentukan katoda (E° lebih positif) dan anoda (E° lebih negatif). (2) Hitung E°sel = E°katoda − E°anoda (nilai E° tidak ikut dikalikan koefisien reaksi karena bersifat intensif). (3) Jika E°sel > 0 reaksi spontan; jika E°sel ≤ 0 reaksi tidak spontan.",
+          "reactions": [
+            "Zn/Cu: E°sel = +0,34 - (-0,76) = +1,10 V (Spontan, ada arus)",
+            "Zn/Ag: E°sel = +0,80 - (-0,76) = +1,56 V (Spontan; 2Ag⁺ + Zn → 2Ag + Zn²⁺)",
+            "Fe/Cu: E°sel = +0,34 - (-0,44) = +0,78 V (Spontan)",
+            "Mg/Zn: E°sel = -0,76 - (-2,37) = +1,61 V (Spontan)",
+            "Cu + Zn²⁺: E°sel = -0,76 - (+0,34) = -1,10 V (Non-spontan, tidak ada arus)"
+          ]
+        }
+      },
+      "quickCheck": {
+        "question": "Jika kepingan tembaga (Cu, E° = +0,34 V) dicelupkan ke dalam larutan seng sulfat (ZnSO₄, E° Zn = -0,76 V), mengapa tidak timbul arus listrik?",
+        "options": [
+          "Karena reaksi menghasilkan E°sel bernilai negatif (-1,10 V) sehingga reaksi berlangsung tidak spontan.",
+          "Karena jembatan garam menghambat larutnya tembaga.",
+          "Karena kedua logam memiliki massa jenis yang sama.",
+          "Karena voltmeter memerlukan tegangan minimal di atas +2,00 V."
+        ],
+        "correctAnswer": 0,
+        "correctIndex": 0,
+        "explanation": "Pada pasangan tersebut, Cu akan bertindak sebagai anoda dan Zn²⁺ sebagai katoda dengan E°sel = E°katoda - E°anoda = -0,76 - (+0,34) = -1,10 V. Karena E°sel < 0, reaksi tidak spontan dan tidak menghasilkan aliran elektron."
+      }
+    },
+    {
+      "stepNumber": 3,
+      "title": "Simulasi Sel Volta & Mini Kuis",
+      "summary": "Lakukan simulasi interaktif: pilih pasangan elektrode, tentukan anoda dan katoda, hitung E°sel pada mode Uji Pemahaman untuk membuka data reaksi lengkap, lalu kerjakan 5 soal mini kuis di bawahnya.",
+      "showSimulation": true,
+      "tripleRep": {
+        "macroscopic": {
+          "title": "Panduan Praktikum Virtual",
+          "description": "Pilih pasangan logam elektrode kiri dan kanan, lalu selesaikan Mode Uji Pemahaman dengan menentukan anoda, katoda, dan nilai E°sel. Setelah jawaban benar, panel Data & Reaksi Sel akan terbuka dan Anda dapat menjalankan simulasi untuk melihat nyala lampu serta pembacaan voltmeter.",
+          "visualAlt": "Simulasi sel volta interaktif dengan pemilihan elektrode, mode uji pemahaman, voltmeter, dan lampu indikator",
+          "observations": [
+            "Uji minimal pasangan Zn/Cu, Mg/Zn, Fe/Cu, dan Cu/Ag pada simulasi.",
+            "Coba pula memasangkan dua elektrode yang sama (misalnya Zn dan Zn) untuk membuktikan E°sel = 0,00 V dan lampu tetap mati."
+          ]
+        },
+        "submicroscopic": {
+          "title": "Pengamatan Aliran Elektron & Ion",
+          "description": "Saat tombol Jalankan Simulasi ditekan pada pasangan spontan (E°sel > 0), perhatikan partikel elektron emas (e⁻) yang mengalir kontinu melalui kawat dari anoda menuju katoda, serta migrasi ion K⁺ menuju katoda dan Cl⁻ menuju anoda di dalam jembatan garam.",
+          "visualAlt": "Animasi kontinu elektron emas di kawat atas dan ion K+ serta Cl- di jembatan garam",
+          "particles": [
+            "Arah gerak elektron (e⁻) selalu dari elektrode dengan E° lebih negatif (anoda) menuju elektrode dengan E° lebih positif (katoda).",
+            "Ion positif (K⁺) bergerak ke bejana katoda, sedangkan ion negatif (Cl⁻) bergerak ke bejana anoda."
+          ]
+        },
+        "symbolic": {
+          "title": "Verifikasi Reaksi & Notasi Sel",
+          "latexFormulas": [
+            "E^\\circ_{\\text{sel}} = E^\\circ_{\\text{katoda}} - E^\\circ_{\\text{anoda}}",
+            "\\text{Notasi Sel: } \\text{Anoda(s)} \\mid \\text{Ion Anoda(aq)} \\parallel \\text{Ion Katoda(aq)} \\mid \\text{Katoda(s)}"
+          ],
+          "explanation": "Setelah menyelesaikan Uji Pemahaman pada simulasi di bawah, periksa kembali reaksi oksidasi di anoda, reduksi di katoda, dan penulisan notasi selnya sebelum mengerjakan 5 soal mini kuis.",
+          "reactions": [
+            "Langkah 1: Bandingkan E° kedua elektrode untuk menentukan anoda dan katoda.",
+            "Langkah 2: Hitung E°sel dan periksa jawaban di Mode Uji Pemahaman.",
+            "Langkah 3: Jalankan simulasi dan amati data lengkap reaksi setengah sel & notasi sel."
+          ]
+        }
+      },
+      "miniQuiz": [
+        {
+          "question": "Jika Anda memasangkan elektrode Mg (E° = -2,37 V) dan Zn (E° = -0,76 V) pada simulasi, logam manakah yang bertindak sebagai anoda?",
+          "options": [
+            "Zn, karena memiliki potensial reduksi standar lebih positif.",
+            "Mg, karena memiliki potensial reduksi standar lebih negatif sehingga lebih mudah teroksidasi.",
+            "Keduanya bertindak sebagai anoda secara bergantian.",
+            "Tidak ada anoda karena kedua logam memiliki E° bernilai negatif."
+          ],
+          "correctAnswer": 1,
+          "correctIndex": 1,
+          "explanation": "Logam dengan nilai E° lebih negatif (-2,37 V < -0,76 V) lebih mudah melepaskan elektron (oksidasi), sehingga Mg bertindak sebagai anoda."
+        },
+        {
+          "question": "Berapakah nilai E°sel yang terukur pada voltmeter simulasi untuk pasangan Fe (E° = -0,44 V) dan Cu (E° = +0,34 V)?",
+          "options": [
+            "-0,10 V",
+            "+0,10 V",
+            "+0,78 V",
+            "-0,78 V"
+          ],
+          "correctAnswer": 2,
+          "correctIndex": 2,
+          "explanation": "Cu memiliki E° lebih positif (+0,34 V) sebagai katoda dan Fe (-0,44 V) sebagai anoda, sehingga E°sel = +0,34 - (-0,44) = +0,78 V."
+        },
+        {
+          "question": "Pada simulasi sel volta pasangan Cu (E° = +0,34 V) dan Ag (E° = +0,80 V), ke arah manakah elektron mengalir saat simulasi dijalankan?",
+          "options": [
+            "Dari elektrode Cu menuju elektrode Ag melalui kawat penghantar.",
+            "Dari elektrode Ag menuju elektrode Cu melalui kawat penghantar.",
+            "Dari larutan AgNO₃ menuju larutan CuSO₄ melalui jembatan garam.",
+            "Elektron tidak mengalir karena kedua E° bernilai positif."
+          ],
+          "correctAnswer": 0,
+          "correctIndex": 0,
+          "explanation": "Cu memiliki E° lebih kecil (+0,34 V < +0,80 V) sehingga menjadi anoda yang melepas elektron ke katoda Ag melalui kawat."
+        },
+        {
+          "question": "Saat simulasi sel volta Zn | Zn²⁺ || Cu²⁺ | Cu berjalan, ke bejana manakah ion K⁺ dari jembatan garam bermigrasi?",
+          "options": [
+            "Ke bejana anoda (ZnSO₄) untuk mengikat elektron.",
+            "Ke bejana katoda (CuSO₄) untuk menggantikan muatan positif ion Cu²⁺ yang tereduksi.",
+            "Keluar melalui kawat penghantar menuju voltmeter.",
+            "Ion K⁺ tetap diam di tengah jembatan garam."
+          ],
+          "correctAnswer": 1,
+          "correctIndex": 1,
+          "explanation": "Di katoda ion Cu²⁺ terus berkurang karena tereduksi menjadi Cu(s), sehingga kation K⁺ dari jembatan garam masuk ke bejana katoda untuk menjaga netralitas muatan."
+        },
+        {
+          "question": "Apa yang terjadi pada simulasi apabila elektrode kiri dan kanan sama-sama dipilih logam Zn?",
+          "options": [
+            "Voltmeter membaca +1,52 V dan lampu menyala terang.",
+            "Voltmeter membaca 0,00 V, lampu tetap mati, dan sel tidak menghasilkan arus.",
+            "Elektron mengalir bolak-balik sehingga lampu berkedip.",
+            "Terjadi reduksi spontan pada kedua elektrode secara bersamaan."
+          ],
+          "correctAnswer": 1,
+          "correctIndex": 1,
+          "explanation": "Kedua elektrode identik sehingga E°sel = E°(Zn) - E°(Zn) = 0,00 V (non-spontan) dan sel tidak menghasilkan arus listrik."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-2-1",
+      "title": "Identifikasi Komponen Sel Daniell",
+      "instruction": "Pasangkan setiap komponen sel volta berikut dengan fungsi dan perannya yang tepat.",
+      "type": "matching",
+      "categories": ["Kutub Negatif (Anoda)", "Kutub Positif (Katoda)", "Penjaga Netralitas", "Penghantar Elektron"],
+      "items": [
+        { "id": "m1", "prompt": "Elektrode Seng (Zn)", "targetCategory": "Kutub Negatif (Anoda)" },
+        { "id": "m2", "prompt": "Elektrode Tembaga (Cu)", "targetCategory": "Kutub Positif (Katoda)" },
+        { "id": "m3", "prompt": "Pipa U Berisi Agar-Agar KCl", "targetCategory": "Penjaga Netralitas" },
+        { "id": "m4", "prompt": "Kawat Tembaga Luar", "targetCategory": "Penghantar Elektron" }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q2-1",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "simbolik",
+      "question": "Diketahui: E° Zn²⁺/Zn = -0,76 V dan E° Ag⁺/Ag = +0,80 V. Berapakah potensial sel standar (E°sel) yang dihasilkan pasangan sel volta tersebut?",
+      "options": ["-1,56 V", "+0,04 V", "+1,56 V", "+0,96 V"],
+      "correctAnswer": 2,
+      "explanation": "E°sel = E°katoda - E°anoda = E°(Ag) - E°(Zn) = +0,80 V - (-0,76 V) = +1,56 V."
+    },
+    {
+      "id": "q2-2",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "submikroskopik",
+      "question": "Pada sel volta Zn | Zn²⁺ || Cu²⁺ | Cu, ke arah manakah elektron mengalir pada kawat penghantar luar?",
+      "options": [
+        "Dari elektrode Cu menuju elektrode Zn melalui kawat penghantar luar.",
+        "Dari elektrode Zn menuju elektrode Cu melalui kawat penghantar luar.",
+        "Dari larutan CuSO₄ menuju larutan ZnSO₄ melewati jembatan garam.",
+        "Dari jembatan garam menuju elektrode seng (Zn)."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Seng (Zn) bertindak sebagai anoda dan melepaskan elektron karena memiliki E° lebih negatif. Elektron tersebut mengalir spontan melalui kawat eksternal menuju katoda tembaga (Cu)."
+    },
+    {
+      "id": "q2-3",
+      "type": "multiple_choice",
+      "tpCode": "TP2",
+      "tripleRepLevel": "makroskopik",
+      "question": "Perubahan energi apa yang terjadi pada sel volta saat bekerja?",
+      "options": [
+        "Energi listrik searah menjadi energi kimia reaksi non-spontan.",
+        "Energi kalor/panas menjadi energi mekanik pergerakan partikel.",
+        "Energi radiasi cahaya menjadi energi potensial listrik.",
+        "Energi kimia reaksi redoks spontan menjadi energi listrik terukur."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Sel volta memanfaatkan reaksi redoks kimia yang berlangsung spontan untuk menghasilkan aliran arus listrik (energi kimia menjadi energi listrik)."
+    },
+    {
+      "id": "q2-4",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "simbolik",
+      "question": "Penulisan notasi sel yang benar untuk reaksi: Mg(s) + Fe²⁺(aq) → Mg²⁺(aq) + Fe(s) adalah...",
+      "options": [
+        "Fe(s) | Fe²⁺(aq) || Mg²⁺(aq) | Mg(s)",
+        "Mg(s) | Mg²⁺(aq) || Fe²⁺(aq) | Fe(s)",
+        "Mg²⁺(aq) | Mg(s) || Fe(s) | Fe²⁺(aq)",
+        "Mg(s) | Fe²⁺(aq) || Mg²⁺(aq) | Fe(s)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Penulisan notasi sel diawali dengan setengah sel anoda (oksidasi): Mg(s) | Mg²⁺(aq), diikuti jembatan garam (||), lalu setengah sel katoda (reduksi): Fe²⁺(aq) | Fe(s)."
+    },
+    {
+      "id": "q2-5",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "submikroskopik",
+      "question": "Pada jembatan garam yang berisi ion K⁺ dan Cl⁻, ion klorida (Cl⁻) akan bermigrasi menuju...",
+      "options": [
+        "Setengah sel katoda untuk mengikat elektron yang masuk dari kawat.",
+        "Kabel eksternal untuk menggantikan pergerakan arus elektron.",
+        "Setengah sel anoda untuk menetralkan kelebihan kation Zn²⁺ hasil oksidasi.",
+        "Lampu LED indikator untuk memperkuat intensitas nyala listrik."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Di bejana anoda terjadi penambahan kation Zn²⁺ secara terus-menerus (kelebihan muatan positif). Anion Cl⁻ dari jembatan garam bermigrasi masuk ke larutan anoda untuk menetralkan kelebihan muatan tersebut."
+    },
+    {
+      "id": "q2-6",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "simbolik",
+      "question": "Persamaan reaksi sel total yang terjadi pada sel volta dengan anoda seng (Zn) dan katoda tembaga (Cu) adalah...",
+      "options": [
+        "Zn(s) + Cu(s) → Zn²⁺(aq) + Cu²⁺(aq)",
+        "Zn²⁺(aq) + Cu(s) → Zn(s) + Cu²⁺(aq)",
+        "Zn²⁺(aq) + Cu²⁺(aq) → Zn(s) + Cu(s)",
+        "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Di anoda seng teroksidasi: Zn(s) → Zn²⁺(aq) + 2e⁻. Di katoda ion tembaga tereduksi: Cu²⁺(aq) + 2e⁻ → Cu(s). Penjumlahan kedua setengah reaksi menghasilkan persamaan reaksi sel total: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)."
+    },
+    {
+      "id": "q2-7",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "simbolik",
+      "question": "Diketahui E° Zn²⁺/Zn = -0,76 V dan E° Cu²⁺/Cu = +0,34 V. Apakah reaksi Cu(s) + Zn²⁺(aq) → Cu²⁺(aq) + Zn(s) dapat berlangsung secara spontan pada kondisi standar?",
+      "options": [
+        "Dapat berlangsung spontan karena potensial selnya bernilai positif (+1,10 V).",
+        "Tidak dapat berlangsung spontan karena potensial selnya bernilai negatif (-1,10 V) sehingga tidak menghasilkan arus listrik.",
+        "Dapat berlangsung spontan karena tembaga merupakan logam yang sangat mudah melepaskan elektron.",
+        "Dapat berlangsung spontan hanya jika jembatan garam diganti dengan larutan asam pekat."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Pada reaksi tersebut, Cu teroksidasi (anoda) dan Zn²⁺ tereduksi (katoda). E°sel = E°katoda - E°anoda = E°(Zn) - E°(Cu) = -0,76 V - (+0,34 V) = -1,10 V. Karena E°sel bernilai negatif (< 0), reaksi berlangsung tidak spontan pada kondisi standar (25 °C, 1 M, 1 atm) dan tidak ada arus listrik yang dihasilkan."
+    },
+    {
+      "id": "q2-8",
+      "type": "multiple_choice",
+      "tpCode": "TP3",
+      "tripleRepLevel": "simbolik",
+      "question": "Dua elektrode memiliki potensial reduksi standar: E° Ni²⁺/Ni = -0,25 V dan E° Ag⁺/Ag = +0,80 V. Jika keduanya dirangkai menjadi sel volta spontan, elektrode yang bertindak sebagai anoda dan alasannya adalah...",
+      "options": [
+        "Elektrode Ni, karena memiliki potensial reduksi standar lebih negatif sehingga lebih mudah melepaskan elektron (mengalami oksidasi).",
+        "Elektrode Ag, karena memiliki potensial reduksi standar lebih positif sehingga lebih mudah mengalami oksidasi.",
+        "Elektrode Ag, karena logam perak selalu bertindak sebagai kutub negatif dalam semua sel elektrokimia.",
+        "Elektrode Ni, karena ion Ni²⁺ lebih cepat mengikat elektron di dalam larutan dibandingkan ion Ag⁺."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Pada sel volta spontan, elektrode dengan nilai E° lebih negatif (lebih kecil) memiliki kecenderungan oksidasi lebih besar sehingga bertindak sebagai anoda (kutub negatif). Karena E° Ni (-0,25 V) < E° Ag (+0,80 V), maka logam Ni bertindak sebagai anoda dan Ag bertindak sebagai katoda."
+    }
+  ]
+}

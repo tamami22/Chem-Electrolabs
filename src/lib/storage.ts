@@ -64,11 +64,21 @@ export interface QuizExportPayload {
   };
 }
 
+export interface ExerciseScoreRecord {
+  exerciseId: string;
+  moduleId: string;
+  score: number;
+  total: number;
+  percent: number;
+  completedAt: string;
+}
+
 export interface StoredProgress {
   version: 1;
   student: StudentProfile;
   attempts: QuizAttemptRecord[];
   quizScores: Record<string, QuizScoreRecord>;
+  exerciseScores?: Record<string, ExerciseScoreRecord>;
   lastUpdated: string;
 }
 
@@ -83,6 +93,7 @@ export function getDefaultProgress(): StoredProgress {
     },
     attempts: [],
     quizScores: {},
+    exerciseScores: {},
     lastUpdated: new Date().toISOString(),
   };
 }
@@ -110,6 +121,7 @@ export function getStoredProgress(): StoredProgress {
       },
       attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
       quizScores: parsed.quizScores || {},
+      exerciseScores: parsed.exerciseScores || {},
       lastUpdated: parsed.lastUpdated || new Date().toISOString(),
     };
   } catch {
@@ -171,6 +183,7 @@ function sanitizeProgressForFirestore(progress: StoredProgress): Record<string, 
       attemptedAt: att.attemptedAt || new Date().toISOString(),
     })),
     quizScores: progress.quizScores || {},
+    exerciseScores: progress.exerciseScores || {},
     lastUpdated: progress.lastUpdated || new Date().toISOString(),
   };
 }
@@ -481,6 +494,52 @@ export function saveQuizScore(
 export function getBestQuizScore(moduleId: string): QuizScoreRecord | null {
   const progress = getStoredProgress();
   return progress.quizScores[moduleId] ?? null;
+}
+
+export function saveExerciseScore(
+  moduleId: string,
+  exerciseId: string,
+  score: number,
+  total: number,
+  uid?: string
+): ExerciseScoreRecord {
+  const current = getStoredProgress();
+  const now = new Date().toISOString();
+  const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+
+  const existing = current.exerciseScores?.[exerciseId];
+  const bestPercent = existing ? Math.max(existing.percent, percent) : percent;
+  const bestScore = existing && existing.percent > percent ? existing.score : score;
+
+  const record: ExerciseScoreRecord = {
+    exerciseId,
+    moduleId,
+    score: bestScore,
+    total,
+    percent: bestPercent,
+    completedAt: now,
+  };
+
+  current.exerciseScores = {
+    ...(current.exerciseScores || {}),
+    [exerciseId]: record,
+  };
+  current.lastUpdated = now;
+  writeProgressToStorage(current);
+
+  const activeUid = uid || (typeof auth !== 'undefined' ? auth?.currentUser?.uid : undefined);
+  if (activeUid) {
+    saveProgressToFirestore(activeUid, current).catch((err) => {
+      console.error(`[Firestore Error] Gagal menulis ke progress/${activeUid}:`, err);
+    });
+  }
+
+  return record;
+}
+
+export function getExerciseScore(exerciseId: string): ExerciseScoreRecord | null {
+  const progress = getStoredProgress();
+  return progress.exerciseScores?.[exerciseId] ?? null;
 }
 
 export function getAllAttempts(): QuizAttemptRecord[] {

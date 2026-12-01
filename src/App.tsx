@@ -72,6 +72,14 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="data/potensial-elektrode"
+          element={
+            <StudentRouteGuard>
+              <GlossaryPage initialTab="potentials" />
+            </StudentRouteGuard>
+          }
+        />
+        <Route
           path="tentang"
           element={
             <StudentRouteGuard>

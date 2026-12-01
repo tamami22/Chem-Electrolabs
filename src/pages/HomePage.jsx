@@ -66,30 +66,40 @@ const STATS = [
 ]
 
 function useModuleProgress() {
-  const [progress, setProgress] = useState({})
-  useEffect(() => {
+  const [progress] = useState(() => {
     try {
       const raw = localStorage.getItem('chem-electrolabs.v1.progress')
-      if (raw) setProgress(JSON.parse(raw))
-    } catch { /* ignore */ }
-  }, [])
+      return raw ? JSON.parse(raw) : {}
+    } catch {
+      return {}
+    }
+  })
   return progress
 }
 
 function useCountUp(target, duration, trigger) {
-  const [val, setVal] = useState(0)
+  const [val, setVal] = useState(() => {
+    const num = parseInt(target, 10)
+    return Number.isNaN(num) ? target : 0
+  })
   useEffect(() => {
     if (!trigger) return
     const num = parseInt(target, 10)
-    if (Number.isNaN(num)) { setVal(target); return }
+    if (Number.isNaN(num)) return
+    let animId = null
     let start = null
     const step = (ts) => {
       if (!start) start = ts
       const p = Math.min((ts - start) / duration, 1)
       setVal(Math.floor(p * num))
-      if (p < 1) requestAnimationFrame(step)
+      if (p < 1) {
+        animId = requestAnimationFrame(step)
+      }
     }
-    requestAnimationFrame(step)
+    animId = requestAnimationFrame(step)
+    return () => {
+      if (animId) cancelAnimationFrame(animId)
+    }
   }, [target, duration, trigger])
   return val
 }

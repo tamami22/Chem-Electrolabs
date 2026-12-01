@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { modules } from '../content/index.ts';
+import { getBestQuizScore } from '../lib/storage.ts';
 import { useStudentStore } from '../stores/useStudentStore.ts';
 import {
   ArrowRight,
@@ -12,6 +13,7 @@ import {
   UserCheck,
   ShieldCheck,
   Lock,
+  CheckCircle2,
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -191,49 +193,70 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
-          {modules.map((mod) => (
-            <div
-              key={mod.id}
-              className="group p-6 rounded-3xl bg-white border border-slate-200 hover:border-sky-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-50 text-sky-700">
-                    Modul {mod.moduleNumber}
-                  </span>
-                  <div className="flex items-center gap-1 text-xs text-slate-500 font-medium">
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>{mod.tpCodes.join(', ')}</span>
+          {modules.map((mod) => {
+            const bestScore = getBestQuizScore(mod.id);
+            return (
+              <div
+                key={mod.id}
+                className="group p-6 rounded-3xl bg-white border border-slate-200 hover:border-sky-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-50 text-sky-700">
+                      Modul {mod.moduleNumber}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {bestScore ? (
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                            bestScore.passed
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-amber-100 text-amber-800'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-3 h-3" />
+                          {bestScore.passed ? `Tuntas ${bestScore.score}%` : `Skor ${bestScore.score}%`}
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-500">
+                          Belum Mulai
+                        </span>
+                      )}
+                      <div className="flex items-center gap-1 text-xs text-slate-500 font-medium">
+                        <Layers className="w-3.5 h-3.5" />
+                        <span>{mod.tpCodes.join(', ')}</span>
+                      </div>
+                    </div>
                   </div>
+
+                  <h3 className="text-base font-bold text-slate-900 leading-snug group-hover:text-sky-600 transition-colors">
+                    {mod.title}
+                  </h3>
+
+                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    {mod.subtitle}
+                  </p>
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 leading-snug group-hover:text-sky-600 transition-colors">
-                  {mod.title}
-                </h3>
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
+                    <Clock className="w-3.5 h-3.5" />
+                    {mod.estimatedMinutes} Menit
+                  </span>
 
-                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                  {mod.subtitle}
-                </p>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/modul/${mod.slug}`)}
+                    aria-label={`Pelajari Modul ${mod.moduleNumber}: ${mod.title}`}
+                    className="font-bold text-sky-600 hover:text-sky-700 inline-flex items-center gap-1 cursor-pointer py-1 min-h-[36px]"
+                  >
+                    <span>Pelajari Modul</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </div>
               </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-                  <Clock className="w-3.5 h-3.5" />
-                  {mod.estimatedMinutes} Menit
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => navigate(`/modul/${mod.slug}`)}
-                  aria-label={`Pelajari Modul ${mod.moduleNumber}: ${mod.title}`}
-                  className="font-bold text-sky-600 hover:text-sky-700 inline-flex items-center gap-1 cursor-pointer py-1 min-h-[36px]"
-                >
-                  <span>Pelajari Modul</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

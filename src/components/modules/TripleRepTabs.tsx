@@ -3,6 +3,7 @@ import type { StepVisualType, TripleRepContent, TripleRepLevel } from '../../con
 import MathFormula from '../ui/MathFormula.tsx';
 import FormattedText from '../ui/FormattedText.tsx';
 import VoltaStepVisuals from './VoltaStepVisuals.tsx';
+import StepTripleVisuals from './StepTripleVisuals.tsx';
 import RedoxStepVisuals from './RedoxStepVisuals.tsx';
 import CorrosionStepVisuals from './CorrosionStepVisuals.tsx';
 import {
@@ -17,19 +18,34 @@ import {
   Table as TableIcon,
 } from 'lucide-react';
 
-function StepVisual({ type }: { type?: StepVisualType }) {
-  if (!type) return null;
-  if (type.startsWith('corrosion-')) {
+function StepVisual({
+  type,
+  moduleId,
+  stepNumber,
+  level,
+}: {
+  type?: StepVisualType;
+  moduleId?: string;
+  stepNumber?: number;
+  level: TripleRepLevel;
+}) {
+  if (type?.startsWith('corrosion-')) {
     return <CorrosionStepVisuals type={type} />;
   }
-  if (type.startsWith('redox-')) {
+  if (type?.startsWith('redox-')) {
     return <RedoxStepVisuals type={type} />;
   }
+  if (moduleId && !(moduleId === 'modul-5' && stepNumber === 2)) {
+    return <StepTripleVisuals moduleId={moduleId} stepNumber={stepNumber} level={level} />;
+  }
+  if (!type) return null;
   return <VoltaStepVisuals type={type} />;
 }
 
 export interface TripleRepTabsProps {
   tripleRep: TripleRepContent;
+  moduleId?: string;
+  stepNumber?: number;
   initialLevel?: TripleRepLevel;
   onLevelChange?: (level: TripleRepLevel) => void;
   className?: string;
@@ -79,6 +95,8 @@ const TAB_LEVELS: {
 
 export default function TripleRepTabs({
   tripleRep,
+  moduleId,
+  stepNumber,
   initialLevel = 'makroskopik',
   onLevelChange,
   className = '',
@@ -193,7 +211,12 @@ export default function TripleRepTabs({
               <FormattedText text={tripleRep.macroscopic.description} />
             </p>
 
-            <StepVisual type={tripleRep.macroscopic.visualType} />
+            <StepVisual
+              type={tripleRep.macroscopic.visualType}
+              moduleId={moduleId}
+              stepNumber={stepNumber}
+              level="makroskopik"
+            />
 
             {/* Daftar Observasi Poin demi Poin */}
             {tripleRep.macroscopic.observations &&
@@ -262,7 +285,12 @@ export default function TripleRepTabs({
               <FormattedText text={tripleRep.submicroscopic.description} />
             </p>
 
-            <StepVisual type={tripleRep.submicroscopic.visualType} />
+            <StepVisual
+              type={tripleRep.submicroscopic.visualType}
+              moduleId={moduleId}
+              stepNumber={stepNumber}
+              level="submikroskopik"
+            />
 
             {/* Daftar Partikel Poin demi Poin */}
             {tripleRep.submicroscopic.particles &&
@@ -326,7 +354,12 @@ export default function TripleRepTabs({
               </div>
             </div>
 
-            <StepVisual type={tripleRep.symbolic.visualType} />
+            <StepVisual
+              type={tripleRep.symbolic.visualType}
+              moduleId={moduleId}
+              stepNumber={stepNumber}
+              level="simbolik"
+            />
 
             {/* Aturan Penentuan (mis. Aturan Biloks) */}
             {tripleRep.symbolic.rules && tripleRep.symbolic.rules.length > 0 && (
