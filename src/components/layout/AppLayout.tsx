@@ -13,13 +13,18 @@ import {
   Lock,
   LogOut,
   Cloud,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useStudentStore } from '../../stores/useStudentStore.ts';
+import { useTheme } from '../../lib/theme.ts';
 
 const CURRENT_YEAR = 2026;
 
 export default function AppLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === 'light';
   const navigate = useNavigate();
   const {
     studentName,
@@ -91,14 +96,26 @@ export default function AppLayout() {
                   {/* Badge Identitas Siswa Aktif */}
                   <div className="pixel-profile hidden xl:flex items-center gap-1.5 px-3 py-1.5 ml-1">
                     {email ? (
-                      <Cloud className="w-3.5 h-3.5 text-emerald-400" />
+                      <Cloud className="w-3.5 h-3.5 text-emerald-600" />
                     ) : (
-                      <UserCheck className="w-3.5 h-3.5 text-sky-300" />
+                      <UserCheck className="w-3.5 h-3.5 text-sky-600" />
                     )}
                     <span className="max-w-[130px] truncate" title={`${studentName} (${studentClass})${email ? ` • ${email}` : ''}`}>
                       {studentName}
                     </span>
                   </div>
+
+                  {/* Tombol Ganti Tema Terang/Gelap */}
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="pixel-theme-toggle"
+                    aria-label={isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+                    title={isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+                  >
+                    {isLight ? <Moon className="w-4 h-4 shrink-0" /> : <Sun className="w-4 h-4 shrink-0" />}
+                    <span>{isLight ? 'Gelap' : 'Terang'}</span>
+                  </button>
 
                   {/* Tombol Keluar Sesi Siswa */}
                   <button
@@ -114,6 +131,16 @@ export default function AppLayout() {
 
                 {/* Tombol Hamburger Mobile */}
                 <div className="pixel-mobile-actions flex xl:hidden items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="pixel-icon-button"
+                    aria-label={isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+                    title={isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+                  >
+                    {isLight ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+                  </button>
+
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -136,13 +163,23 @@ export default function AppLayout() {
                 </div>
               </>
             ) : (
-              /* Saat Belum Masuk: Tampilkan Tautan Kecil Masuk Guru di Pojok Header */
+              /* Saat Belum Masuk: Tampilkan Toggle Tema & Tautan Masuk Guru di Pojok Header */
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="pixel-theme-toggle"
+                  aria-label={isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+                  title={isLight ? 'Ganti ke tema gelap' : 'Ganti ke tema terang'}
+                >
+                  {isLight ? <Moon className="w-4 h-4 shrink-0" /> : <Sun className="w-4 h-4 shrink-0" />}
+                  <span className="hidden sm:inline">{isLight ? 'Gelap' : 'Terang'}</span>
+                </button>
                 <Link
                   to="/guru"
                   className="pixel-nav-secondary inline-flex items-center gap-1.5 py-2 px-3 min-h-[44px]"
                 >
-                  <Lock className="w-3.5 h-3.5 text-slate-400" />
+                  <Lock className="w-3.5 h-3.5" />
                   <span>Masuk Guru</span>
                 </Link>
               </div>
@@ -155,7 +192,7 @@ export default function AppLayout() {
           <div className="pixel-mobile-menu xl:hidden px-4 pt-2 pb-4 space-y-1">
             <div className="pixel-profile flex items-center justify-between gap-2 px-3 py-2 mb-2 text-xs font-semibold">
               <div className="flex items-center gap-2 truncate">
-                <UserCheck className="w-4 h-4 text-sky-300 shrink-0" />
+                <UserCheck className="w-4 h-4 text-sky-600 shrink-0" />
                 <span className="truncate">
                   Peserta: <strong>{studentName}</strong> ({studentClass})
                 </span>

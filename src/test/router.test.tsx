@@ -15,7 +15,9 @@ describe('Router & Navigation Skeleton Tests', () => {
         <AppRoutes />
       </MemoryRouter>
     );
-    expect(screen.getByText(/Kuasai Elektrokimia Lewat/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Kuasai Elektrokimia\s*Lewat Tiga Representasi Kimia/i })
+    ).toBeInTheDocument();
     expect(screen.getAllByText(/Chem-ElectroLabs/i).length).toBeGreaterThanOrEqual(1);
   });
 

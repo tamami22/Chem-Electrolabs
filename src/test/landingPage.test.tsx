@@ -1,15 +1,18 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import HomePage from '../pages/HomePage.tsx';
 import AppLayout from '../components/layout/AppLayout.tsx';
 import { useStudentStore } from '../stores/useStudentStore.ts';
 import { resetProgress } from '../lib/storage.ts';
+import { THEME_STORAGE_KEY } from '../lib/theme.ts';
 
 describe('Public Landing Page & Student Header Tests', () => {
   beforeEach(() => {
     resetProgress();
     useStudentStore.getState().reset();
+    window.localStorage.removeItem(THEME_STORAGE_KEY);
+    delete document.documentElement.dataset.theme;
   });
 
   it('renders landing page with hero, three representations, five modules, 3-step guide, and privacy note', () => {
@@ -19,9 +22,11 @@ describe('Public Landing Page & Student Header Tests', () => {
       </MemoryRouter>
     );
 
-    // 1. Hero dengan judul kontras tinggi dan satu kalimat penjelasan
-    expect(screen.getByText(/Kuasai Elektrokimia Lewat/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tiga Representasi Kimia/i)).toBeInTheDocument();
+    // 1. Hero dengan judul kontras tinggi, ilustrasi PixelLabScene, dan satu kalimat penjelasan
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Kuasai Elektrokimia\s*Lewat Tiga Representasi Kimia/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Laboratorium sel volta/i })).toBeInTheDocument();
     expect(
       screen.getByText(/Hubungkan gejala fisik kasat mata \(makroskopik\)/i)
     ).toBeInTheDocument();
@@ -107,5 +112,30 @@ describe('Public Landing Page & Student Header Tests', () => {
     // Tombol ganti identitas siswa
     const changeBtn = screen.getByRole('button', { name: /Ganti Identitas Siswa/i });
     expect(changeBtn).toBeInTheDocument();
+  });
+
+  it('toggles between dark and light theme and persists selection in localStorage', () => {
+    useStudentStore.getState().setProfile('Zahwah', 'XII-2');
+    useStudentStore.getState().enterSession();
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppLayout />
+      </MemoryRouter>
+    );
+
+    expect(document.documentElement.dataset.theme).toBe('dark');
+
+    const toLightButtons = screen.getAllByRole('button', { name: /Ganti ke tema terang/i });
+    fireEvent.click(toLightButtons[0]);
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+
+    const toDarkButtons = screen.getAllByRole('button', { name: /Ganti ke tema gelap/i });
+    fireEvent.click(toDarkButtons[0]);
+
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
   });
 });
