@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import {
-  Compass,
   User,
   GraduationCap,
   AlertCircle,
@@ -300,8 +299,40 @@ export default function StudentEntryPage() {
         {/* Header */}
         <div className="bg-slate-900 text-white p-6 sm:p-8 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 -mt-10 -mr-10 w-44 h-44 bg-sky-500/15 rounded-full blur-2xl pointer-events-none" />
-          <div className="w-14 h-14 rounded-2xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center mx-auto mb-4 shadow-sm">
-            <Compass className="w-7 h-7" />
+          <div className="w-16 h-16 bg-sky-500/20 border-2 border-sky-400/50 flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <svg
+              viewBox="0 0 32 32"
+              className="w-11 h-11"
+              shapeRendering="crispEdges"
+              role="img"
+              aria-label="Ikon labu Erlenmeyer lucu"
+            >
+              {/* Kilau pixel */}
+              <rect x="25" y="4" width="2" height="2" fill="#c7ff4a" className="pixel-lab-light" />
+              <rect x="5" y="7" width="2" height="2" fill="#61e8ff" className="pixel-lab-light" />
+              {/* Bibir & leher labu Erlenmeyer */}
+              <rect x="11" y="4" width="10" height="2" fill="#e7e2ff" />
+              <rect x="12" y="6" width="8" height="6" fill="#1b2340" stroke="#b9b0df" strokeWidth="2" />
+              {/* Badan kerucut Erlenmeyer */}
+              <polygon
+                points="12,12 20,12 27,25 25,27 7,27 5,25"
+                fill="#1b2340"
+                stroke="#b9b0df"
+                strokeWidth="2"
+                strokeLinejoin="miter"
+              />
+              {/* Cairan kimia cyan cerah */}
+              <polygon points="9,18 23,18 26,24 24,26 8,26 6,24" fill="#38bdf8" />
+              <rect x="9" y="18" width="14" height="2" fill="#61e8ff" />
+              {/* Kilau kaca leher */}
+              <rect x="13" y="8" width="2" height="4" fill="#f7f6ff" opacity="0.7" />
+              {/* Wajah pixel lucu */}
+              <rect x="12" y="21" width="2" height="2" fill="#090a18" />
+              <rect x="18" y="21" width="2" height="2" fill="#090a18" />
+              <rect x="10" y="23" width="2" height="1" fill="#fb7185" />
+              <rect x="20" y="23" width="2" height="1" fill="#fb7185" />
+              <rect x="15" y="23" width="2" height="2" fill="#090a18" />
+            </svg>
           </div>
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
             Chem-ElectroLabs

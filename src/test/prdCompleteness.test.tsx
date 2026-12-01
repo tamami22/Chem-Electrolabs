@@ -152,6 +152,6 @@ describe('PRD Completeness & Feature Integration Tests', () => {
     );
     expect(screen.getByRole('img', { name: /Perbandingan paku besi kering/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Lanjut ke Langkah 2/i }));
-    expect(screen.getByRole('img', { name: /Pipa baja bawah tanah dilindungi balok anode tumbal Magnesium/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Ilustrasi lima tabung percobaan paku/i })).toBeInTheDocument();
   });
 });
